@@ -20,6 +20,14 @@
   .sos-light .sos-fd-meter{ background:#e0e0e0; }
   #sosFallBar{ height:100%; width:0; background:linear-gradient(90deg,#66bb6a,#ffca28 55%,#ef5350); transition:width .08s linear; }
   .sos-fd-meter-lbl{ font-size:11px; color:#78909c; }
+  .sos-fd-voice{ margin:10px 0 4px; font-size:14px; }
+  .sos-fd-voice label{ display:block; margin-bottom:6px; color:#cfd8dc; }
+  .sos-light .sos-fd-voice label{ color:#263238; }
+  .sos-fd-voice-row{ display:flex; gap:8px; align-items:stretch; }
+  .sos-fd-voice-row select{ flex:1; min-width:0; font-size:14px; padding:8px; border-radius:8px; background:#1f262e; color:#eceff1; border:1px solid #546e7a; font-family:inherit; }
+  .sos-light .sos-fd-voice-row select{ background:#fff; color:#263238; border-color:#b0bec5; }
+  .sos-fd-voice-row .sos-tool{ white-space:nowrap; }
+  .sos-fd-voice-note{ font-size:11.5px; color:#78909c; margin-top:4px; line-height:1.5; }
   #sosFallOverlay{ display:none; position:fixed; inset:0; z-index:100000; background:rgba(120,0,0,.94);
     color:#fff; align-items:center; justify-content:center; text-align:center; padding:20px; }
   #sosFallOverlay.show{ display:flex; }
@@ -50,6 +58,36 @@
   #sosKioskToast.show{ display:block; }
   html.scale-sm #sosKioskExit, html.scale-sm #sosKioskBadge, html.scale-sm #sosKioskToast{ zoom: calc(1 / 0.75); }
   html.scale-lg #sosKioskExit, html.scale-lg #sosKioskBadge, html.scale-lg #sosKioskToast{ zoom: calc(1 / 1.25); }
+</style>
+<style>
+  /* ===== 防犯モード（侵入・ガラス破壊の検知） ===== */
+  .sos-btn.blue2{ background:#283593; }
+  .sos-btn.blue2.armed{ background:#1a237e; box-shadow:0 0 0 3px #9fa8da inset; }
+  .sos-sec-meters{ display:grid; grid-template-columns:auto 1fr; gap:4px 8px; align-items:center; font-size:11px; color:#78909c; margin:10px 0 2px; }
+  .sos-sec-meter{ height:9px; border-radius:6px; background:#263238; overflow:hidden; }
+  .sos-light .sos-sec-meter{ background:#e0e0e0; }
+  .sos-sec-meter > div{ height:100%; width:0; background:linear-gradient(90deg,#42a5f5,#ffca28 60%,#ef5350); transition:width .08s linear; }
+  .sos-sec-pin{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:14px; margin:8px 0 2px; }
+  .sos-sec-pin input{ width:6.5em; font-size:16px; padding:7px 8px; border-radius:8px; background:#1f262e; color:#eceff1; border:1px solid #546e7a; letter-spacing:4px; font-family:inherit; }
+  .sos-light .sos-sec-pin input{ background:#fff; color:#263238; border-color:#b0bec5; }
+  #sosSecOverlay{ display:none; position:fixed; inset:0; z-index:100000; background:rgba(13,27,94,.95); color:#fff;
+    align-items:center; justify-content:center; text-align:center; padding:20px; }
+  #sosSecOverlay.show{ display:flex; }
+  #sosSecOverlay .fd-box{ width:min(420px,100%); }
+  #sosSecOverlay .fd-t{ font-size:22px; font-weight:900; margin-bottom:8px; }
+  #sosSecOverlay .fd-n{ font-size:96px; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums; }
+  #sosSecOverlay .fd-s{ font-size:15px; margin-bottom:22px; }
+  #sosSecOverlay button{ display:block; width:100%; padding:20px; margin:10px 0; border-radius:14px; font-size:20px; font-weight:900; cursor:pointer; font-family:inherit; background:#fff; color:#1a237e; border:none; }
+  #sosPinDlg{ display:none; position:fixed; inset:0; z-index:100001; background:rgba(0,0,0,.85); align-items:center; justify-content:center; padding:20px; }
+  #sosPinDlg.show{ display:flex; }
+  #sosPinDlg .pin-box{ width:min(340px,100%); background:#161b22; border:2px solid #ffca28; border-radius:16px; padding:18px; color:#fff; text-align:center; }
+  #sosPinDlg input{ width:100%; box-sizing:border-box; font-size:30px; text-align:center; letter-spacing:12px; padding:10px; border-radius:10px; border:1px solid #546e7a; background:#0d1117; color:#fff; margin:12px 0; font-family:inherit; }
+  #sosPinDlg .pin-row{ display:flex; gap:8px; }
+  #sosPinDlg .pin-row button{ flex:1; padding:14px; border-radius:10px; font-size:16px; font-weight:800; border:none; cursor:pointer; font-family:inherit; }
+  #sosPinDlg .pin-ok{ background:#ffca28; color:#1a1a1a; } #sosPinDlg .pin-cancel{ background:#37474f; color:#fff; }
+  #sosPinDlg .pin-err{ color:#ff8a80; font-size:13px; min-height:1.3em; }
+  html.scale-sm #sosSecOverlay, html.scale-sm #sosPinDlg{ zoom: calc(1 / 0.75); }
+  html.scale-lg #sosSecOverlay, html.scale-lg #sosPinDlg{ zoom: calc(1 / 1.25); }
 </style>
 <!-- アプリとしてインストール（SOSビーコン単体） -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -196,14 +234,89 @@
         </select>
       </label>
     </div>
+    <div class="sos-fd-voice">
+      <label for="sosFallVoice">🗣 転倒時の音声メッセージ（サイレンと交互に流します）</label>
+      <div class="sos-fd-voice-row">
+        <select id="sosFallVoice" onchange="sosFallSetVoice(this.value)">
+          <option value="1">誰か助けてください。救急車を呼んでください。</option>
+          <option value="2">人が倒れています。119番に通報してください。</option>
+          <option value="3">助けてください。ここに人がいます。</option>
+          <option value="4">緊急事態です。近くの方は助けに来てください。</option>
+          <option value="5">転倒して動けません。助けを呼んでください。</option>
+          <option value="0">音声なし（サイレンのみ）</option>
+        </select>
+        <button class="sos-tool" type="button" id="sosFallVoiceTry" onclick="sosFallVoicePreview()">▶ 試聴</button>
+      </div>
+      <div class="sos-fd-voice-note" id="sosFallVoiceNote">※端末の読み上げ機能を使うため、電波が無くても流れます。声の種類は端末によって異なります。</div>
+    </div>
     <button class="sos-btn green" type="button" id="sosFallArmBtn" onclick="sosFallToggle()">🛡 転倒検知を開始</button>
     <button class="sos-btn gray" type="button" onclick="sosFallTest()">🧪 テスト（検知したときの画面を出す）</button>
     <div class="sos-fd-meter"><div id="sosFallBar"></div></div>
     <div class="sos-fd-meter-lbl" id="sosFallMeterLbl">センサー：停止中</div>
     <div class="sos-status" id="sosFallStatus"></div>
   </div>
+  <div class="sos-sec" id="sosSecSec">
+    <h3>③ 防犯モード（侵入・ガラス破壊の検知）</h3>
+    <div class="sos-note">
+      スマホを<b>窓・ドアの近くの、普段は動かない場所</b>に置いて開始します。ガラスを割る・窓やドアをこじ開ける・スマホを持ち去る、などを検知すると、<b>警告音声とサイレン</b>で威嚇します。<br>
+      ・<b>音と振動</b>：ガラスが割れる音（高い音を含む大きな音）と振動を同時に検知したときだけ反応（誤検知が最も少ない）<br>
+      ・<b>音だけ</b>：部屋のどこでガラスが割れても反応（スマホを置く場所を選ばない）<br>
+      ・<b>振動だけ</b>：マイクを使わない（スマホを窓枠・ドア付近に置く）<br>
+      ※この画面を開いたまま、充電しながらお使いください（<b>🔒キオスクモード併用推奨</b>）。<br>
+      ※マイクの音は端末内で解析するだけで、録音・送信はしません。<br>
+      ※音声で「通報します」と流れますが、<b>実際の通報は行いません</b>（威嚇用）。
+    </div>
+    <div class="sos-fd-opts">
+      <span>検知方法</span>
+      <span class="sos-seg" role="group" aria-label="検知方法">
+        <button class="sos-tool" type="button" data-smode="both" onclick="sosSecSetMode('both')">音と振動</button>
+        <button class="sos-tool" type="button" data-smode="sound" onclick="sosSecSetMode('sound')">音だけ</button>
+        <button class="sos-tool" type="button" data-smode="vib" onclick="sosSecSetMode('vib')">振動だけ</button>
+      </span>
+    </div>
+    <div class="sos-fd-opts">
+      <span>感度</span>
+      <span class="sos-seg" role="group" aria-label="防犯モードの感度">
+        <button class="sos-tool" type="button" data-ssens="low" onclick="sosSecSetSens('low')">低</button>
+        <button class="sos-tool" type="button" data-ssens="mid" onclick="sosSecSetSens('mid')">中</button>
+        <button class="sos-tool" type="button" data-ssens="high" onclick="sosSecSetSens('high')">高</button>
+      </span>
+    </div>
+    <div class="sos-fd-opts">
+      <label>開始まで <select id="sosSecExit" onchange="sosSecSaveOpt()"><option value="10">10秒</option><option value="30">30秒</option><option value="60">60秒</option></select></label>
+      <label>警報まで <select id="sosSecEntry" onchange="sosSecSaveOpt()"><option value="0">即時</option><option value="10">10秒</option><option value="30">30秒</option></select></label>
+    </div>
+    <div class="sos-fd-voice">
+      <label for="sosSecVoice">🗣 警報時の音声（サイレンと交互に流します）</label>
+      <div class="sos-fd-voice-row">
+        <select id="sosSecVoice" onchange="sosSecSetVoice(this.value)">
+          <option value="1">侵入者、侵入者。警察に通報します。</option>
+          <option value="2">警報が作動しました。直ちにここから立ち去りなさい。</option>
+          <option value="3">不審者を検知しました。警備システムが作動しています。</option>
+          <option value="4">泥棒です。誰か来てください。警察を呼んでください。</option>
+          <option value="5">警告。この建物は警備中です。侵入は犯罪です。</option>
+          <option value="0">音声なし（サイレンのみ）</option>
+        </select>
+        <button class="sos-tool" type="button" id="sosSecVoiceTry" onclick="sosSecVoicePreview()">▶ 試聴</button>
+      </div>
+    </div>
+    <div class="sos-sec-pin">
+      <span>解除コード（4桁・任意）</span>
+      <input type="password" id="sosSecPinIn" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----">
+      <button class="sos-tool" type="button" onclick="sosSecSavePin()">保存</button>
+      <span id="sosSecPinState" style="font-size:12px;color:#90a4ae"></span>
+    </div>
+    <div class="sos-note" style="margin-top:2px">設定すると、防犯モードの停止・警報の停止にコードが必要になります（侵入者に止められないように）。</div>
+    <button class="sos-btn blue2" type="button" id="sosSecArmBtn" onclick="sosSecToggle()">🔐 防犯モードを開始</button>
+    <button class="sos-btn gray" type="button" onclick="sosSecTest()">🧪 テスト（警報の音声とサイレンを確認）</button>
+    <div class="sos-sec-meters">
+      <span>振動</span><div class="sos-sec-meter"><div id="sosSecVibBar"></div></div>
+      <span>音</span><div class="sos-sec-meter"><div id="sosSecSndBar"></div></div>
+    </div>
+    <div class="sos-status" id="sosSecStatus"></div>
+  </div>
   <div class="sos-sec">
-    <h3>③ 電話で通報（推奨）</h3>
+    <h3>④ 電話で通報（推奨）</h3>
     <div class="sos-note">通報できる状況の方は、こちらから直接通報してください。災害用伝言ダイヤルは171です。</div>
     <div class="sos-row">
       <a class="sos-btn red" href="tel:119">📞 119へ電話<br><span style="font-size:11px;font-weight:400">火事・救急・救助</span></a>
@@ -212,7 +325,7 @@
   </div>
 
   <div class="sos-sec" id="sosWatchSec">
-    <h3>④ 24時間の転倒検知はスマートウォッチで</h3>
+    <h3>⑤ 24時間の転倒検知はスマートウォッチで</h3>
     <div class="sos-note">
       上の②は、この画面を開いている間だけ動きます（Webページの仕組み上、閉じている間は検知できません）。
       <b>常に見守りたい場合は、スマートウォッチの転倒検出機能</b>がおすすめです。
@@ -724,6 +837,72 @@
   var ffStart = 0, ffAt = 0, impactAt = 0, stillBuf = [], coolUntil = 0, gotEvent = false;
   var pending = false, cdTimer = null, cdLeft = 0;
   var alarmOn = false, osc = null, gain = null, alarmTimer = null, high = true;
+  // ---------- 音声メッセージ（端末の読み上げ機能・オフライン可） ----------
+  var VOICES = {
+    1: '誰か助けてください。救急車を呼んでください。',
+    2: '人が倒れています。119番に通報してください。',
+    3: '助けてください。ここに人がいます。',
+    4: '緊急事態です。近くの方は助けに来てください。',
+    5: '転倒して動けません。助けを呼んでください。'
+  };
+  var voiceNo = 1, sirenMuted = false, voiceTimer = null, speakGuard = null;
+  var SIREN_PHASE_MS = 4000;   // サイレンを鳴らす時間（この後に音声を流す）
+  var tts = window.speechSynthesis || null;
+  function jaVoice() {
+    if (!tts) return null;
+    var vs = tts.getVoices() || [], ja = vs.filter(function (v) { return /^ja/i.test(v.lang); });
+    if (!ja.length) return null;
+    var pref = ja.filter(function (v) { return /Google|Kyoko|O-?ren|Otoya|Hattori|Nanami|Haruka|Ayumi/i.test(v.name); });
+    return (pref[0] || ja[0]);
+  }
+  if (tts && tts.addEventListener) { try { tts.addEventListener('voiceschanged', function () {}); } catch (e) {} }
+  function speak(text, onEnd) {
+    var finished = false;
+    function done() { if (finished) return; finished = true; clearTimeout(speakGuard); if (onEnd) onEnd(); }
+    if (!tts || !text) { done(); return; }
+    try {
+      tts.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; u.rate = 0.92; u.pitch = 1.0; u.volume = 1.0;
+      var v = jaVoice(); if (v) u.voice = v;
+      u.onend = done; u.onerror = done;
+      tts.speak(u);
+      // 一部端末は終了通知が来ないため、文字数から上限時間を決めて次へ進む
+      speakGuard = setTimeout(done, text.length * 220 + 2500);
+    } catch (e) { done(); }
+  }
+  // iPhone等：最初の読み上げはボタン操作の中で行う必要があるため、無音で一度だけ解錠
+  function primeTts() {
+    if (!tts || primeTts._done) return;
+    try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ja-JP'; tts.speak(u); primeTts._done = true; } catch (e) {}
+  }
+  window.sosFallSetVoice = function (v) {
+    v = Number(v); if (!(v in VOICES) && v !== 0) v = 1;
+    voiceNo = v; save('dwa_sos_fd_voice', String(v));
+    var e = $('sosFallVoice'); if (e) e.value = String(v);
+    var b = $('sosFallVoiceTry'); if (b) b.disabled = (v === 0);
+  };
+  window.sosFallVoicePreview = function () {
+    if (!VOICES[voiceNo]) return;
+    if (!tts) { status('⚠️ この端末・ブラウザは音声の読み上げに対応していません（サイレンのみ鳴ります）。'); return; }
+    if (!jaVoice() && tts.getVoices().length) status('⚠️ 日本語の音声が見つかりません。端末の設定で日本語の読み上げ音声を追加してください（Android：設定 → システム → 言語 → 音声出力）。');
+    speak(VOICES[voiceNo]);
+  };
+  // サイレン（約4秒）→ 音声 → サイレン … を繰り返す
+  function voiceCycle() {
+    if (!alarmOn || !VOICES[voiceNo] || !tts) return;
+    voiceTimer = setTimeout(function () {
+      if (!alarmOn) return;
+      sirenMuted = true;
+      try { if (gain) gain.gain.value = 0.0001; } catch (e) {}
+      speak(VOICES[voiceNo], function () {
+        if (!alarmOn) return;
+        sirenMuted = false;
+        try { if (gain) gain.gain.value = vol(); } catch (e) {}
+        voiceCycle();
+      });
+    }, SIREN_PHASE_MS);
+  }
   var $ = function (id) { return document.getElementById(id); };
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -821,6 +1000,7 @@
   window.sosFallToggle = function () {
     if (armed) { disarm(); return; }
     ensureCtx();   // ← ボタン操作の中で音声を解錠
+    primeTts();
     if (typeof DeviceMotionEvent === 'undefined') { status('⚠️ この端末・ブラウザは加速度センサーに対応していません。'); return; }
     var ua = navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -865,11 +1045,11 @@
   };
   window.sosFallNow = function () {
     if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-    ensureCtx();
+    ensureCtx(); primeTts();
     startAlarm();
   };
   window.sosFallTest = function () {
-    ensureCtx();   // テストでも、そのまま待つと本番と同じくサイレンが鳴る
+    ensureCtx(); primeTts();   // テストでも、そのまま待つと本番と同じくサイレンが鳴る
     detected();
   };
 
@@ -894,11 +1074,13 @@
     alarmTimer = setInterval(function () {
       high = !high;
       try { if (osc) osc.frequency.setValueAtTime(high ? 2800 : 2200, ctx.currentTime); } catch (e) {}
-      try { if (gain) gain.gain.value = vol(); } catch (e) {}
+      try { if (gain) gain.gain.value = sirenMuted ? 0.0001 : vol(); } catch (e) {}
       if (flash) flash.classList.toggle('on', high);
     }, 350);
     vibrate([1000, 300, 1000, 300, 1000, 300, 1000]);
     requestWake();
+    sirenMuted = false;
+    voiceCycle();
     try { if (window.dwaTrack) window.dwaTrack('event', 'SOS転倒検知_自動アラーム'); } catch (e) {}
   }
   function stopAlarm() {
@@ -908,6 +1090,9 @@
     if (!alarmOn) return;
     alarmOn = false;
     if (alarmTimer) { clearInterval(alarmTimer); alarmTimer = null; }
+    if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+    clearTimeout(speakGuard); sirenMuted = false;
+    try { if (tts) tts.cancel(); } catch (e) {}
     if (osc) { try { osc.stop(); } catch (e) {} osc = null; gain = null; }
     var flash = $('sosFlash'), stop = $('sosFlashStop');
     if (flash) flash.classList.remove('show', 'on');
@@ -936,6 +1121,8 @@
 
   sosFallSetSens(load('dwa_sos_fd_sens') || 'mid');
   sosFallSetCd(load('dwa_sos_fd_cd') || '20');
+  sosFallSetVoice(load('dwa_sos_fd_voice') || '1');
+  if (!tts) { var vn = $('sosFallVoiceNote'); if (vn) vn.textContent = '⚠️ この端末・ブラウザは音声の読み上げに対応していないため、サイレンのみ鳴ります。'; }
   if (load('dwa_sos_fd_armed') === '1') {
     status('前回は転倒検知を使っていました。続ける場合は「🛡 転倒検知を開始」を押してください（安全のため自動では再開しません）。');
   }
@@ -1042,6 +1229,384 @@
     var origClose = window.sosClosePanel;
     window.sosClosePanel = function () { if (on) { toast('🔒 キオスクモード中は閉じられません。解除は右上から。'); return; } return origClose.apply(this, arguments); };
   }
+})();
+</script>
+
+<div id="sosSecOverlay" role="alertdialog" aria-live="assertive">
+  <div class="fd-box">
+    <div class="fd-t">🚨 侵入を検知しました</div>
+    <div class="fd-n" id="sosSecCount">10</div>
+    <div class="fd-s">秒後に警報を鳴らします</div>
+    <button type="button" onclick="sosSecCancelEntry()">🔓 解除する</button>
+  </div>
+</div>
+<div id="sosPinDlg" role="dialog" aria-label="解除コード">
+  <div class="pin-box">
+    <div id="sosPinDlgTitle" style="font-size:17px;font-weight:800">🔐 解除コードを入力</div>
+    <input type="password" id="sosPinDlgIn" inputmode="numeric" maxlength="4" autocomplete="off">
+    <div class="pin-err" id="sosPinDlgErr"></div>
+    <div class="pin-row"><button type="button" class="pin-cancel" onclick="sosPinDlgClose()">キャンセル</button><button type="button" class="pin-ok" onclick="sosPinDlgOk()">OK</button></div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   防犯モード（侵入・ガラス破壊の検知）
+   検知方法：音と振動（1.5秒以内に両方）／音だけ／振動だけ
+   ・振動：開始時の静止状態（重力の向き）を基準に、そこからのずれ（衝撃・移動）を検知
+   ・音　：マイク音量の急上昇＋高音域（3〜9kHz：ガラスの破砕音の特徴）の割合で判定
+   ・警報：サイレン（約3秒）と警告音声を交互に、停止されるまで繰り返す＋画面点滅
+   ・解除コード（任意）を設定すると、停止にコードが必要
+   ============================================================ */
+(function () {
+  var G = 9.80665;
+  var SENS = {
+    low:  { vib: 0.60 * G, jump: 30, minDb: -24, hf: 0.35 },
+    mid:  { vib: 0.30 * G, jump: 24, minDb: -32, hf: 0.25 },
+    high: { vib: 0.12 * G, jump: 18, minDb: -40, hf: 0.15 }
+  };
+  var PAIR_MS = 1500;   // 「音と振動」で、両方の検知をセットとみなす時間幅
+  var VOICES = {
+    1: '侵入者、侵入者。警察に通報します。',
+    2: '警報が作動しました。直ちにここから立ち去りなさい。',
+    3: '不審者を検知しました。警備システムが作動しています。',
+    4: '泥棒です。誰か来てください。警察を呼んでください。',
+    5: '警告。この建物は警備中です。侵入は犯罪です。'
+  };
+  var mode = 'both', sens = 'mid', voiceNo = 1;
+  var state = 'off';   // off / exit（開始待ち）/ calib（基準取得）/ armed / entry（警報待ち）/ alarm
+  var exitTimer = null, entryTimer = null, entryLeft = 0, wake = null;
+  var base = null, calib = [], vibNoise = 0, vibHits = [], lastVibAt = 0, lastSndAt = 0;
+  var micStream = null, micCtx = null, analyser = null, micTimer = null, floorDb = -60, fBuf = null, tBuf = null;
+  var ctx = null, osc = null, gain = null, sirenTimer = null, voiceTimer = null, speakGuard = null, high = true, muted = false;
+  var tts = window.speechSynthesis || null;
+  var $ = function (id) { return document.getElementById(id); };
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function status(t) { var e = $('sosSecStatus'); if (e) e.innerHTML = t; }
+  function vol() { var e = $('sosVol'); return e ? Math.max(0.1, Math.min(1, Number(e.value) / 100)) : 1; }
+  function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function requestWake() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }).catch(function () {}); } catch (e) {} }
+  function pin() { return load('dwa_sos_sec_pin') || ''; }
+  function setAudioSession(t) { try { if (navigator.audioSession) navigator.audioSession.type = t; } catch (e) {} }
+
+  // ---------- 設定 ----------
+  function seg(attr, v) {
+    var bs = document.querySelectorAll('#sosSecSec [data-' + attr + ']');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-' + attr) === v);
+  }
+  window.sosSecSetMode = function (m) {
+    if (state !== 'off') { status('⚠️ 検知方法は、防犯モードを停止してから変更してください。'); return; }
+    if (['both', 'sound', 'vib'].indexOf(m) < 0) m = 'both'; mode = m; save('dwa_sos_sec_mode', m); seg('smode', m);
+  };
+  window.sosSecSetSens = function (s) { if (!SENS[s]) s = 'mid'; sens = s; save('dwa_sos_sec_sens', s); seg('ssens', s); };
+  window.sosSecSaveOpt = function () { save('dwa_sos_sec_exit', $('sosSecExit').value); save('dwa_sos_sec_entry', $('sosSecEntry').value); };
+  window.sosSecSetVoice = function (v) {
+    v = Number(v); if (!VOICES[v] && v !== 0) v = 1; voiceNo = v; save('dwa_sos_sec_voice', String(v));
+    $('sosSecVoice').value = String(v); $('sosSecVoiceTry').disabled = (v === 0);
+  };
+  function showPinState() { var e = $('sosSecPinState'); if (e) e.textContent = pin() ? '✅ 設定済み' : '未設定'; }
+  window.sosSecSavePin = function () {
+    var v = ($('sosSecPinIn').value || '').replace(/\D/g, '');
+    var apply = function () {
+      if (v && v.length !== 4) { status('⚠️ 解除コードは数字4桁で入力してください。'); return; }
+      save('dwa_sos_sec_pin', v); $('sosSecPinIn').value = ''; showPinState();
+      status(v ? '✅ 解除コードを保存しました。忘れないようにしてください。' : '解除コードを削除しました。');
+    };
+    if (pin()) askPin('現在の解除コードを入力', apply); else apply();
+  };
+
+  // ---------- 解除コード入力 ----------
+  var pinCb = null;
+  function askPin(title, ok) {
+    if (!pin()) { ok(); return; }
+    pinCb = ok; $('sosPinDlgIn').value = ''; $('sosPinDlgErr').textContent = '';
+    $('sosPinDlgTitle').textContent = '🔐 ' + (title || '解除コードを入力');
+    $('sosPinDlg').classList.add('show');
+    setTimeout(function () { try { $('sosPinDlgIn').focus(); } catch (e) {} }, 50);
+  }
+  window.sosPinDlgOk = function () {
+    if (($('sosPinDlgIn').value || '') === pin()) { $('sosPinDlg').classList.remove('show'); var cb = pinCb; pinCb = null; if (cb) cb(); }
+    else { $('sosPinDlgErr').textContent = 'コードが違います'; $('sosPinDlgIn').value = ''; vibrate(200); }
+  };
+  window.sosPinDlgClose = function () { $('sosPinDlg').classList.remove('show'); pinCb = null; };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && $('sosPinDlg').classList.contains('show')) window.sosPinDlgOk(); });
+
+  // ---------- 音声（読み上げ） ----------
+  function jaVoice() {
+    if (!tts) return null;
+    var ja = (tts.getVoices() || []).filter(function (v) { return /^ja/i.test(v.lang); });
+    var pref = ja.filter(function (v) { return /Google|Kyoko|O-?ren|Otoya|Hattori|Nanami|Haruka|Ayumi/i.test(v.name); });
+    return pref[0] || ja[0] || null;
+  }
+  function speak(text, onEnd) {
+    var fin = false;
+    function done() { if (fin) return; fin = true; clearTimeout(speakGuard); if (onEnd) onEnd(); }
+    if (!tts || !text) { done(); return; }
+    try {
+      tts.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP'; u.rate = 0.95; u.pitch = 0.9; u.volume = 1.0;
+      var v = jaVoice(); if (v) u.voice = v;
+      u.onend = done; u.onerror = done; tts.speak(u);
+      speakGuard = setTimeout(done, text.length * 220 + 2500);
+    } catch (e) { done(); }
+  }
+  function primeTts() { if (!tts || primeTts._d) return; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; tts.speak(u); primeTts._d = true; } catch (e) {} }
+  window.sosSecVoicePreview = function () {
+    if (!VOICES[voiceNo]) return;
+    if (!tts) { status('⚠️ この端末・ブラウザは音声の読み上げに対応していません（サイレンのみ鳴ります）。'); return; }
+    speak(VOICES[voiceNo]);
+  };
+
+  // ---------- 音声エンジン（ボタン操作の中で解錠） ----------
+  function ensureCtx() {
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state !== 'running') ctx.resume();
+      var b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
+    } catch (e) {}
+  }
+
+  // ---------- 振動検知 ----------
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+    var now = performance.now();
+    if (state === 'calib') { calib.push([a.x, a.y, a.z]); return; }
+    if (!base) return;
+    var dx = a.x - base[0], dy = a.y - base[1], dz = a.z - base[2];
+    var d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    var thr = SENS[sens].vib + 3 * vibNoise;
+    var bar = $('sosSecVibBar'); if (bar) bar.style.width = Math.min(100, d / (thr * 2) * 100) + '%';
+    if (state !== 'armed' || mode === 'sound') return;
+    if (d > thr) {
+      vibHits.push(now); vibHits = vibHits.filter(function (t) { return now - t < 300; });
+      // 振動だけ：誤検知防止のため、強い1回 か 0.3秒内に2回
+      if (mode === 'vib' && (d > thr * 2 || vibHits.length >= 2)) { trigger('振動'); return; }
+      if (mode === 'both') { lastVibAt = now; if (now - lastSndAt < PAIR_MS) trigger('音と振動'); }
+    }
+  }
+  function finishCalib() {
+    if (calib.length < 5) {   // センサー値が来ない
+      if (mode === 'vib') { stopAll(); status('⚠️ 加速度センサーの値が届きません。この端末では「振動だけ」は使えません。「音だけ」をお試しください。'); return; }
+      if (mode === 'both') { stopAll(); status('⚠️ 加速度センサーの値が届きません。この端末では「音と振動」は使えません。「音だけ」をお試しください。'); return; }
+    } else {
+      var n = calib.length, m = [0, 0, 0], i;
+      for (i = 0; i < n; i++) { m[0] += calib[i][0]; m[1] += calib[i][1]; m[2] += calib[i][2]; }
+      m = m.map(function (v) { return v / n; });
+      var sd = 0; for (i = 0; i < n; i++) { var dx = calib[i][0] - m[0], dy = calib[i][1] - m[1], dz = calib[i][2] - m[2]; sd += dx * dx + dy * dy + dz * dz; }
+      base = m; vibNoise = Math.min(0.5, Math.sqrt(sd / n));
+    }
+    state = 'armed';
+    status('🔐 <b>防犯モード作動中</b>（' + ({ both: '音と振動', sound: '音だけ', vib: '振動だけ' })[mode] + '・感度' + ({ low: '低', mid: '中', high: '高' })[sens] + '）。この画面を開いたままにしてください。');
+  }
+
+  // ---------- 音検知（ガラス破砕音） ----------
+  function startMic() {
+    setAudioSession('play-and-record');
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (st) {
+      micStream = st;
+      micCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (micCtx.state !== 'running') micCtx.resume();
+      var src = micCtx.createMediaStreamSource(st);
+      analyser = micCtx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0;
+      src.connect(analyser);
+      fBuf = new Float32Array(analyser.frequencyBinCount); tBuf = new Float32Array(analyser.fftSize);
+      floorDb = -60;
+      micTimer = setInterval(micTick, 25);
+    });
+  }
+  function stopMic() {
+    if (micTimer) { clearInterval(micTimer); micTimer = null; }
+    if (micStream) { try { micStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} micStream = null; }
+    if (micCtx) { try { micCtx.close(); } catch (e) {} micCtx = null; analyser = null; }
+    setAudioSession('playback');
+  }
+  function micTick() {
+    if (!analyser) return;
+    analyser.getFloatTimeDomainData(tBuf);
+    var s = 0; for (var i = 0; i < tBuf.length; i++) s += tBuf[i] * tBuf[i];
+    var db = 10 * Math.log10(s / tBuf.length + 1e-12);
+    var bar = $('sosSecSndBar'); if (bar) bar.style.width = Math.max(0, Math.min(100, (db + 70) / 70 * 100)) + '%';
+    var p = SENS[sens];
+    if (db > floorDb + p.jump && db > p.minDb) {
+      // 高音域（3〜9kHz）のエネルギー割合
+      analyser.getFloatFrequencyData(fBuf);
+      var binHz = micCtx.sampleRate / analyser.fftSize, hfE = 0, allE = 0;
+      for (var k = 1; k < fBuf.length; k++) {
+        var e = Math.pow(10, fBuf[k] / 10), hz = k * binHz;
+        if (hz >= 100) allE += e;
+        if (hz >= 3000 && hz <= 9000) hfE += e;
+      }
+      if (allE > 0 && hfE / allE >= p.hf) onSound();
+    }
+    // 環境音の基準（ゆっくり追従。大きな音には引っ張られにくくする）
+    floorDb = db < floorDb ? floorDb * 0.9 + db * 0.1 : floorDb * 0.995 + db * 0.005;
+  }
+  function onSound() {
+    if (state !== 'armed') return;
+    var now = performance.now();
+    if (mode === 'sound') { trigger('ガラスが割れるような音'); return; }
+    if (mode === 'both') { lastSndAt = now; if (now - lastVibAt < PAIR_MS) trigger('音と振動'); }
+  }
+
+  // ---------- 開始・停止 ----------
+  function arm() {
+    var exitSec = Number($('sosSecExit').value) || 30;
+    base = null; calib = []; vibHits = []; lastVibAt = lastSndAt = 0;
+    state = 'exit';
+    window.addEventListener('devicemotion', onMotion);
+    requestWake();
+    var b = $('sosSecArmBtn'); b.textContent = '⏹ 防犯モードを停止'; b.classList.add('armed');
+    var left = exitSec;
+    status('⏳ <b>' + left + '秒後</b>に防犯モードが作動します。スマホを置いて、その場を離れてください。');
+    exitTimer = setInterval(function () {
+      left--;
+      if (left > 0) { status('⏳ <b>' + left + '秒後</b>に防犯モードが作動します。スマホを置いて、その場を離れてください。'); return; }
+      clearInterval(exitTimer); exitTimer = null;
+      state = 'calib'; calib = [];
+      status('📏 周囲の状態を測っています…（動かさないでください）');
+      setTimeout(function () { if (state === 'calib') finishCalib(); }, 1500);
+    }, 1000);
+    try { if (window.dwaTrack) window.dwaTrack('button', 'SOS防犯モード開始:' + mode); } catch (e) {}
+  }
+  function stopAll() {
+    state = 'off';
+    if (exitTimer) { clearInterval(exitTimer); exitTimer = null; }
+    if (entryTimer) { clearInterval(entryTimer); entryTimer = null; }
+    window.removeEventListener('devicemotion', onMotion);
+    stopMic(); stopAlarm();
+    $('sosSecOverlay').classList.remove('show');
+    if (wake) { try { wake.release(); } catch (e) {} wake = null; }
+    var b = $('sosSecArmBtn'); b.textContent = '🔐 防犯モードを開始'; b.classList.remove('armed');
+    ['sosSecVibBar', 'sosSecSndBar'].forEach(function (id) { var e = $(id); if (e) e.style.width = '0'; });
+  }
+  window.sosSecToggle = function () {
+    if (state !== 'off') { askPin('防犯モードを停止', function () { stopAll(); status('防犯モードを停止しました。'); }); return; }
+    ensureCtx(); primeTts();
+    var needMic = (mode !== 'vib'), needMotion = (mode !== 'sound');
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var steps = Promise.resolve();
+    if (needMotion && typeof DeviceMotionEvent !== 'undefined' && isIOS && typeof DeviceMotionEvent.requestPermission === 'function') {
+      steps = steps.then(function () { return DeviceMotionEvent.requestPermission(); }).then(function (st) { if (st !== 'granted') throw new Error('motion'); });
+    }
+    if (needMic) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status('⚠️ この端末・ブラウザはマイクに対応していません。「振動だけ」をお使いください。'); return; }
+      steps = steps.then(startMic);
+    }
+    steps.then(arm).catch(function (e) {
+      stopMic();
+      if (e && e.message === 'motion') status('⚠️ 「動きと方向」へのアクセスが許可されませんでした。もう一度押して「許可」を選んでください。');
+      else status('⚠️ マイクを使えませんでした（' + (e && e.name === 'NotAllowedError' ? 'マイクの使用が許可されていません。ブラウザの設定でこのサイトのマイクを「許可」にしてください' : (e && (e.name || e.message)) || 'エラー') + '）。「振動だけ」なら使えます。');
+    });
+  };
+
+  // ---------- 検知 → 警報 ----------
+  function trigger(why) {
+    if (state !== 'armed') return;
+    var entrySec = Number($('sosSecEntry').value) || 0;
+    stopMic();   // マイクを止めてから鳴らす（iPhoneで受話口から小さく鳴るのを防ぐ）
+    try { if (window.dwaTrack) window.dwaTrack('event', 'SOS防犯モード検知:' + why); } catch (e) {}
+    if (entrySec <= 0) { startAlarm(why); return; }
+    state = 'entry'; entryLeft = entrySec;
+    $('sosSecCount').textContent = entryLeft;
+    $('sosSecOverlay').classList.add('show');
+    vibrate([300, 150, 300]);
+    entryTimer = setInterval(function () {
+      entryLeft--; $('sosSecCount').textContent = Math.max(0, entryLeft);
+      if (entryLeft <= 0) { clearInterval(entryTimer); entryTimer = null; startAlarm(why); }
+    }, 1000);
+  }
+  window.sosSecCancelEntry = function () {
+    askPin('警報を解除', function () {
+      if (entryTimer) { clearInterval(entryTimer); entryTimer = null; }
+      $('sosSecOverlay').classList.remove('show');
+      stopAll(); status('🔓 解除しました。防犯モードを停止しています。');
+    });
+  };
+  function startAlarm(why) {
+    $('sosSecOverlay').classList.remove('show');
+    state = 'alarm';
+    try { if (window.sosBeaconStop) window.sosBeaconStop(); } catch (e) {}
+    try { if (window.sosSirenStop) window.sosSirenStop(); } catch (e) {}
+    setAudioSession('playback'); ensureCtx();
+    try {
+      osc = ctx.createOscillator(); gain = ctx.createGain();
+      osc.type = 'square'; osc.frequency.value = 2800; gain.gain.value = vol();
+      osc.connect(gain).connect(ctx.destination); osc.start();
+    } catch (e) { osc = null; }
+    var flash = $('sosFlash'), stop = $('sosFlashStop');
+    if (flash) flash.classList.add('show'); if (stop) stop.classList.add('show');
+    muted = false; high = true;
+    sirenTimer = setInterval(function () {
+      high = !high;
+      try { if (osc) osc.frequency.setValueAtTime(high ? 2800 : 2200, ctx.currentTime); } catch (e) {}
+      try { if (gain) gain.gain.value = muted ? 0.0001 : vol(); } catch (e) {}
+      if (flash) flash.classList.toggle('on', high);
+    }, 350);
+    voiceLoop();
+    vibrate([1000, 300, 1000, 300, 1000]);
+    requestWake();
+    status('🚨 <b>警報作動中</b>（' + (why || '検知') + '）。停止は「■ 停止」' + (pin() ? '＋解除コード' : '') + '。');
+  }
+  function voiceLoop() {
+    if (state !== 'alarm' || !VOICES[voiceNo] || !tts) return;
+    voiceTimer = setTimeout(function () {
+      if (state !== 'alarm') return;
+      muted = true; try { if (gain) gain.gain.value = 0.0001; } catch (e) {}
+      speak(VOICES[voiceNo], function () {
+        if (state !== 'alarm') return;
+        muted = false; try { if (gain) gain.gain.value = vol(); } catch (e) {}
+        voiceLoop();
+      });
+    }, 3000);
+  }
+  function stopAlarm() {
+    if (sirenTimer) { clearInterval(sirenTimer); sirenTimer = null; }
+    if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+    clearTimeout(speakGuard);
+    try { if (tts) tts.cancel(); } catch (e) {}
+    if (osc) { try { osc.stop(); } catch (e) {} osc = null; gain = null; }
+    var flash = $('sosFlash'), stop = $('sosFlashStop');
+    if (flash) flash.classList.remove('show', 'on'); if (stop) stop.classList.remove('show');
+  }
+  window.sosSecTest = function () {
+    if (state !== 'off') { status('⚠️ テストは防犯モードを停止してから行ってください。'); return; }
+    ensureCtx(); primeTts();
+    state = 'armed';   // 一時的に警報を鳴らす
+    startAlarm('テスト');
+    status('🧪 テスト中です。「■ 停止」で止まります' + (pin() ? '（解除コードが必要）' : '') + '。');
+  };
+  window.sosSecIsAlarm = function () { return state === 'alarm'; };
+  window.sosSecState = function () { return state; };
+  window.sosSecDebugSound = function () { onSound(); };   // 動作確認用
+
+  // 共通の「■ 停止」：防犯警報中は解除コードが必要
+  function wrapStop() {
+    var orig = window.sosAlarmStopAll;
+    if (typeof orig !== 'function' || orig._sec) return;
+    var w = function () {
+      var self = this, args = arguments;
+      if (state === 'alarm') { askPin('警報を停止', function () { stopAll(); status('🔓 警報を停止しました。防犯モードを停止しています。'); try { orig.apply(self, args); } catch (e) {} }); return; }
+      return orig.apply(self, args);
+    };
+    w._sec = true; window.sosAlarmStopAll = w;
+  }
+  wrapStop(); window.addEventListener('load', wrapStop);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && state !== 'off') { requestWake(); try { if (ctx && ctx.state !== 'running') ctx.resume(); } catch (e) {} try { if (micCtx && micCtx.state !== 'running') micCtx.resume(); } catch (e) {} }
+  });
+  // 防犯モード中はページを閉じる前に確認
+  window.addEventListener('beforeunload', function (e) { if (state !== 'off') { e.preventDefault(); e.returnValue = ''; return ''; } });
+
+  // 初期化
+  sosSecSetMode(load('dwa_sos_sec_mode') || 'both');
+  sosSecSetSens(load('dwa_sos_sec_sens') || 'mid');
+  var ex = load('dwa_sos_sec_exit'), en = load('dwa_sos_sec_entry');
+  if (ex && ['10', '30', '60'].indexOf(ex) >= 0) $('sosSecExit').value = ex; else $('sosSecExit').value = '30';
+  if (en && ['0', '10', '30'].indexOf(en) >= 0) $('sosSecEntry').value = en; else $('sosSecEntry').value = '10';
+  sosSecSetVoice(load('dwa_sos_sec_voice') || '1');
+  showPinState();
 })();
 </script>
 </body>
