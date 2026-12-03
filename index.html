@@ -19333,6 +19333,35 @@ document.addEventListener('keydown', function(e){
   html.scale-lg #sosFlash, html.scale-lg #sosFlashStop{ zoom: calc(1 / 1.25); }
 </style>
 
+<style>
+  /* ===== 転倒検知（自動アラーム） ===== */
+  .sos-btn.green{ background:#2e7d32; }
+  .sos-btn.armed{ background:#1b5e20; box-shadow:0 0 0 3px #a5d6a7 inset; }
+  .sos-fd-opts{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; font-size:14px; margin:8px 0 4px; }
+  .sos-seg{ display:inline-flex; }
+  .sos-seg .sos-tool{ border-radius:0; margin-left:-1px; min-width:42px; }
+  .sos-seg .sos-tool:first-child{ border-radius:8px 0 0 8px; margin-left:0; }
+  .sos-seg .sos-tool:last-child{ border-radius:0 8px 8px 0; }
+  .sos-seg .sos-tool.on{ background:#2e7d32; color:#fff; border-color:#2e7d32; font-weight:800; }
+  .sos-fd-opts select{ font-size:14px; padding:6px 8px; border-radius:8px; background:#1f262e; color:#eceff1; border:1px solid #546e7a; font-family:inherit; }
+  .sos-light .sos-fd-opts select{ background:#fff; color:#263238; border-color:#b0bec5; }
+  .sos-fd-meter{ height:10px; border-radius:6px; background:#263238; overflow:hidden; margin:10px 0 2px; }
+  .sos-light .sos-fd-meter{ background:#e0e0e0; }
+  #sosFallBar{ height:100%; width:0; background:linear-gradient(90deg,#66bb6a,#ffca28 55%,#ef5350); transition:width .08s linear; }
+  .sos-fd-meter-lbl{ font-size:11px; color:#78909c; }
+  #sosFallOverlay{ display:none; position:fixed; inset:0; z-index:100000; background:rgba(120,0,0,.94);
+    color:#fff; align-items:center; justify-content:center; text-align:center; padding:20px; }
+  #sosFallOverlay.show{ display:flex; }
+  #sosFallOverlay .fd-box{ width:min(420px,100%); }
+  #sosFallOverlay .fd-t{ font-size:22px; font-weight:900; margin-bottom:8px; }
+  #sosFallOverlay .fd-n{ font-size:96px; font-weight:900; line-height:1.1; font-variant-numeric:tabular-nums; }
+  #sosFallOverlay .fd-s{ font-size:15px; margin-bottom:22px; opacity:.95; }
+  #sosFallOverlay button{ display:block; width:100%; padding:20px; margin:10px 0; border-radius:14px; font-size:20px; font-weight:900; cursor:pointer; font-family:inherit; }
+  #sosFallOverlay .fd-ok{ background:#fff; color:#b71c1c; border:none; }
+  #sosFallOverlay .fd-now{ background:transparent; color:#fff; border:2px solid #fff; font-size:16px; padding:14px; }
+  html.scale-sm #sosFallOverlay{ zoom: calc(1 / 0.75); }
+  html.scale-lg #sosFallOverlay{ zoom: calc(1 / 1.25); }
+</style>
 <div id="sosPanel" class="sos-root" role="dialog" aria-label="緊急SOSビーコン">
   <div class="sos-wrap">
     <div class="sos-head">
@@ -19340,7 +19369,7 @@ document.addEventListener('keydown', function(e){
       <button class="sos-close" type="button" onclick="sosClosePanel()">閉じる ✕</button>
     </div>
     <div class="sos-tools">
-      <a class="sos-tool sos-app" href="sos/?install=1" title="SOSビーコンだけをアプリとしてインストール（電波が無くても起動可）" style="text-decoration:none">📲 アプリとして入れる</a>
+      <a class="sos-tool sos-app" href="sos/?install=1" onclick="return sosGoInstallApp(this)" title="SOSビーコンだけをアプリとしてインストール（電波が無くても起動可）" style="text-decoration:none">📲 アプリとして入れる</a>
       <button class="sos-tool" type="button" onclick="sosCopyLink()" title="このSOSビーコンのリンクをコピー">🔗 リンクコピー</button>
       <button class="sos-tool" type="button" id="sosThemeBtn" onclick="sosToggleTheme()" title="ライト／ダーク切替">☀️ ライト</button>
       <span class="sos-fs" role="group" aria-label="文字サイズ">
@@ -19376,14 +19405,56 @@ document.addEventListener('keydown', function(e){
       <div class="sos-status" id="sosSoundTestStatus"></div>
     </div>
 
+    <div class="sos-sec" id="sosFallSec">
+      <h3>② 転倒検知（自動アラーム）</h3>
+      <div class="sos-note">
+        スマホを身につけた状態で、<b>転倒のような激しい衝撃</b>を検知すると、カウントダウンのあと自動でサイレンと画面点滅を開始します。
+        誤検知のときはカウントダウン中に「大丈夫」を押せば止まります。<br>
+        ※検知が動くのは<b>この画面を開いている間だけ</b>です（画面は自動で消えないようにします）。別のアプリに切り替えたり、電源ボタンで画面を消したりすると止まります。<br>
+        ※iPhoneは開始時に「動きと方向」へのアクセス許可を求められます。「許可」を選んでください。<br>
+        ※感度「高」は軽い衝撃でも反応します。「低・中」は衝撃のあと体が動かない状態が続いたときだけ反応します。
+      </div>
+      <div class="sos-fd-opts">
+        <span>感度</span>
+        <span class="sos-seg" role="group" aria-label="転倒検知の感度">
+          <button class="sos-tool" type="button" data-sens="low" onclick="sosFallSetSens('low')">低</button>
+          <button class="sos-tool" type="button" data-sens="mid" onclick="sosFallSetSens('mid')">中</button>
+          <button class="sos-tool" type="button" data-sens="high" onclick="sosFallSetSens('high')">高</button>
+        </span>
+        <label>カウントダウン
+          <select id="sosFallCd" onchange="sosFallSetCd(this.value)">
+            <option value="10">10秒</option><option value="20">20秒</option><option value="30">30秒</option><option value="60">60秒</option>
+          </select>
+        </label>
+      </div>
+      <button class="sos-btn green" type="button" id="sosFallArmBtn" onclick="sosFallToggle()">🛡 転倒検知を開始</button>
+      <button class="sos-btn gray" type="button" onclick="sosFallTest()">🧪 テスト（検知したときの画面を出す）</button>
+      <div class="sos-fd-meter"><div id="sosFallBar"></div></div>
+      <div class="sos-fd-meter-lbl" id="sosFallMeterLbl">センサー：停止中</div>
+      <div class="sos-status" id="sosFallStatus"></div>
+    </div>
     <div class="sos-sec">
-      <h3>② 電話で通報（推奨）</h3>
+      <h3>③ 電話で通報（推奨）</h3>
       <div class="sos-note">
         通報できる状況の方は、こちらから直接通報してください。災害用伝言ダイヤルは171です。
       </div>
       <div class="sos-row">
         <a class="sos-btn red" style="text-align:center;text-decoration:none;box-sizing:border-box;line-height:1.3" href="tel:119">📞 119へ電話<br><span style="font-size:11px;font-weight:400">火事・救急・救助</span></a>
         <a class="sos-btn blue" style="text-align:center;text-decoration:none;box-sizing:border-box;line-height:1.3" href="tel:110">📞 110へ電話<br><span style="font-size:11px;font-weight:400">事件・事故</span></a>
+      </div>
+    </div>
+
+    <div class="sos-sec" id="sosWatchSec">
+      <h3>④ 24時間の転倒検知はスマートウォッチで</h3>
+      <div class="sos-note">
+        上の②は、この画面を開いている間だけ動きます（Webページの仕組み上、閉じている間は検知できません）。
+        <b>常に見守りたい場合は、スマートウォッチの転倒検出機能</b>がおすすめです。
+      </div>
+      <div class="sos-note" style="margin-bottom:0">
+        <b>Apple Watch</b>（Series 4以降・SE）：iPhoneの「Watch」アプリ →「緊急SOS」→「転倒検出」をオン。
+        激しい転倒のあと動かない状態が続くと、自動で緊急通報します。<br>
+        <b>その他のスマートウォッチ</b>：転倒検出に対応した機種があります。お使いの機種の説明書や設定画面で「転倒検出」を確認してください。<br>
+        ※あわせて、iPhoneの「ヘルスケア」→「メディカルID」、Androidの「緊急情報」に緊急連絡先を登録しておくと、通報時に家族へ連絡が届きます。
       </div>
     </div>
 
@@ -19447,6 +19518,25 @@ document.addEventListener('keydown', function(e){
     try { if (window.dwaTrack) window.dwaTrack('button', 'SOSリンクコピー'); } catch (e) {}
   };
 
+  // 「アプリとして入れる」：DWAアプリ（ホーム画面から起動）の中ではインストールできないため、
+  // Android=Chrome／iPhone=Safari で sos/ を開き直す
+  window.sosGoInstallApp = function (a) {
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    if (!standalone) return true;   // 通常のブラウザならそのままリンク先へ
+    var url = new URL(a.getAttribute('href'), location.href).href;
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) {
+      var u = new URL(url);
+      location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      return false;
+    }
+    if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      location.href = 'x-safari-' + url;   // iOS 17以降はSafariで開く。開けない場合はsos/側で案内を表示
+      setTimeout(function () { location.href = url; }, 1200);
+      return false;
+    }
+    return true;
+  };
   window.sosSetTheme(load('dwa_sos_theme') === 'light' ? 'light' : 'dark');
   window.sosSetFs(load('dwa_sos_fs') || 'm');
 })();
@@ -23904,6 +23994,254 @@ document.addEventListener('keydown',function(e){
   var n=document.getElementById('noticeOverlay');
   if(n&&n.classList.contains('open')&&window.closeNotice) window.closeNotice();
 });
+</script>
+
+<div id="sosFallOverlay" role="alertdialog" aria-live="assertive">
+  <div class="fd-box">
+    <div class="fd-t">⚠️ 転倒を検知しました</div>
+    <div class="fd-n" id="sosFallCount">20</div>
+    <div class="fd-s">秒後にサイレンを鳴らします</div>
+    <button type="button" class="fd-ok" onclick="sosFallCancel()">大丈夫（キャンセル）</button>
+    <button type="button" class="fd-now" onclick="sosFallNow()">🚨 今すぐ鳴らす</button>
+  </div>
+</div>
+<script>
+/* ============================================================
+   転倒検知（加速度センサー）
+   ・「自由落下（重力が抜ける）→ 強い衝撃」または「非常に強い衝撃」を検知
+   ・感度 低/中 は、衝撃の1〜2.5秒後に体がほぼ静止している場合のみ発報（誤検知防止）
+   ・検知後はカウントダウン → 自動でサイレン＋画面点滅
+   ・音は「開始」ボタンを押した時点で音声エンジンを起動しておく
+     （ボタン操作なしで後から音を出すとiPhone等で鳴らないため）
+   ============================================================ */
+(function () {
+  var G = 9.80665;
+  var SENS = {
+    low:  { ff: 0.35 * G, impact: 3.0 * G, impactOnly: 4.5 * G, still: true },
+    mid:  { ff: 0.45 * G, impact: 2.5 * G, impactOnly: 3.8 * G, still: true },
+    high: { ff: 0.55 * G, impact: 2.0 * G, impactOnly: 3.0 * G, still: false }
+  };
+  var STILL_SD = 3.0;           // 衝撃後の揺れ（標準偏差 m/s²）がこれ未満なら「動けない」とみなす
+  var armed = false, sens = 'mid', cdSec = 20, ctx = null, wake = null;
+  var ffStart = 0, ffAt = 0, impactAt = 0, stillBuf = [], coolUntil = 0, gotEvent = false;
+  var pending = false, cdTimer = null, cdLeft = 0;
+  var alarmOn = false, osc = null, gain = null, alarmTimer = null, high = true;
+  var $ = function (id) { return document.getElementById(id); };
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function status(t) { var e = $('sosFallStatus'); if (e) e.innerHTML = t; }
+  function vol() { var e = $('sosVol'); return e ? Math.max(0.1, Math.min(1, Number(e.value) / 100)) : 1; }
+
+  window.sosFallSetSens = function (s) {
+    if (!SENS[s]) s = 'mid'; sens = s; save('dwa_sos_fd_sens', s);
+    var bs = document.querySelectorAll('#sosFallSec .sos-seg .sos-tool');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-sens') === s);
+  };
+  window.sosFallSetCd = function (v) { cdSec = Number(v); if ([10, 20, 30, 60].indexOf(cdSec) < 0) cdSec = 20; save('dwa_sos_fd_cd', String(cdSec)); var e = $('sosFallCd'); if (e) e.value = String(cdSec); };
+
+  // ---------- 音声エンジン（ボタン操作の中で起動・解錠しておく） ----------
+  function ensureCtx() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state !== 'running') ctx.resume();
+      var b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+      s.buffer = b; s.connect(ctx.destination); s.start(0);
+    } catch (e) {}
+  }
+  function beep(freq, dur, v) {
+    if (!ctx) return;
+    try {
+      if (ctx.state !== 'running') ctx.resume();
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = 'square'; o.frequency.value = freq; g.gain.value = v;
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur);
+    } catch (e) {}
+  }
+  function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function requestWake() {
+    try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }).catch(function () {}); } catch (e) {}
+  }
+
+  // ---------- センサー処理 ----------
+  function onMotion(e) {
+    if (!armed) return;
+    var a = e.accelerationIncludingGravity;
+    if (!a || a.x == null) return;
+    gotEvent = true;
+    var m = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z), now = performance.now();
+    var bar = $('sosFallBar'); if (bar) bar.style.width = Math.min(100, m / (4 * G) * 100) + '%';
+    if (pending || alarmOn || now < coolUntil) return;
+    var s = SENS[sens];
+    // 自由落下：合成加速度がほぼ0（重力が抜けた状態）が60ms以上
+    if (m < s.ff) { if (!ffStart) ffStart = now; if (now - ffStart >= 60) ffAt = now; } else { ffStart = 0; }
+    if (!impactAt) {
+      if ((m > s.impact && ffAt && now - ffAt < 1000) || m > s.impactOnly) {
+        impactAt = now; stillBuf = []; ffAt = 0;
+        var lbl = $('sosFallMeterLbl'); if (lbl) lbl.textContent = 'センサー：衝撃を検知（' + (m / G).toFixed(1) + 'G）… 様子を確認中';
+      }
+      return;
+    }
+    if (now - impactAt < 1000) return;                       // 衝撃直後の揺れは無視
+    if (!s.still) { impactAt = 0; detected(); return; }       // 感度「高」は即カウントダウン
+    stillBuf.push(m);
+    if (now - impactAt >= 2500) {
+      var n = stillBuf.length, mean = 0, sd = 0, i;
+      for (i = 0; i < n; i++) mean += stillBuf[i]; mean /= (n || 1);
+      for (i = 0; i < n; i++) sd += (stillBuf[i] - mean) * (stillBuf[i] - mean); sd = Math.sqrt(sd / (n || 1));
+      impactAt = 0;
+      if (n >= 5 && sd < STILL_SD) detected();
+      else { var l2 = $('sosFallMeterLbl'); if (l2) l2.textContent = 'センサー：監視中（直前の衝撃は動きがあるため正常と判断）'; }
+    }
+  }
+
+  function arm() {
+    armed = true; gotEvent = false; ffStart = ffAt = impactAt = 0;
+    window.addEventListener('devicemotion', onMotion);
+    requestWake();
+    var b = $('sosFallArmBtn'); if (b) { b.textContent = '⏹ 転倒検知を停止（監視中）'; b.classList.add('armed'); }
+    var lbl = $('sosFallMeterLbl'); if (lbl) lbl.textContent = 'センサー：監視中';
+    status('🛡 転倒検知中です。この画面を開いたままにしてください。');
+    save('dwa_sos_fd_armed', '1');
+    setTimeout(function () {
+      if (armed && !gotEvent) {
+        status('⚠️ 加速度センサーの値が届いていません。この端末・ブラウザでは使えない可能性があります'
+          + '（https のページで開いているか、iPhoneは「動きと方向」を許可したかをご確認ください）。');
+      }
+    }, 3000);
+  }
+  function disarm() {
+    armed = false;
+    window.removeEventListener('devicemotion', onMotion);
+    if (wake && !alarmOn) { try { wake.release(); } catch (e) {} wake = null; }
+    var b = $('sosFallArmBtn'); if (b) { b.textContent = '🛡 転倒検知を開始'; b.classList.remove('armed'); }
+    var bar = $('sosFallBar'); if (bar) bar.style.width = '0';
+    var lbl = $('sosFallMeterLbl'); if (lbl) lbl.textContent = 'センサー：停止中';
+    status('');
+    save('dwa_sos_fd_armed', '');
+  }
+  window.sosFallToggle = function () {
+    if (armed) { disarm(); return; }
+    ensureCtx();   // ← ボタン操作の中で音声を解錠
+    if (typeof DeviceMotionEvent === 'undefined') { status('⚠️ この端末・ブラウザは加速度センサーに対応していません。'); return; }
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS && typeof DeviceMotionEvent.requestPermission === 'function') {   // iPhone / iPad は許可が必要
+      DeviceMotionEvent.requestPermission().then(function (st) {
+        if (st === 'granted') arm();
+        else status('⚠️ 「動きと方向」へのアクセスが許可されませんでした。ページを開き直して、もう一度「開始」を押し「許可」を選んでください。'
+          + '（一度「許可しない」を選んだ場合は、Safariのアドレス欄の「ぁあ」→「Webサイトの設定」から変更できます）');
+      }).catch(function () { status('⚠️ センサーの許可を確認できませんでした。もう一度押してください。'); });
+    } else {
+      // Android・PCは許可ダイアログ不要。値が届くかは arm() 内の3秒チェックで確認する
+      arm();
+    }
+  };
+
+  // ---------- 検知 → カウントダウン ----------
+  function detected() {
+    if (pending || alarmOn) return;
+    pending = true; cdLeft = cdSec;
+    $('sosFallCount').textContent = cdLeft;
+    $('sosFallOverlay').classList.add('show');
+    requestWake();
+    vibrate([400, 200, 400, 200, 400]);
+    beep(1800, 0.18, Math.min(0.6, vol()));
+    cdTimer = setInterval(function () {
+      cdLeft--;
+      $('sosFallCount').textContent = Math.max(0, cdLeft);
+      if (cdLeft <= 0) { clearInterval(cdTimer); cdTimer = null; startAlarm(); return; }
+      // 残り5秒は音を強める（本人に気づかせる）
+      beep(cdLeft <= 5 ? 2400 : 1800, 0.18, cdLeft <= 5 ? vol() : Math.min(0.6, vol()));
+      vibrate(250);
+    }, 1000);
+    try { if (window.dwaTrack) window.dwaTrack('event', 'SOS転倒検知'); } catch (e) {}
+  }
+  window.sosFallCancel = function () {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    pending = false;
+    $('sosFallOverlay').classList.remove('show');
+    coolUntil = performance.now() + 4000;
+    vibrate(0);
+    status(armed ? '🛡 キャンセルしました。転倒検知を続けています。' : 'キャンセルしました。');
+  };
+  window.sosFallNow = function () {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    ensureCtx();
+    startAlarm();
+  };
+  window.sosFallTest = function () {
+    ensureCtx();   // テストでも、そのまま待つと本番と同じくサイレンが鳴る
+    detected();
+  };
+
+  // ---------- 自動アラーム（サイレン＋画面点滅） ----------
+  function startAlarm() {
+    pending = false;
+    $('sosFallOverlay').classList.remove('show');
+    if (alarmOn) return;
+    alarmOn = true;
+    try {
+      try { if (window.sosBeaconStop) window.sosBeaconStop(); } catch (e0) {}
+      try { if (window.sosSirenStop) window.sosSirenStop(); } catch (e0) {}
+      ensureCtx();
+      osc = ctx.createOscillator(); gain = ctx.createGain();
+      osc.type = 'square'; osc.frequency.value = 2800; gain.gain.value = vol();
+      osc.connect(gain).connect(ctx.destination); osc.start();
+    } catch (e) { osc = null; }
+    var flash = $('sosFlash'), stop = $('sosFlashStop');
+    if (flash) flash.classList.add('show');
+    if (stop) stop.classList.add('show');
+    high = true;
+    alarmTimer = setInterval(function () {
+      high = !high;
+      try { if (osc) osc.frequency.setValueAtTime(high ? 2800 : 2200, ctx.currentTime); } catch (e) {}
+      try { if (gain) gain.gain.value = vol(); } catch (e) {}
+      if (flash) flash.classList.toggle('on', high);
+    }, 350);
+    vibrate([1000, 300, 1000, 300, 1000, 300, 1000]);
+    requestWake();
+    try { if (window.dwaTrack) window.dwaTrack('event', 'SOS転倒検知_自動アラーム'); } catch (e) {}
+  }
+  function stopAlarm() {
+    if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+    pending = false;
+    var ov = $('sosFallOverlay'); if (ov) ov.classList.remove('show');
+    if (!alarmOn) return;
+    alarmOn = false;
+    if (alarmTimer) { clearInterval(alarmTimer); alarmTimer = null; }
+    if (osc) { try { osc.stop(); } catch (e) {} osc = null; gain = null; }
+    var flash = $('sosFlash'), stop = $('sosFlashStop');
+    if (flash) flash.classList.remove('show', 'on');
+    if (stop) stop.classList.remove('show');
+    vibrate(0);
+    coolUntil = performance.now() + 5000;
+    status(armed ? '🛡 アラームを停止しました。転倒検知を続けています。' : 'アラームを停止しました。');
+  }
+  window.sosFallAlarmStop = stopAlarm;
+
+  // 共通の「■ 停止」ボタンで転倒アラームも止まるようにする
+  function wrapStop() {
+    var orig = window.sosAlarmStopAll;
+    if (typeof orig !== 'function' || orig._fd) return;
+    var w = function () { try { orig.apply(this, arguments); } catch (e) {} stopAlarm(); };
+    w._fd = true; window.sosAlarmStopAll = w;
+  }
+  wrapStop();
+  document.addEventListener('DOMContentLoaded', wrapStop);
+  window.addEventListener('load', wrapStop);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible') return;
+    if (armed || alarmOn) { requestWake(); try { if (ctx && ctx.state !== 'running') ctx.resume(); } catch (e) {} }
+  });
+
+  sosFallSetSens(load('dwa_sos_fd_sens') || 'mid');
+  sosFallSetCd(load('dwa_sos_fd_cd') || '20');
+  if (load('dwa_sos_fd_armed') === '1') {
+    status('前回は転倒検知を使っていました。続ける場合は「🛡 転倒検知を開始」を押してください（安全のため自動では再開しません）。');
+  }
+})();
 </script>
 </body>
 </html>
