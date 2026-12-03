@@ -25320,5 +25320,45 @@ document.addEventListener('keydown',function(e){
   };
 })();
 </script>
+<style>
+  /* ===== 新しいSOSアプリを本体の上に重ねて表示 ===== */
+  #sosAppOverlay{ display:none; position:fixed; inset:0; z-index:99992; background:#0a0c10; }
+  #sosAppOverlay.open{ display:block; }
+  #sosAppFrame{ display:block; width:100%; height:100%; border:0; background:#0a0c10; }
+  html.sos-app-open, html.sos-app-open body{ overflow:hidden !important; }
+  html.scale-sm #sosAppOverlay{ zoom: calc(1 / 0.75); }
+  html.scale-lg #sosAppOverlay{ zoom: calc(1 / 1.25); }
+</style>
+<script>
+/* ============================================================
+   ヘッダーのSOSボタン・?sos=1 で、新しいSOSアプリ（sos/）を開く
+   ・本体ページの上に重ねて表示（閉じれば本体に戻る）
+   ・閉じている間も監視（転倒・地震・防犯）は続き、検知すると自動で開く
+   ・旧SOSパネルは sosOpenLegacyPanel() で開ける（通常は使わない）
+   ============================================================ */
+(function () {
+  var ov = null, fr = null;
+  var ALLOW = 'camera; microphone; geolocation; fullscreen; screen-wake-lock; clipboard-write; web-share; accelerometer; gyroscope; autoplay';
+  function ensure() {
+    if (ov) return;
+    ov = document.createElement('div'); ov.id = 'sosAppOverlay';
+    fr = document.createElement('iframe'); fr.id = 'sosAppFrame'; fr.title = '緊急SOSビーコン';
+    fr.setAttribute('allow', ALLOW); fr.setAttribute('allowfullscreen', '');
+    fr.src = 'sos/?embed=1';
+    ov.appendChild(fr); document.body.appendChild(ov);
+  }
+  window.sosOpenLegacyPanel = window.sosOpenPanel;
+  window.sosOpenPanel = function () {
+    ensure();
+    ov.classList.add('open'); document.documentElement.classList.add('sos-app-open');
+    try { fr.focus(); } catch (e) {}
+    try { if (window.dwaTrack) window.dwaTrack('button', 'SOSビーコンを開く'); } catch (e) {}
+  };
+  window.sosClosePanel = function () {
+    if (ov) ov.classList.remove('open');
+    document.documentElement.classList.remove('sos-app-open');
+  };
+})();
+</script>
 </body>
 </html>
