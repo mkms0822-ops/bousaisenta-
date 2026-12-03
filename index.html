@@ -12311,7 +12311,7 @@ const tourSteps = [
   { sel:'.hp-header', title:'防災情報センターへようこそ', text:'地震速報をリアルタイムで表示する防災情報サイトです。ヘッダー右のこの機器パネルに、LIVE表示・現在時刻・更新ボタン・メニューがまとまっています。主な使い方を簡単にご案内します。' },
   { sel:'[data-tour="emg-plate"]', title:'🚨 緊急対応マニュアル', text:'ヘッダーの「緊急対応」プレートです。タップすると、サイトを離れずにその場で緊急対応マニュアルが全画面表示されます。地震・火災・救急・台風・防犯など、いざという時の対応手順を状況を選ぶだけで確認でき、「✕ 閉じる」で元の画面にそのまま戻れます。', fallbackToTop:true },
   { sel:'[data-tour="diag-plate"]', title:'🗾 被害想定診断ツール', text:'「被害想定診断ツール」ボタンです。都道府県を選ぶだけで、活断層マップ・地震の発生確率・想定される死者数や経済損失などを即座に確認できます。お住まいの地域のリスクをチェックしてみましょう。', fallbackToTop:true },
-  { sel:'#sosHeaderBtn', title:'🆘 緊急SOSビーコン', text:'ヘッダーの赤い「SOS」ボタンです。通信が無くても使える「音・光ビーコン」（画面をSOS信号で点滅させ、大音量アラームで居場所を知らせる）と、救急車式の連続サイレンが使えます。119・110へのワンタップ発信も可能です。', fallbackToTop:true },
+  { sel:'#sosHeaderBtn', title:'🆘 緊急SOSビーコン', text:'ヘッダーの赤い「SOS」ボタンです。通信が無くても使える「音・光ビーコン」（画面をSOS信号で点滅させ、大音量アラームで居場所を知らせる）と、救急車式の連続サイレンが使えます。119・110へのワンタップ発信も可能です。パネル上部の「📲 アプリとして入れる」から、SOSビーコンだけをホーム画面にインストールすることもできます。', fallbackToTop:true },
   { sel:'[data-tour="tempmap"]', title:'🌡️ 全国 最高気温予測マップ', text:'SOSボタンの下にある「最高気温」ボタンです。タップすると全国の最高気温予測マップが開き、今日どこがどれくらい暑くなるかをひと目で確認できます。猛暑日や熱中症警戒アラートが出る日は、外出や運動の計画を立てる前にチェックしてみてください。', fallbackToTop:true },
   { sel:'[data-tour="live"]', title:'🟢 LIVE・現在時刻', text:'ヘッダー右の機器パネルです。赤いランプが点滅していれば「LIVE（リアルタイム配信中）」を表し、その下の窓に現在時刻が表示されます。地震データは自動で更新され続けます。' },
   { sel:'#siteRefreshBtn', title:'🔄 最新情報に更新', text:'パネル内の丸い矢印ボタンです。自動更新を待たずに、いますぐ最新の地震・気象情報を取り込みたいときにタップします。表示が古いと感じたらここを押してください。', fallbackToTop:true },
@@ -19257,6 +19257,47 @@ document.addEventListener('keydown', function(e){
   .sos-btn.sos-locked{ background:#37474f !important; color:#90a4ae !important;
     opacity:.55; pointer-events:none; }
 
+
+  /* ===== SOSヘッダーツール（リンクコピー・ライト/ダーク・文字サイズ） ===== */
+  .sos-tools{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 14px; }
+  .sos-tool{ background:#1f262e; border:1px solid #546e7a; color:#cfd8dc; border-radius:8px;
+    padding:8px 11px; font-size:13px; cursor:pointer; font-family:inherit; line-height:1.2; }
+  .sos-tool:active{ transform:scale(.95); }
+  .sos-fs{ display:inline-flex; }
+  .sos-fs .sos-tool{ border-radius:0; margin-left:-1px; min-width:38px; }
+  .sos-fs .sos-tool:first-child{ border-radius:8px 0 0 8px; margin-left:0; }
+  .sos-fs .sos-tool:last-child{ border-radius:0 8px 8px 0; }
+  .sos-fs .sos-tool.on{ background:#ff8a80; color:#1a1a1a; border-color:#ff8a80; font-weight:800; }
+  .sos-tool.sos-app{ background:#c62828; border-color:#ff8a80; color:#fff; font-weight:800; }
+  .sos-light .sos-tool.sos-app{ background:#c62828; border-color:#c62828; color:#fff; }
+  .sos-copy-msg{ flex-basis:100%; font-size:12px; color:#a5d6a7; min-height:0; word-break:break-all; }
+  .sos-copy-msg:empty{ display:none; }
+  /* 文字サイズ（パネル内だけを拡大縮小。小=85%／中=100%／大=120%） */
+  .sos-root.sos-fs-s .sos-wrap{ zoom:.85; }
+  .sos-root.sos-fs-l .sos-wrap{ zoom:1.2; }
+  /* 音量スライダー・注意書き */
+  .sos-vol{ display:flex; align-items:center; gap:10px; font-size:14px; color:#cfd8dc; margin:10px 0 4px; }
+  .sos-vol input{ flex:1; accent-color:#ff5252; height:28px; }
+  .sos-vol b{ min-width:3.5em; text-align:right; color:#ff8a80; }
+  .sos-warn{ background:rgba(255,82,82,.12); border:1px solid rgba(255,82,82,.55); color:#ffcdd2;
+    border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.65; margin-bottom:14px; }
+  /* ===== ライトモード ===== */
+  .sos-root.sos-light{ background:#f5f7fa; color:#1c2329; }
+  .sos-light .sos-title{ color:#c62828; }
+  .sos-light .sos-sec{ background:#fff; border-color:#d0d7de; }
+  .sos-light .sos-sec h3{ color:#00796b; }
+  .sos-light .sos-note{ color:#455a64; }
+  .sos-light .sos-status{ color:#8a5a00; }
+  .sos-light .sos-toggle, .sos-light .sos-vol{ color:#263238; }
+  .sos-light .sos-vol b{ color:#c62828; }
+  .sos-light .sos-close, .sos-light .sos-tool{ background:#fff; color:#37474f; border-color:#b0bec5; }
+  .sos-light .sos-fs .sos-tool.on{ background:#c62828; color:#fff; border-color:#c62828; }
+  .sos-light .sos-copy-msg{ color:#2e7d32; }
+  .sos-light .sos-warn{ background:#ffebee; color:#b71c1c; border-color:#ef9a9a; }
+  .sos-light .sos-lock-msg{ background:#fff8e1; color:#7a5c00; border-color:#ffca28; }
+  .sos-light .sos-btn.gray{ background:#607d8b; }
+  #sosPanel.sos-light{ background:#f5f7fa; }
+
   /* ===== 点滅オーバーレイ ===== */
   #sosFlash{ display:none; position:fixed; inset:0; z-index:99998; background:#000; }
   #sosFlash.on{ background:#fff; }
@@ -19292,11 +19333,28 @@ document.addEventListener('keydown', function(e){
   html.scale-lg #sosFlash, html.scale-lg #sosFlashStop{ zoom: calc(1 / 1.25); }
 </style>
 
-<div id="sosPanel" role="dialog" aria-label="緊急SOSビーコン">
+<div id="sosPanel" class="sos-root" role="dialog" aria-label="緊急SOSビーコン">
   <div class="sos-wrap">
     <div class="sos-head">
       <div class="sos-title">// 緊急SOSビーコン</div>
       <button class="sos-close" type="button" onclick="sosClosePanel()">閉じる ✕</button>
+    </div>
+    <div class="sos-tools">
+      <a class="sos-tool sos-app" href="sos/?install=1" title="SOSビーコンだけをアプリとしてインストール（電波が無くても起動可）" style="text-decoration:none">📲 アプリとして入れる</a>
+      <button class="sos-tool" type="button" onclick="sosCopyLink()" title="このSOSビーコンのリンクをコピー">🔗 リンクコピー</button>
+      <button class="sos-tool" type="button" id="sosThemeBtn" onclick="sosToggleTheme()" title="ライト／ダーク切替">☀️ ライト</button>
+      <span class="sos-fs" role="group" aria-label="文字サイズ">
+        <button class="sos-tool" type="button" data-fs="s" onclick="sosSetFs('s')" title="文字サイズ：小">小</button>
+        <button class="sos-tool" type="button" data-fs="m" onclick="sosSetFs('m')" title="文字サイズ：中">中</button>
+        <button class="sos-tool" type="button" data-fs="l" onclick="sosSetFs('l')" title="文字サイズ：大">大</button>
+      </span>
+      <div class="sos-copy-msg" id="sosCopyMsg"></div>
+    </div>
+    <div class="sos-warn">
+      🔊 <b>アラーム音量は最初から最大（100%）</b>です。<br>
+      ブラウザからはスマホ本体の音量を変更できないため、<b>開始前に本体の音量アップボタンを押し切って「メディア音量」を最大</b>にしてください。<br>
+      iPhone：iOS 17以降は消音スイッチONでも鳴ります（それより古いiOSはスイッチを解除してください）。<br>
+      Android：マナーモード・サイレントモードでも鳴ります（メディア音量で再生するため）。メディア音量が0の場合と、「サイレントモード（おやすみモード）」でメディアの音を許可していない場合は鳴りません。
     </div>
 
     <div class="sos-sec">
@@ -19304,12 +19362,12 @@ document.addEventListener('keydown', function(e){
       <div class="sos-note">
         画面をSOSモールス信号（・・・－－－・・・）で点滅させ、高音アラームを鳴らします。
         瓦礫の下や暗所で居場所を知らせる用途です。<b>電波が無くても動きます。</b><br>
-        ※開始前に <b>音量（メディア音量）と画面の明るさを最大</b> にしてください。<br>
-        ※iPhoneは本体横の消音スイッチがONだと音が鳴りません。スイッチを解除してください。<br>
+        ※開始前に <b>画面の明るさを最大</b> にしてください（音量は上の注意を参照）。<br>
         ※光の点滅が体質に合わない方は「光」をオフにしてください。<br>
         <b>サイレン</b>は2種類の高音を交互に鳴らし続ける連続警報音です（光なし・通信不要）。
         同じ音量でも救急車のサイレンと同じ原理で、人の耳に格段に気づかれやすい方式です。
       </div>
+      <label class="sos-vol">音量 <input type="range" id="sosVol" min="10" max="100" step="5" value="100"> <b id="sosVolLabel">100%</b></label>
       <label class="sos-toggle"><input type="checkbox" id="sosOptSound" checked> 音（高音アラーム）</label>
       <label class="sos-toggle"><input type="checkbox" id="sosOptLight" checked> 光（画面点滅）</label>
       <button class="sos-btn red" type="button" onclick="sosBeaconStart()">▶ ビーコン開始</button>
@@ -19335,6 +19393,64 @@ document.addEventListener('keydown', function(e){
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  var root = document.querySelector('.sos-root');
+  if (!root) return;
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  // ---------- ライト／ダーク ----------
+  window.sosSetTheme = function (t) {
+    var light = (t === 'light');
+    root.classList.toggle('sos-light', light);
+    var b = document.getElementById('sosThemeBtn');
+    if (b) b.textContent = light ? '🌙 ダーク' : '☀️ ライト';
+    save('dwa_sos_theme', light ? 'light' : 'dark');
+  };
+  window.sosToggleTheme = function () {
+    window.sosSetTheme(root.classList.contains('sos-light') ? 'dark' : 'light');
+  };
+
+  // ---------- 文字サイズ（小・中・大） ----------
+  window.sosSetFs = function (s) {
+    if (s !== 's' && s !== 'l') s = 'm';
+    root.classList.remove('sos-fs-s', 'sos-fs-l');
+    if (s !== 'm') root.classList.add('sos-fs-' + s);
+    var bs = root.querySelectorAll('.sos-fs .sos-tool');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-fs') === s);
+    save('dwa_sos_fs', s);
+  };
+
+  // ---------- リンクコピー ----------
+  function shareUrl() {
+    var u = location.href.split('#')[0].split('?')[0];
+    return u + '?sos=1';
+  }
+  window.sosCopyLink = function () {
+    var url = shareUrl(), msg = document.getElementById('sosCopyMsg');
+    function ok() { if (msg) { msg.textContent = '✅ リンクをコピーしました：' + url; setTimeout(function () { msg.textContent = ''; }, 5000); } }
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, url.length);
+        var done = document.execCommand('copy'); document.body.removeChild(ta);
+        if (done) { ok(); return; }
+      } catch (e) {}
+      if (msg) msg.textContent = 'コピーできませんでした。次のリンクを長押ししてコピーしてください：' + url;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(ok).catch(legacy);
+    } else { legacy(); }
+    try { if (window.dwaTrack) window.dwaTrack('button', 'SOSリンクコピー'); } catch (e) {}
+  };
+
+  window.sosSetTheme(load('dwa_sos_theme') === 'light' ? 'light' : 'dark');
+  window.sosSetFs(load('dwa_sos_fs') || 'm');
+})();
+</script>
 
 <div id="sosFlash" aria-hidden="true"></div>
 <button id="sosFlashStop" type="button" onclick="sosAlarmStopAll()">■ 停止</button>
@@ -19390,6 +19506,20 @@ document.addEventListener('keydown', function(e){
   var flashEl = document.getElementById('sosFlash');
   var stopBtn = document.getElementById('sosFlashStop');
 
+  // ---------- 音量（デフォルト最大）と消音スイッチ対策 ----------
+  var sosVolEl = document.getElementById('sosVol'), sosVolLabel = document.getElementById('sosVolLabel');
+  function sosVol() { return sosVolEl ? Math.max(0.1, Math.min(1, Number(sosVolEl.value) / 100)) : 1; }
+  if (sosVolEl) sosVolEl.addEventListener('input', function () {
+    if (sosVolLabel) sosVolLabel.textContent = sosVolEl.value + '%';
+    try { if (sirenGain) sirenGain.gain.value = sosVol(); } catch (e) {}
+    try { if (_sosFallbackAudio && sirenOn) _sosFallbackAudio.volume = sosVol(); } catch (e) {}
+  });
+  // iOS 17+：消音スイッチONでもWeb Audioを鳴らす（メディア再生扱いにする）
+  function sosAudioSessionPlayback() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  }
+  sosAudioSessionPlayback();
+
   // ---------- 予備ブザー：WebAudioが動かない端末では<audio>のビープ音に自動切替 ----------
   var _sosFallbackAudio = null;
   function sosBuildBeepWav_() {
@@ -19425,13 +19555,13 @@ document.addEventListener('keydown', function(e){
       var t = audioCtx.currentTime;
       try {
         gainNode.gain.cancelScheduledValues(t);
-        gainNode.gain.setTargetAtTime(on ? 1.0 : 0.0001, t, 0.005);   // 1.0=デジタル最大出力
+        gainNode.gain.setTargetAtTime(on ? sosVol() : 0.0001, t, 0.005);   // 1.0=デジタル最大出力
       } catch (e) {
-        gainNode.gain.value = on ? 1.0 : 0.0001;   // 古いWebView向け
+        gainNode.gain.value = on ? sosVol() : 0.0001;   // 古いWebView向け
       }
     }
     if (_sosFallbackAudio) {
-      _sosFallbackAudio.volume = on ? 1 : 0;       // 予備ブザーもSOSパターンで鳴らす
+      _sosFallbackAudio.volume = on ? sosVol() : 0;       // 予備ブザーもSOSパターンで鳴らす
     }
   }
 
@@ -19471,6 +19601,7 @@ document.addEventListener('keydown', function(e){
 
     if (useSound) {
       try {
+        sosAudioSessionPlayback();
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         // 一部ブラウザ(Android Chrome/iOS Safari)は生成直後が「一時停止(suspended)」
         // 状態のため、明示的に再開しないと音が出ない
@@ -19516,10 +19647,11 @@ document.addEventListener('keydown', function(e){
   window.sosSoundTest = function () {
     var out = document.getElementById('sosSoundTestStatus');
     try {
+      sosAudioSessionPlayback();
       var c = new (window.AudioContext || window.webkitAudioContext)();
       if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
       var o = c.createOscillator(), g = c.createGain();
-      o.type = 'square'; o.frequency.value = 2000; g.gain.value = 0.5;
+      o.type = 'square'; o.frequency.value = 2000; g.gain.value = sosVol();
       o.connect(g).connect(c.destination);
       o.start();
       out.textContent = '🔊 テスト音を再生中…（1秒）';
@@ -19529,7 +19661,7 @@ document.addEventListener('keydown', function(e){
         try { c.close(); } catch (e) {}
         if (st === 'running') {
           out.innerHTML = '✅ 音声エンジンは正常に動いています。<b>それでも聞こえなかった場合は端末側の設定です：</b><br>'
-            + '① メディア音量…このまま本体の音量アップボタンを押し、表示されるバーが「メディア」で0でないか確認<br>'
+            + '① メディア音量…このまま本体の音量アップボタンを押し切り、「メディア」のバーを最大に<br>'
             + '② マナーモード／ミュートを解除<br>'
             + '③ Bluetooth…イヤホン・時計・車などに接続中だと音はそちらに流れます。Bluetoothを一時OFFにして再テスト<br>'
             + '④ HDMI・外部ディスプレイ接続中は音がそちらに出力され、本体からは鳴りません';
@@ -19551,6 +19683,7 @@ document.addEventListener('keydown', function(e){
     try { window.sosBeaconStop(); } catch (e) {}   // ビーコンと同時には鳴らさない
     sirenOn = true;
     try {
+      sosAudioSessionPlayback();
       sirenCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (sirenCtx.state === 'suspended') { try { sirenCtx.resume(); } catch (e2) {} }
       // 音声アンロック（無音バッファ）
@@ -19563,7 +19696,7 @@ document.addEventListener('keydown', function(e){
       sirenGain = sirenCtx.createGain();
       sirenOsc.type = 'square';
       sirenOsc.frequency.value = 2800;
-      sirenGain.gain.value = 1.0;   // デジタル最大出力
+      sirenGain.gain.value = sosVol();   // 既定は100%＝デジタル最大出力
       sirenOsc.connect(sirenGain).connect(sirenCtx.destination);
       sirenOsc.start();
       sirenHigh = true;
@@ -19574,7 +19707,7 @@ document.addEventListener('keydown', function(e){
         try { sirenOsc.frequency.setValueAtTime(f, sirenCtx.currentTime); }
         catch (e4) { try { sirenOsc.frequency.value = f; } catch (e5) {} }
         // 予備ブザー使用時は音量の強弱で疑似サイレン化
-        if (_sosFallbackAudio) { _sosFallbackAudio.volume = sirenHigh ? 1 : 0.15; }
+        if (_sosFallbackAudio) { _sosFallbackAudio.volume = sirenHigh ? sosVol() : sosVol() * 0.15; }
       }, 350);
     } catch (e) { sirenCtx = null; sirenOsc = null; sirenGain = null; }
     // WebAudioが動かない端末は予備ブザーへ自動フォールバック
