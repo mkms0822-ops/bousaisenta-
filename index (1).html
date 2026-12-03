@@ -484,7 +484,10 @@
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
-  function showHelp(html) { help.innerHTML = html; help.classList.add('show'); }
+  function showHelp(html, noDiag) {
+    help.innerHTML = html + (noDiag ? '' : '<button type="button" class="sos-btn gray" style="margin:12px 0 0;font-size:14px;padding:11px" onclick="sosInstallDiag()">🩺 インストールできない原因を調べる</button><div id="sosDiagOut"></div>');
+    help.classList.add('show');
+  }
 
   var params = new URLSearchParams(location.search);
   // LINE・Instagram・Facebook等のアプリ内ブラウザ（ここではインストール不可）
@@ -514,13 +517,13 @@
   // Android / PC の Chrome・Edge：インストール確認を出せる状態になったら保持
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
-    deferred = e;
+    deferred = e; window.__sosBipFired = true;
     btn.style.display = '';
   });
   window.addEventListener('appinstalled', function () {
     deferred = null;
     btn.style.display = 'none';
-    showHelp('✅ <b>インストールしました。</b>ホーム画面の赤い「SOS」アイコンから、電波が無くても起動できます。');
+    showHelp('✅ <b>インストールしました。</b>ホーム画面の赤い「SOS」アイコンから、電波が無くても起動できます。', true);
   });
 
 
@@ -538,6 +541,95 @@
     }
     if (_isIOS) { location.href = 'x-safari-' + url; return; }   // iOS 17以降：Safariで開く
     window.open(url, '_blank');
+  };
+
+
+  // ---------- インストール診断：この端末でインストールできない理由をその場で調べて表示 ----------
+  window.sosInstallDiag = function () {
+    var out = document.getElementById('sosDiagOut');
+    if (!out) return;
+    out.innerHTML = '<div style="margin-top:10px">🩺 調べています…</div>';
+    var rows = [], plain = [];
+    function row(level, title, detail) {
+      var icon = level === 'ok' ? '✅' : (level === 'warn' ? '⚠️' : '❌');
+      rows.push('<div style="margin:6px 0">' + icon + ' <b>' + title + '</b>' + (detail ? '<br><span style="font-size:12px;opacity:.9">' + detail + '</span>' : '') + '</div>');
+      plain.push(icon + ' ' + title + (detail ? '：' + detail.replace(/<[^>]+>/g, '') : ''));
+    }
+    function getJson(url) {
+      return fetch(url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+    function exists(url) {
+      return fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    }
+    var here = location.href.split('#')[0].split('?')[0];
+    var manifestEl = document.querySelector('link[rel="manifest"]');
+    var manifestUrl = manifestEl ? new URL(manifestEl.getAttribute('href'), here).href : '';
+    var browser = /Line\//i.test(ua) ? 'LINE内ブラウザ' : /FBAN|FBAV|Instagram|Twitter|MicroMessenger|YJApp|GSA\//i.test(ua) ? 'アプリ内ブラウザ'
+      : /SamsungBrowser/i.test(ua) ? 'Samsung Internet' : /EdgA?\//i.test(ua) ? 'Edge' : /CriOS/i.test(ua) ? 'Chrome（iPhone）'
+      : /FxiOS|Firefox/i.test(ua) ? 'Firefox' : /Chrome\//i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : '不明';
+
+    // 1. 通信方式
+    if (location.protocol === 'https:' || location.hostname === 'localhost') row('ok', 'https で開いています');
+    else row('ng', 'https で開いていません', 'インストールは https のページでのみ可能です（ファイルを直接開いた場合も不可）。');
+    // 2. ブラウザ
+    if (inAppBrowser) row('ng', 'アプリ内ブラウザで開いています（' + browser + '）', (isIOS ? 'Safari' : 'Chrome') + 'で開き直してください。');
+    else if (isIOS && browser !== 'Safari' && browser !== 'Chrome（iPhone）') row('warn', 'ブラウザ：' + browser, 'iPhoneはSafariでの追加が確実です。');
+    else if (isAndroid && browser === 'Firefox') row('warn', 'ブラウザ：Firefox', 'Firefoxはメニューの「インストール」から追加します。うまくいかなければChromeで開いてください。');
+    else row('ok', 'ブラウザ：' + browser + (isIOS ? '（iPhone/iPad）' : isAndroid ? '（Android）' : ''));
+    // 3. 表示状態
+    if (isStandalone() && !inOtherApp) row('ok', 'SOSアプリとして起動中です（インストール済み）');
+    else if (inOtherApp) row('ng', '「防災情報センター」アプリの中で開いています', 'ブラウザで開き直す必要があります。');
+
+    var tasks = [];
+    // 4. マニフェストとアイコン
+    tasks.push(manifestUrl ? getJson(manifestUrl).then(function (m) {
+      var icons = (m.icons || []).map(function (i) { return new URL(i.src, manifestUrl).href; });
+      return Promise.all(icons.map(exists)).then(function (res) {
+        var bad = icons.filter(function (u, i) { return !res[i]; });
+        if (bad.length) row('ng', 'アイコン画像が見つかりません（' + bad.length + '件）', bad.map(function (u) { return u.replace(location.origin, ''); }).join('<br>') + '<br>icons フォルダごとアップロードされているか確認してください。');
+        else row('ok', 'アプリ設定（manifest）とアイコン ' + icons.length + '件を読み込めました');
+      });
+    }).catch(function (e) {
+      row('ng', 'アプリ設定ファイル（manifest.webmanifest）を読み込めません', String(e.message || e) + '<br>' + manifestUrl.replace(location.origin, '') + ' がアップロードされているか確認してください。');
+    }) : Promise.resolve(row('ng', 'アプリ設定（manifest）の指定がありません')));
+    // 5. Service Worker
+    tasks.push(('serviceWorker' in navigator) ? navigator.serviceWorker.getRegistration(here).then(function (reg) {
+      var ctl = navigator.serviceWorker.controller;
+      var mine = reg && reg.active && /sw\.js$/.test(reg.active.scriptURL) && reg.scope === new URL('./', here).href;
+      if (mine) row('ok', 'オフライン用の仕組み（sw.js）が動いています');
+      else if (reg) row('warn', '別のService Workerがこのページを担当しています', (reg.active ? reg.active.scriptURL.replace(location.origin, '') : '') + '<br>ページを一度再読み込みしてから、もう一度お試しください。');
+      else row('warn', 'オフライン用の仕組み（sw.js）がまだ動いていません', 'ページを再読み込みしてください。続く場合は sw.js がこのページと同じフォルダにあるか確認してください。');
+    }).catch(function () { row('warn', 'Service Workerの状態を確認できませんでした'); }) : Promise.resolve(row('ng', 'このブラウザはオフライン機能に対応していません')));
+    // 6. 防災情報センター本体のアプリ範囲と重なっていないか
+    tasks.push(getJson(new URL('../manifest.json', here).href).then(function (pm) {
+      var base = new URL('../manifest.json', here).href;
+      var scope = new URL(pm.scope || pm.start_url ? (pm.scope || new URL('.', new URL(pm.start_url, base)).href) : './', base).href;
+      if (here.indexOf(scope) === 0) {
+        row('ng', '「' + (pm.short_name || pm.name || '本体') + '」アプリの範囲内に置かれています',
+          '本体アプリ（範囲：' + scope.replace(location.origin, '') + '）の中にあるため、本体アプリを入れている端末では<b>SOSアプリを別にインストールできない場合があります</b>。'
+          + 'SOSアプリは本体と別の場所（別リポジトリ）に置いてください。');
+      }
+    }).catch(function () { /* 本体のmanifestが無い＝重なりなし */ }));
+
+    Promise.all(tasks).then(function () {
+      // 7. インストール確認画面の準備状況
+      if (isIOS) row('ok', 'iPhone/iPadは「共有」→「ホーム画面に追加」で入れます', 'ボタンから直接インストール画面は出せない仕様です。');
+      else if (deferred) row('ok', 'インストール画面を出せる状態です', '上の「📲 インストール」をもう一度押してください。');
+      else if (window.__sosBipFired) row('warn', 'インストール画面は一度表示済みです', 'もう一度出すにはページを再読み込みするか、ブラウザのメニューから「アプリをインストール」を選んでください。');
+      else row('warn', 'ブラウザがインストール画面を用意していません', '①上の❌があればそれが原因です　②すでにインストール済み（ホーム画面・アプリ一覧を確認）　③以前「インストールしない」を選んだ　④'
+        + (isAndroid ? 'Chromeの︙メニュー →「ホーム画面に追加」→「インストール」でも追加できます。' : 'ブラウザのメニューから「アプリをインストール」を選んでください。'));
+      var text = '【SOSアプリ インストール診断】\n' + here + '\n' + ua + '\n' + plain.join('\n');
+      out.innerHTML = '<div style="margin-top:12px;border-top:1px dashed #607d8b;padding-top:8px">' + rows.join('') + '</div>'
+        + '<button type="button" class="sos-btn gray" style="font-size:14px;padding:11px" id="sosDiagCopy">📋 診断結果をコピー（問い合わせ用）</button>';
+      document.getElementById('sosDiagCopy').onclick = function () {
+        var done = function () { this.textContent = '✅ コピーしました'; }.bind(this);
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(function () { prompt('コピーしてください', text); });
+        else prompt('コピーしてください', text);
+      };
+    });
   };
 
   window.sosInstall = function () {
