@@ -94,6 +94,12 @@
   .sos-sec-cam{ position:relative; width:100%; max-width:320px; margin:10px auto 0; border-radius:10px; overflow:hidden; background:#000; }
   .sos-sec-cam video{ display:block; width:100%; height:auto; }
   .sos-sec-cam canvas{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #sosSecWarn{ display:none; position:fixed; inset:0; z-index:99990; pointer-events:none; align-items:flex-end; justify-content:center; padding:calc(24px + env(safe-area-inset-bottom)) 16px;
+    animation:sosSecWarnBlink .7s linear infinite; }
+  #sosSecWarn.show{ display:flex; }
+  #sosSecWarn div{ background:rgba(0,0,0,.7); color:#fff; font-weight:900; font-size:20px; padding:10px 16px; border-radius:12px; text-align:center; }
+  @keyframes sosSecWarnBlink{ 0%,49%{ background:rgba(255,0,0,.6); } 50%,100%{ background:rgba(255,0,0,0); } }
+  html.scale-sm #sosSecWarn{ zoom: calc(1 / 0.75); } html.scale-lg #sosSecWarn{ zoom: calc(1 / 1.25); }
 </style>
 <style>
   /* ===== 地震検知モード ===== */
@@ -661,6 +667,7 @@
       ・<b>音だけ</b>：部屋のどこでガラスが割れても反応（スマホを置く場所を選ばない）<br>
       ・<b>振動だけ</b>：マイクを使わない（スマホを窓枠・ドア付近に置く）<br>
       ・<b>カメラ</b>：映像から<b>人</b>（または動き）を検知。出入口や窓が映る向きに置き、<b>明るい場所</b>で使うと確実です（暗いと検知しにくい）。人の判定AIは<b>初回だけ通信して読み込み</b>ます。<br>
+      　「距離で警戒」をオンにすると、<b>先に「距離合わせ」</b>（カメラの約1m先に立つ）が必要です。人の大きさから距離を推定し、<b>約2m以内で画面が赤く点滅、約1m以内で警報音</b>が鳴ります（推定のため誤差があります）。<br>
       ※この画面を開いたまま、充電しながらお使いください（<b>🔒キオスクモード併用推奨</b>）。<br>
       ※マイクの音・カメラの映像は端末内で解析するだけで、録音・録画・送信はしません。<br>
       ※音声で「通報します」と流れますが、<b>実際の通報は行いません</b>（威嚇用）。
@@ -685,6 +692,9 @@
     <div class="sos-fd-opts" id="sosSecCamOpts" style="display:none">
       <label>検知対象 <select id="sosSecCamTarget" onchange="sosSecSaveCam()"><option value="person">人（AIで判定）</option><option value="motion">動き全般（軽量）</option></select></label>
       <label>カメラ <select id="sosSecCamFace" onchange="sosSecSaveCam()"><option value="user">前面</option><option value="environment">背面</option></select></label>
+      <label><input type="checkbox" id="sosSecCamDist" onchange="sosSecSaveCam()"> 距離で警戒（2m：赤く点滅／1m：警報音）</label>
+      <button class="sos-tool" type="button" id="sosSecCalBtn" onclick="sosSecCalibrate()">📏 距離合わせ（1m）</button>
+      <span id="sosSecCalState" style="font-size:12px;color:#90a4ae"></span>
     </div>
     <div class="sos-fd-opts">
       <label>開始まで <select id="sosSecExit" onchange="sosSecSaveOpt()"><option value="10">10秒</option><option value="30">30秒</option><option value="60">60秒</option></select></label>
@@ -1651,6 +1661,7 @@
 })();
 </script>
 
+<div id="sosSecWarn" aria-hidden="true"><div>⚠️ 人が約2m以内に接近しています</div></div>
 <div id="sosSecOverlay" role="alertdialog" aria-live="assertive">
   <div class="fd-box">
     <div class="fd-t">🚨 侵入を検知しました</div>
@@ -1817,7 +1828,7 @@
       base = m; vibNoise = Math.min(0.5, Math.sqrt(sd / n));
     }
     state = 'armed';
-    status('🔐 <b>防犯モード作動中</b>（' + ({ both: '音と振動', sound: '音だけ', vib: '振動だけ', cam: 'カメラ' })[mode] + '・感度' + ({ low: '低', mid: '中', high: '高' })[sens] + '）。この画面を開いたままにしてください。' + (camFallback ? '<br>※AIを読み込めなかったため、「動き全般」で検知します。' : ''));
+    status('🔐 <b>防犯モード作動中</b>（' + ({ both: '音と振動', sound: '音だけ', vib: '振動だけ', cam: 'カメラ' })[mode] + '・感度' + ({ low: '低', mid: '中', high: '高' })[sens] + '）。この画面を開いたままにしてください。' + (camFallback ? '<br>※AIを読み込めなかったため、「動き全般」で検知します。' : '') + (mode === 'cam' && distOn() ? '<br>📏 約2m以内で画面が赤く点滅、約1m以内で警報を鳴らします。' : ''));
   }
 
   // ---------- 音検知（ガラス破砕音） ----------
@@ -1898,7 +1909,7 @@
   }
   function startCam() {
     var face = ($('sosSecCamFace') || {}).value || 'user';
-    camFallback = false; camHits = 0; camPrev = null;
+    camFallback = false; camHits = 0; camPrev = null; camRef = parseFloat(load(refKey())) || 0;
     return navigator.mediaDevices.getUserMedia({ video: { facingMode: face, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }).then(function (st) {
       camStream = st; camVideo = $('sosSecCamVideo'); camCv = $('sosSecCamCv');
       camVideo.srcObject = st; camVideo.muted = true; camVideo.setAttribute('playsinline', '');
@@ -1918,7 +1929,7 @@
     if (camStream) { try { camStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} camStream = null; }
     if (camVideo) { try { camVideo.pause(); camVideo.srcObject = null; } catch (e) {} }
     camVideo = null; camBusy = false; camHits = 0; camPrev = null;
-    var box = $('sosSecCamBox'); if (box) box.style.display = 'none';
+    var box = $('sosSecCamBox'); if (box) box.style.display = 'none'; warnHide();
     var cv = $('sosSecCamCv'); if (cv) { try { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); } catch (e) {} }
     camBar(0);
   }
@@ -1928,7 +1939,7 @@
     if (camCv.width !== w || camCv.height !== h) { camCv.width = w; camCv.height = h; }
     var g = camCv.getContext('2d'); g.clearRect(0, 0, w, h);
     g.lineWidth = Math.max(2, w / 160); g.strokeStyle = '#ff5252'; g.fillStyle = '#ff5252'; g.font = Math.round(w / 24) + 'px sans-serif';
-    list.forEach(function (p) { var b = p.bbox; g.strokeRect(b[0], b[1], b[2], b[3]); g.fillText('人 ' + Math.round(p.score * 100) + '%', b[0] + 4, Math.max(16, b[1] - 4)); });
+    list.forEach(function (p) { var b = p.bbox; g.strokeRect(b[0], b[1], b[2], b[3]); g.fillText('人 ' + (p.dist ? '約' + p.dist.toFixed(1) + 'm' : Math.round(p.score * 100) + '%'), b[0] + 4, Math.max(16, b[1] - 4)); });
   }
   function camHit(ok, why) {
     if (state !== 'armed') { camHits = 0; return; }
@@ -1937,14 +1948,13 @@
   }
   function camTick() {
     if (!camVideo || camBusy || camVideo.readyState < 2) return;
-    if (camTarget() === 'person' && camModel && !camFallback) {
+    if ((camTarget() === 'person' || calOn) && camModel && !camFallback) {
       camBusy = true;
       camModel.detect(camVideo, 10, 0.3).then(function (preds) {
         camBusy = false; if (!camVideo) return;
         var persons = [], best = 0;
         preds.forEach(function (p) { if (p.class === 'person') { persons.push(p); if (p.score > best) best = p.score; } });
-        drawBoxes(persons); camBar(best * 100);
-        camHit(best >= CAM[sens].score, 'カメラが人を検知');
+        personResult(persons, best);
       }).catch(function () { camBusy = false; });
     } else {
       motionTick();
@@ -1966,7 +1976,69 @@
     // 画面全体が一気に変わる（明るさの自動調整など）場合は無視
     camHit(ratio >= p.area && ratio < 0.85, 'カメラが動きを検知');
   }
-  window.sosSecSaveCam = function () { save('dwa_sos_sec_camtarget', $('sosSecCamTarget').value); save('dwa_sos_sec_camface', $('sosSecCamFace').value); };
+  // ----- 距離で警戒（2m：赤く点滅／1m：警報）-----
+  // 人の枠の高さ（画面に対する割合）は、距離にほぼ反比例する。距離合わせで「1mのときの高さ」を記録して推定する。
+  var camRef = 0, calOn = false, calCollect = false, calSamples = [], warnOn = false, warnLast = 0;
+  function refKey() { return 'dwa_sos_sec_camref_' + (($('sosSecCamFace') || {}).value || 'user'); }
+  function distOn() { var e = $('sosSecCamDist'); return !!(e && e.checked) && camTarget() === 'person' && !camFallback; }
+  function warnShow() {
+    var w = $('sosSecWarn'); if (!w) return;
+    if (!warnOn) { warnOn = true; w.classList.add('show'); vibrate([120, 80, 120]); }
+  }
+  function warnHide() { warnOn = false; var w = $('sosSecWarn'); if (w) w.classList.remove('show'); }
+  function updateCalState() { var e = $('sosSecCalState'); if (e) e.textContent = load(refKey()) ? '✅ 設定済み' : '未設定'; }
+  function personResult(persons, best) {
+    var vh = camVideo.videoHeight || 1, sc = CAM[sens].score, big = null, now = Date.now();
+    persons.forEach(function (p) {
+      p.hr = p.bbox[3] / vh; if (camRef) p.dist = camRef / p.hr;
+      if (p.score >= sc && (!big || p.hr > big.hr)) big = p;
+    });
+    if (calCollect && big) calSamples.push(big.hr);
+    drawBoxes(persons);
+    if (!(distOn() && camRef)) { camBar(best * 100); camHit(best >= sc, 'カメラが人を検知'); return; }
+    var d = big ? big.dist : 99;
+    camBar(big ? (3 - d) / 2 * 100 : 0);
+    if (state !== 'armed') { camHits = 0; warnHide(); return; }
+    if (big && d <= 1) {
+      camHits++;
+      if (camHits >= CAM[sens].hits) { camHits = 0; warnHide(); trigger('1m以内に人が接近（約' + d.toFixed(1) + 'm）'); }
+      return;
+    }
+    camHits = 0;
+    if (big && d <= 2) { warnShow(); warnLast = now; }
+    else if (warnOn && now - warnLast > 1500) warnHide();
+  }
+  window.sosSecCalibrate = function () {
+    if (state !== 'off') { status('⚠️ 距離合わせは、防犯モードを停止してから行ってください。'); return; }
+    if (calOn) return;
+    calOn = true;
+    var b = $('sosSecCalBtn'); b.disabled = true;
+    function finish(msg) { calOn = false; calCollect = false; stopCam(); b.disabled = false; status(msg); }
+    status('📏 距離合わせ：カメラとAIを準備しています…（初回は少し時間がかかります）');
+    startCam().then(function () { return loadModel(); }).then(function () {
+      var left = 8;
+      status('📏 スマホを置いて、カメラの<b>約1m先</b>に立ってください。あと<b>' + left + '秒</b>…');
+      var t = setInterval(function () {
+        left--;
+        if (left > 0) { status('📏 スマホを置いて、カメラの<b>約1m先</b>に立ってください。あと<b>' + left + '秒</b>…'); return; }
+        clearInterval(t);
+        status('📏 測定中です。そのまま立っていてください。');
+        calSamples = []; calCollect = true;
+        setTimeout(function () {
+          calCollect = false;
+          var s = calSamples.slice().sort(function (a, b) { return a - b; });
+          if (s.length < 2) { finish('⚠️ 人を検出できませんでした。明るい場所で、体がしっかり映る位置に立って、もう一度お試しください。'); return; }
+          var med = s[Math.floor(s.length / 2)];
+          camRef = med; save(refKey(), String(med)); updateCalState();
+          finish('✅ 距離合わせが完了しました。この位置を約1mとして判定します。');
+        }, 2000);
+      }, 1000);
+    }).catch(function () { finish('⚠️ カメラまたはAIを使えませんでした。許可と通信を確認して、もう一度お試しください。'); });
+  };
+  window.sosSecSaveCam = function () {
+    save('dwa_sos_sec_camtarget', $('sosSecCamTarget').value); save('dwa_sos_sec_camface', $('sosSecCamFace').value);
+    save('dwa_sos_sec_camdist', $('sosSecCamDist').checked ? '1' : '0'); updateCalState();
+  };
 
   // ---------- 開始・停止 ----------
   function arm() {
@@ -2002,6 +2074,7 @@
   window.sosSecToggle = function () {
     if (state !== 'off') { askPin('防犯モードを停止', function () { stopAll(); status('防犯モードを停止しました。'); }); return; }
     ensureCtx(); primeTts();
+    if (calOn) { status('⚠️ 距離合わせが終わってから開始してください。'); return; }
     var needMic = (mode === 'both' || mode === 'sound'), needMotion = (mode === 'both' || mode === 'vib'), needCam = (mode === 'cam');
     var ua = navigator.userAgent || '';
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -2015,11 +2088,12 @@
     }
     if (needCam) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status('⚠️ この端末・ブラウザはカメラに対応していません。「音だけ」「振動だけ」をお使いください。'); return; }
-      steps = steps.then(startCam);
+      steps = steps.then(startCam).then(function () { if (distOn() && !camRef) throw new Error('calib'); });
     }
     steps.then(arm).catch(function (e) {
       stopMic(); stopCam();
-      if (mode === 'cam') status('⚠️ カメラを使えませんでした（' + (e && e.name === 'NotAllowedError' ? 'カメラの使用が許可されていません。ブラウザの設定でこのサイトのカメラを「許可」にしてください' : (e && (e.name || e.message)) || 'エラー') + '）。「音だけ」「振動だけ」なら使えます。');
+      if (e && e.message === 'calib') status('⚠️ 先に「📏 距離合わせ（1m）」を行ってください（このカメラの向きでの基準がまだありません）。');
+      else if (mode === 'cam') status('⚠️ カメラを使えませんでした（' + (e && e.name === 'NotAllowedError' ? 'カメラの使用が許可されていません。ブラウザの設定でこのサイトのカメラを「許可」にしてください' : (e && (e.name || e.message)) || 'エラー') + '）。「音だけ」「振動だけ」なら使えます。');
       else if (e && e.message === 'motion') status('⚠️ 「動きと方向」へのアクセスが許可されませんでした。もう一度押して「許可」を選んでください。');
       else status('⚠️ マイクを使えませんでした（' + (e && e.name === 'NotAllowedError' ? 'マイクの使用が許可されていません。ブラウザの設定でこのサイトのマイクを「許可」にしてください' : (e && (e.name || e.message)) || 'エラー') + '）。「振動だけ」なら使えます。');
     });
@@ -2134,6 +2208,7 @@
   var ct = load('dwa_sos_sec_camtarget'), cf = load('dwa_sos_sec_camface');
   if (ct === 'person' || ct === 'motion') $('sosSecCamTarget').value = ct;
   if (cf === 'user' || cf === 'environment') $('sosSecCamFace').value = cf;
+  $('sosSecCamDist').checked = (load('dwa_sos_sec_camdist') === '1'); updateCalState();
   showPinState();
 })();
 </script>
