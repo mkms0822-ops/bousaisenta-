@@ -482,11 +482,20 @@ header { position:relative; z-index:200; background:linear-gradient(rgba(4,8,15,
 
 /* ===== ヘッダー開閉 ===== */
 header{ transition:max-height .32s ease, opacity .22s ease; max-height:320px; }
-.header-close-btn{ position:absolute; top:8px; right:10px; z-index:240; width:28px; height:28px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(4,8,15,0.55); border:1px solid rgba(255,255,255,0.28); color:#e8eef5; font-size:14px; line-height:1; cursor:pointer; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); transition:background .15s, transform .15s; }
-.header-close-btn:hover{ background:rgba(255,45,45,0.65); transform:scale(1.08); }
+.header-close-btn{ position:absolute; top:6px; right:10px; z-index:240; display:flex; align-items:center; justify-content:center; gap:5px; height:30px; padding:0 12px; box-sizing:border-box; border-radius:99px; background:#fff; border:2px solid #0b5fa8; color:#0b4a85; font-family:var(--user-font); font-size:12px; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.45); transition:background .15s; }
+/* 見た目より少し広い範囲でタップできるように */
+.header-close-btn::after,.header-reopen-btn::after{ content:""; position:absolute; inset:-6px; }
+/* 小さい画面ではSOSボタンに重ならないよう「✕ 閉じる」に短縮 */
+@media(max-width:374px){ .header-close-btn .hc-w{ display:none; } }
+@media(max-width:480px){ html.scale-lg .header-close-btn .hc-w{ display:none; } }
+@media(max-width:340px){ html.scale-lg .header-close-btn{ width:30px; padding:0; } html.scale-lg .header-close-btn .hc-l{ display:none; } }
+html.split-open .header-close-btn{ width:30px; padding:0; }
+html.split-open .header-close-btn .hc-l{ display:none; }
+.header-close-btn:hover,.header-reopen-btn:hover{ background:#d9ecff; }
+.header-close-btn:focus-visible,.header-reopen-btn:focus-visible{ outline:3px solid #ffc24d; outline-offset:2px; }
 html.header-closed header{ max-height:0 !important; min-height:0 !important; opacity:0; overflow:hidden; pointer-events:none; border-bottom:none; }
-.header-reopen-btn{ display:none; position:fixed; top:0; right:12px; z-index:1000; align-items:center; gap:6px; background:rgba(4,8,15,0.92); border:1px solid rgba(0,180,255,0.45); border-top:none; color:#bfe9ff; font-family:'Orbitron',monospace; font-size:11px; font-weight:700; letter-spacing:.12em; padding:6px 14px; border-radius:0 0 10px 10px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.45); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
-.header-reopen-btn:hover{ color:#fff; border-color:rgba(0,180,255,0.8); }
+.header-reopen-btn{ display:none; position:fixed; top:5px; right:10px; z-index:1000; align-items:center; justify-content:center; gap:5px; height:30px; padding:0 12px; box-sizing:border-box; border-radius:99px; background:#fff; border:2px solid #0b5fa8; color:#0b4a85; font-family:var(--user-font); font-size:12px; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.45); transition:background .15s; }
+
 html.header-closed .header-reopen-btn{ display:flex; }
 
 /* ===== 緊急対応 / 被害想定診断ツール プレートナビ ===== */
@@ -543,7 +552,7 @@ html.header-closed .header-reopen-btn{ display:flex; }
   .dwa-plate-label{ font-size:8px; bottom:-13px; }
   /* スマホ：ヘッダーの3オブジェクトをまとめて左へ約5mm（≈18px）寄せる */
   .plate-nav, .hp-wrap { transform: translateX(-18px); }
-  .header-close-btn { right: 28px; }
+  .header-close-btn { right: 10px; }
 }
 .logo-img {
   width:90px; height:90px; object-fit:contain; border-radius:4px;
@@ -2965,10 +2974,18 @@ html.light .scale-item.lv1 { background:rgba(0,0,0,0.04); border-color:rgba(0,0,
 
 
 /* 災害情報タブ：収納型アコーディオン（通常時・2画面時とも） */
-.dtabs-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:11px 16px;background:var(--tab-bg);border:none;border-bottom:1px solid rgba(0,180,255,0.15);color:var(--blue);font-family:'Orbitron',monospace;font-size:11px;letter-spacing:0.08em;cursor:pointer;text-align:left}
-.dtabs-toggle .dt-state{margin-left:auto;font-size:10px;color:var(--muted);letter-spacing:0.04em}
-.dtabs-toggle .dt-arrow{margin-left:8px;transition:transform 0.2s;font-size:10px;color:var(--muted)}
-.dtabs-toggle.open .dt-arrow{transform:rotate(90deg)}
+#topbar{ background:var(--bg); }
+.dtabs-toggle{display:flex;align-items:center;gap:10px;width:calc(100% - 16px);min-height:46px;box-sizing:border-box;margin:6px 8px;padding:6px 8px 6px 14px;border:0;border-radius:10px;background:linear-gradient(180deg,#1479cc,#0b5fa8);color:#fff;font-family:var(--user-font);cursor:pointer;text-align:left;box-shadow:0 3px 0 #07406f;-webkit-tap-highlight-color:transparent;transition:filter .15s,transform .08s,box-shadow .08s}
+.dtabs-toggle:hover{filter:brightness(1.1)}
+.dtabs-toggle:active{transform:translateY(2px);box-shadow:0 1px 0 #07406f}
+.dtabs-toggle:focus-visible{outline:3px solid #ffc24d;outline-offset:1px}
+.dtabs-toggle .dt-i{font-size:20px;line-height:1;flex-shrink:0}
+.dtabs-toggle .dt-t{flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.3}
+.dtabs-toggle .dt-sub{display:block;font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtabs-toggle .dt-pill{display:flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-width:84px;box-sizing:border-box;padding:8px 10px;border-radius:99px;background:#fff;color:#0b4a85;font-size:13px;font-weight:800;line-height:1}
+
+.dtabs-toggle .dt-arrow{transition:transform 0.2s;font-size:11px}
+.dtabs-toggle.open .dt-arrow{transform:rotate(180deg)}
 .disaster-tabs{display:none}
 .disaster-tabs.acc-open{display:flex}
 @media(max-width:768px){
@@ -5727,7 +5744,7 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
 
 <!-- ===== HEADER ===== -->
 <header id="section-top">
-  <button type="button" class="header-close-btn" onclick="closeHeaderBar()" title="ヘッダーを閉じる" aria-label="ヘッダーを閉じる">✕</button>
+  <button type="button" class="header-close-btn" onclick="closeHeaderBar()" title="ヘッダーを閉じる" aria-label="ヘッダーを閉じる"><span aria-hidden="true">✕</span><span class="hc-l"><span class="hc-w">ヘッダーを</span>閉じる</span></button>
   <div class="plate-nav" data-tour="logo">
     <div class="plate-item">
     <a class="dwa-plate dwa-plate-emg" data-tour="emg-plate" href="Manual.html" onclick="return openEmgManual(event)" title="緊急対応マニュアル">
@@ -5769,7 +5786,7 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
     </div>
   </div>
 </header>
-<button type="button" class="header-reopen-btn" onclick="openHeaderBar()" title="ヘッダーを表示" aria-label="ヘッダーを表示">▼ ヘッダー</button>
+<button type="button" class="header-reopen-btn" onclick="openHeaderBar()" title="ヘッダーを開く" aria-label="ヘッダーを開く"><span aria-hidden="true">▼</span><span>ヘッダーを開く</span></button>
 <script>
 function closeHeaderBar(){ document.documentElement.classList.add('header-closed'); try{localStorage.setItem('headerClosed','1');}catch(e){} if(window.syncTopbarHeight){ setTimeout(window.syncTopbarHeight,30); setTimeout(window.syncTopbarHeight,360); } }
 function openHeaderBar(){ document.documentElement.classList.remove('header-closed'); try{localStorage.setItem('headerClosed','0');}catch(e){} if(window.syncTopbarHeight){ setTimeout(window.syncTopbarHeight,30); setTimeout(window.syncTopbarHeight,360); } }
@@ -6711,7 +6728,7 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
 </div>
 
 <!-- ===== DISASTER INFO TABS ===== -->
-<button class="dtabs-toggle" id="dtabsToggle" onclick="toggleDtabs()"><span>📑</span>災害情報タブ<span class="dt-state">開く</span><span class="dt-arrow">▶</span></button>
+<button type="button" class="dtabs-toggle" id="dtabsToggle" onclick="toggleDtabs()" aria-expanded="false"><span class="dt-i" aria-hidden="true">📑</span><span class="dt-t">災害情報タブ<span class="dt-sub">台風・雨雲・警報・近くを探す</span></span><span class="dt-pill"><span class="dt-state">開く</span><span class="dt-arrow" aria-hidden="true">▼</span></span></button>
 <!-- split-open 時に disaster-tabs をここへ戻すためのアンカー -->
 <span id="dtabsAnchor" style="display:none"></span>
 <div class="disaster-tabs" data-tour="tabs">
@@ -17363,6 +17380,8 @@ if (document.readyState === 'loading') {
 function _setDtabsState(open){
   const st = document.querySelector('#dtabsToggle .dt-state');
   if(st) st.textContent = open ? '閉じる' : '開く';
+  const b = document.getElementById('dtabsToggle');
+  if(b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 function toggleDtabs(){
   const tabs = document.querySelector('.disaster-tabs');
