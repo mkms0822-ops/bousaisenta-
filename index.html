@@ -5776,64 +5776,6 @@ function openHeaderBar(){ document.documentElement.classList.remove('header-clos
 try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.classList.add('header-closed'); } }catch(e){}
 </script>
 
-<!-- ===== 生活再建ガイド 導線バナー ===== -->
-<style>
-.srg-banner{
-  display:flex; align-items:center; gap:12px;
-  width:100%; box-sizing:border-box;
-  padding:13px 18px; text-decoration:none;
-  background:linear-gradient(100deg,#062038 0%,#0a3050 55%,#062038 100%);
-  color:#e8f4ff; position:relative; overflow:hidden;
-  border-bottom:1px solid rgba(0,180,255,0.25);
-  border-top:1px solid rgba(0,180,255,0.12);
-}
-.srg-banner::before{
-  content:""; position:absolute; inset:0;
-  background:repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(0,180,255,0.05) 38px,rgba(0,180,255,0.05) 39px);
-  pointer-events:none;
-}
-.srg-banner .srg-icon{
-  flex:0 0 38px; width:38px; height:38px; border-radius:9px;
-  background:rgba(0,180,255,0.15); border:1px solid rgba(0,180,255,0.4);
-  display:grid; place-items:center; font-size:19px; position:relative; z-index:1;
-}
-.srg-banner .srg-text{ flex:1; min-width:0; position:relative; z-index:1; }
-.srg-banner .srg-title{
-  font-weight:800; font-size:14px; line-height:1.3;
-  letter-spacing:.02em; display:flex; align-items:center; gap:8px; color:#e8f4ff;
-  flex-wrap:wrap; min-width:0; word-break:break-word;
-}
-.srg-banner .srg-tag{
-  font-family:'Orbitron',monospace; font-size:9px; font-weight:700;
-  letter-spacing:.1em; background:rgba(0,180,255,0.2); border:1px solid rgba(0,180,255,0.45);
-  color:#00d0ff; padding:2px 7px; border-radius:4px; white-space:nowrap; flex-shrink:0;
-}
-.srg-banner .srg-sub{
-  font-size:11px; opacity:.85; margin-top:2px;
-  line-height:1.4; word-break:break-word; color:#a0c8f0;
-}
-.srg-banner .srg-arrow{
-  flex:0 0 auto; font-size:20px; font-weight:700; position:relative; z-index:1;
-  color:#00d0ff; transition:transform .15s ease; align-self:center;
-}
-.srg-banner:hover .srg-arrow{ transform:translateX(4px); }
-.srg-banner:hover{ background:linear-gradient(100deg,#0a2c48 0%,#0d3a60 55%,#0a2c48 100%); }
-@media(max-width:420px){
-  .srg-banner{ padding:11px 14px; gap:10px; }
-  .srg-banner .srg-title{ font-size:13px; }
-  .srg-banner .srg-tag{ display:none; }
-  .srg-banner .srg-sub{ font-size:10px; }
-}
-</style>
-<a class="srg-banner" href="saiken-guide.html" title="生活再建ガイド">
-  <div class="srg-icon">🏠</div>
-  <div class="srg-text">
-    <div class="srg-title">生活再建ガイド<span class="srg-tag">NEW</span></div>
-    <div class="srg-sub">今の困りごとを選ぶだけ ― 使える支援制度・相談先がわかります</div>
-  </div>
-  <div class="srg-arrow">›</div>
-</a>
-
 <!-- ===== 地震診断ハブ モーダル ===== -->
 <div id="shindanModal" role="dialog" aria-modal="true" aria-label="地震リスク・被害想定 診断ツール" onclick="if(event.target===this)closeShindanModal()">
   <div class="sdm-inner">
@@ -6063,10 +6005,13 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
       </div>
 
       <div class="ham-acc" id="hamAcc3">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">📄</span><span>サイト関連</span><span class="ha-cnt">5</span><span class="ha-arw">▶</span></button>
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">📄</span><span>サイト関連</span><span class="ha-cnt">7</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
       <button class="hamburger-link" onclick="closeHamburger();openArchiveModal();" style="background:none;width:100%;text-align:left;cursor:pointer;">
         <span class="h-link-icon">📂</span>記事アーカイブ<span class="arch-badge" id="archiveBadge"></span>
+      </button>
+      <button type="button" class="hamburger-link" onclick="closeHamburger();openT25();" style="background:none;width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🌀</span><span>台風25号 災害後方支援<br><span style="font-size:11px;opacity:.75;">災害アーカイブ（対応終了）</span></span>
       </button>
       <a class="hamburger-link" href="https://bousai0111.info/post.html" target="_blank" rel="noopener">
         <span class="h-link-icon">📝</span>記事を投稿
@@ -6076,6 +6021,9 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
       </button>
       <button type="button" class="hamburger-link" id="navSponsor" onclick="closeHamburger();openSponsorModal();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:rgba(0,180,255,0.05);">
         <span class="h-link-icon">🤝</span>協賛企業募集
+      </button>
+      <button type="button" class="hamburger-link" onclick="closeHamburger();openSupport();" style="color:#c99a1e;border-color:rgba(201,154,30,0.4);background:rgba(201,154,30,0.07);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🤲</span>ツール開発費のご支援
       </button>
       <button type="button" class="hamburger-link" id="navPrivacy">
         <span class="h-link-icon">🔒</span>プライバシーポリシー
@@ -6135,11 +6083,17 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
       </div>
 
       <div class="ham-acc" id="hamAcc6">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">🧰</span><span>各種ツール</span><span class="ha-cnt">14</span><span class="ha-arw">▶</span></button>
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">🧰</span><span>各種ツール</span><span class="ha-cnt">16</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
       <a class="hamburger-link" href="goods.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);">
         <span class="h-link-icon">🛒</span><span>おすすめ防災グッズ<span class="pr-badge" style="margin-left:6px;">PR</span><br><span style="font-size:11px;opacity:.75;">防災グッズをカテゴリ別・五十音順・検索で探せます(広告を含みます)</span></span>
       </a>
+      <a class="hamburger-link" href="saiken-guide.html" style="color:#00b4ff;border-color:rgba(0,180,255,0.35);background:rgba(0,180,255,0.07);">
+        <span class="h-link-icon">🏠</span><span>生活再建ガイド<br><span style="font-size:11px;opacity:.75;">困りごとを選ぶだけで支援制度・相談先がわかります</span></span>
+      </a>
+      <button type="button" class="hamburger-link" onclick="closeHamburger();openVol();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🛠️</span><span>ボランティア後方支援ツール<br><span style="font-size:11px;opacity:.75;">行く前の準備・持ち物・現地での注意</span></span>
+      </button>
       <a class="hamburger-link" data-tour="quake-map" href="earthquake-map.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;text-decoration:none;display:flex;align-items:center;">
         <span class="h-link-icon">🌍</span>グローバル地震マップ<br><span style="font-size:11px;opacity:.75;">1902〜2026年 世界737件・活断層・宇宙天気</span>
       </a>
@@ -6756,20 +6710,6 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
   </div>
 </div>
 
-<!-- ===== 台風25号 災害後方支援 バナー（最新情報の直下に配置） ===== -->
-<button type="button" class="t25-banner" id="t25Banner" onclick="openT25()" data-tour="t25">
-  <span class="t25b-i">🌀</span>
-  <span class="t25b-t">
-    <span class="t25b-title">台風25号 災害後方支援<span class="t25b-tag">関東7都県</span></span>
-    <span class="t25b-sub">全316市区町村の避難所開設情報を検索・共有できます</span>
-  </span>
-  <span class="t25b-a">›</span>
-</button>
-
-<!-- ===== 称号バー ===== -->
-<button type="button" class="rk-bar" id="rankBar" data-tour="rank" onclick="openRank()" aria-label="あなたの称号"></button>
-
-
 <!-- ===== DISASTER INFO TABS ===== -->
 <button class="dtabs-toggle" id="dtabsToggle" onclick="toggleDtabs()"><span>📑</span>災害情報タブ<span class="dt-state">開く</span><span class="dt-arrow">▶</span></button>
 <!-- split-open 時に disaster-tabs をここへ戻すためのアンカー -->
@@ -6781,14 +6721,8 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
   <button type="button" class="d-tab drill" onclick="openDrill()" style="display:none">
     <span class="tab-icon">🚨</span>避難訓練
   </button>
-  <button type="button" class="d-tab vol" onclick="openVol()">
-    <span class="tab-icon">🛠</span>ボランティア支援
-  </button>
   <button type="button" class="d-tab near" data-tour="near" onclick="openNear()">
     <span class="tab-icon">📍</span>近くを探す
-  </button>
-  <button type="button" class="d-tab support" onclick="openSupport()">
-    <span class="tab-icon">🤲</span>活動サポート
   </button>
   <a class="d-tab typhoon" href="https://www.jma.go.jp/bosai/typhoon/" target="_blank">
     <span class="tab-icon">🌀</span>台風情報
@@ -6810,18 +6744,48 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
   </a>
 </div>
 
+<!-- ===== ツールタブ（災害情報タブの直下・横一列） ===== -->
+<style id="tool-tabs-style">
+.tool-tabs{ container-type:inline-size; background:var(--tab-bg); border-bottom:1px solid rgba(0,180,255,.15); }
+.tool-tabs-in{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); max-width:1100px; margin:0 auto; }
+.tool-tab{
+  display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; box-sizing:border-box;
+  padding:11px 2px 10px; margin:0; border:0; border-left:1px solid var(--border); border-bottom:3px solid var(--tc);
+  background:none; color:var(--text); text-decoration:none; text-align:center; cursor:pointer;
+  font-family:var(--user-font); font-size:clamp(8px,2.55cqw,13px); font-weight:700; line-height:1.4;
+  -webkit-tap-highlight-color:transparent; transition:background .15s;
+}
+.tool-tab:first-child{ border-left:0; }
+.tool-tab:hover,.tool-tab:active{ background:rgba(0,180,255,.1); }
+.tool-tab:focus-visible{ outline:2px solid var(--blue); outline-offset:-3px; }
+.tool-tab .tt-i{ font-size:22px; line-height:1.2; }
+.tool-tab .tt-l span{ display:block; white-space:nowrap; }
+</style>
+<nav class="tool-tabs" id="toolTabs" aria-label="主なツール">
+  <div class="tool-tabs-in">
+    <button type="button" class="tool-tab" style="--tc:#3c96c8" onclick="openQuiz()">
+      <span class="tt-i" aria-hidden="true">🧠</span><span class="tt-l"><span>防災診断・</span><span>防災クイズ</span></span>
+    </button>
+    <a class="tool-tab" style="--tc:#ff9d3c" href="earthquake-map.html" target="_blank" rel="noopener" data-track="button:グローバル地震マップ（タブ）">
+      <span class="tt-i" aria-hidden="true">🌍</span><span class="tt-l"><span>グローバル</span><span>地震マッピング</span><span>システム</span></span>
+    </a>
+    <a class="tool-tab" style="--tc:#1864ab" href="https://mkms0822-ops.github.io/nagaokakyoushi_bousai_site/" target="_blank" rel="noopener" data-track="button:長岡京市版（タブ）">
+      <span class="tt-i" aria-hidden="true">🏘️</span><span class="tt-l"><span>DWA防災</span><span>情報センター</span><span>長岡京市版</span></span>
+    </a>
+    <a class="tool-tab" style="--tc:#00b4ff" href="saiken-guide.html" data-track="button:生活再建ガイド（タブ）">
+      <span class="tt-i" aria-hidden="true">🏠</span><span class="tt-l"><span>生活再建</span><span>ガイド</span></span>
+    </a>
+    <button type="button" class="tool-tab" style="--tc:#e08a1e" data-tour="volunteer" onclick="openVol()">
+      <span class="tt-i" aria-hidden="true">🛠️</span><span class="tt-l"><span>ボランティア</span><span>後方支援</span><span>ツール</span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== 称号バー ===== -->
+<button type="button" class="rk-bar" id="rankBar" data-tour="rank" onclick="openRank()" aria-label="あなたの称号"></button>
+
 <!-- 熊本地震 情報センター／給水バナーは「メニュー内」に移動しました -->
 
-
-<!-- ===== 防災クイズ バナー ===== -->
-<button type="button" class="quiz-banner" onclick="openQuiz()">
-  <span class="qb-i">🧠</span>
-  <span class="qb-t">
-    <span class="qb-title">防災診断・防災クイズ</span>
-    <span class="qb-sub">年代に合わせた5段階。全問正解で防災スタンプを差し上げます</span>
-  </span>
-  <span class="qb-a">›</span>
-</button>
 
 <!-- ===== デジタル避難訓練 バナー ===== -->
 <button type="button" class="drill-banner" id="drillBanner" data-state="off" onclick="openDrill()">
@@ -6831,26 +6795,6 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
     <span class="db-sub">開催の予定を確かめています</span>
   </span>
   <span class="db-a">›</span>
-</button>
-
-<!-- ===== ボランティア支援 バナー ===== -->
-<button type="button" class="vol-banner" data-tour="volunteer" onclick="openVol()">
-  <span class="vb-i">🛠</span>
-  <span class="vb-t">
-    <span class="vb-title">ボランティア後方支援ツール</span>
-    <span class="vb-sub">行く前の準備、持ち物、現地での注意。過去の災害で実際に起きた失敗をもとにまとめています</span>
-  </span>
-  <span class="vb-a">›</span>
-</button>
-
-<!-- ===== 活動サポート バナー ===== -->
-<button type="button" class="sup-banner" onclick="openSupport()">
-  <span class="sb-i">🤲</span>
-  <span class="sb-t">
-    <span class="sb-title">ツール開発費のご支援のお願い</span>
-    <span class="sb-sub">暮らしの身近なリスクに備える無料ツールを、これからも作り続けるために。開発・維持費のご支援をお願いしています</span>
-  </span>
-  <span class="sb-a">›</span>
 </button>
 
 <!-- ===== 上部 広告カルーセル（1枚ずつ自動／ドットでめくる／PR） ===== -->
@@ -12340,7 +12284,7 @@ const tourSteps = [
   { sel:'[data-tour="chat"]', title:'📨 災害用伝言板', text:'災害時の安否や連絡を書き残せる「災害用伝言板」です。ボタンから専用ページが開きます。閲覧は誰でもでき、書き込みには「引き継ぎコード」での参加が必要です。', fallbackToTop:true },
   { sel:'[data-tour="share"]', title:'📤 友達紹介リンク', text:'あなた専用の紹介リンクで、このサイトを友達に教えられます。紹介リンクから友達がアクセスすると、あなたと友達の両方にスタンプを1つずつプレゼント。LINEやXでかんたんに共有できます。', fallbackToTop:true },
   { sel:'[data-tour="near"]', title:'📍 近くを探す', text:'「災害情報タブ」の中にあります（いまチュートリアル用に開いています）。<br>いまいる場所から、交番・消防署・救急病院・避難所・AED・公衆電話などを探せます。<br><br>画面上部に出る<b>緯度・経度</b>も便利です。119番で場所を説明できないとき、この数字を読み上げれば位置が伝わります。', onShow:openDtabsForTour, fallbackToTop:true },
-  { sel:'[data-tour="volunteer"]', title:'🛠 ボランティア後方支援ツール', text:'被災地へ向かう方のためのツールです。行く前の準備、持ち物、現地での安全、熱中症、帰ってからのケア。<br><br>過去の災害で実際に起きた失敗をもとにした49項目です。現地の情報を投稿して共有もできます。', fallbackToTop:true },
+  { sel:'[data-tour="volunteer"]', title:'🛠 ボランティア後方支援ツール', text:'「災害情報タブ」のすぐ下に並ぶタブの、一番右にあります（メニューの「各種ツール」からも開けます）。<br>被災地へ向かう方のためのツールです。行く前の準備、持ち物、現地での安全、熱中症、帰ってからのケア。<br><br>過去の災害で実際に起きた失敗をもとにした49項目です。現地の情報を投稿して共有もできます。', fallbackToTop:true },
   { sel:'[data-tour="rank"]', title:'🏅 あなたの称号', text:'スタンプを押した日数に応じて称号が上がります。初級・中級・上級・熟練・最高峰の5段階。<br><br>タップすると詳しい画面が開き、XやLINEで共有できます。<b>一度得た称号は、なくなりません。</b>', fallbackToTop:true },
   { sel:'#stampFab', title:'📅 防災スタンプカード', text:'毎日サイトを開くと、画面右下のこのボタンから1日1個スタンプを押せます。押した日数がそのまま称号になります。<br><br>備えは、一度そろえて終わりではありません。水の期限、電池の残量、家族の連絡先。日々確認することに意味があります。さっそく押してみましょう。', showStamp:true, fallbackToCorner:true, onShow:closeDtabsForTour },
   { sel:'#pwInput', title:'🔒 復元用パスワード（任意）', text:'スタンプカードの中には「復元用パスワード」を設定できる欄があります。パスワードを決めておくと、機種変更などで別の端末にデータを引き継ぐとき、引き継ぎコードに加えてこのパスワードが必要になります。他人にコードを知られても大切なスタンプ記録を守れます。設定は任意です。忘れた場合は運営でリセットできます。', onShow:openStampCardForTour },
@@ -12777,12 +12721,10 @@ function tourHeaderH(){
   try {
     v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0;
   } catch(e){}
-  if(!v){
-    var bar = document.getElementById('topbar');
-    if(bar){
-      var r = bar.getBoundingClientRect();
-      if(r.height > 0 && r.top <= 1) v = r.height;
-    }
+  var bar = document.getElementById('topbar');
+  if(bar){
+    var r = bar.getBoundingClientRect();
+    if(r.height > 0 && r.top <= 1) v = Math.max(v, r.height);
   }
   return Math.max(0, Math.round(v));
 }
@@ -18296,8 +18238,11 @@ document.addEventListener('keydown', function(e){
     });
   }
   function currentScale(){
-    // スマホ表示サイズ（小/標準/大）の zoom 倍率を返す。768px超では常に1。
-    if(window.matchMedia && !window.matchMedia('(max-width: 768px)').matches) return 1;
+    // スマホ表示サイズ（小/標準/大）の zoom 倍率を返す。768px超ではパソコン用の拡大倍率。
+    if(window.matchMedia && !window.matchMedia('(max-width: 768px)').matches){
+      // パソコンの拡大表示(dwaPcScale)の倍率
+      return parseFloat(getComputedStyle(document.body).zoom) || 1;
+    }
     var c = document.documentElement.classList;
     if(c.contains('scale-sm')) return 0.75;
     if(c.contains('scale-lg')) return 1.25;
@@ -23889,7 +23834,7 @@ else qhHashBoot();
 <div class="t25-overlay" id="t25Overlay" role="dialog" aria-modal="true" aria-label="台風25号 災害後方支援">
   <div class="t25-sheet">
     <div class="t25-head">
-      <div class="t25-head-title">🌀 台風25号 災害後方支援</div>
+      <div class="t25-head-title">🌀 台風25号 災害後方支援【アーカイブ】</div>
       <div class="t25-head-actions">
         <button type="button" class="t25-share-btn" onclick="shareT25()">🔗 共有</button>
         <button type="button" class="t25-close" onclick="closeT25()" aria-label="閉じる">✕</button>
@@ -23901,7 +23846,7 @@ else qhHashBoot();
       <span class="t25-share-msg" id="t25ShareMsg"></span>
     </div>
     <div class="t25-body">
-      <div class="t25-alert">台風25号は温帯低気圧に変わりつつありますが、大雨で地盤が緩み<b>河川氾濫・土砂災害の危険が継続</b>しています。避難情報が出た地域は命を守る行動を。命に危険が迫るときは <b>119／110</b>。</div>
+      <div class="t25-alert">📂 このページは<b>台風25号の対応時の記録（アーカイブ）</b>です。現在の警報・避難情報は、気象庁とお住まいの自治体の発表をご確認ください。命に危険が迫るときは <b>119／110</b>。</div>
       <a class="t25-kb" href="teiden-tips.html" target="_blank" rel="noopener">
         <span class="t25-kb-i">💡</span>
         <span class="t25-kb-t">
@@ -24020,7 +23965,7 @@ else qhHashBoot();
     document.getElementById('t25ShareUrl').value=url;
     document.getElementById('t25ShareMsg').textContent='';
     row.hidden=false;
-    if(navigator.share){ navigator.share({title:'台風25号 災害後方支援', text:'関東の避難所開設情報', url:url}).catch(function(){}); }
+    if(navigator.share){ navigator.share({title:'台風25号 災害後方支援（アーカイブ）', text:'関東の避難所開設情報', url:url}).catch(function(){}); }
   };
   window.t25CopyUrl=function(){
     var url=document.getElementById('t25ShareUrl').value;
