@@ -19702,16 +19702,8 @@ document.addEventListener('keydown', function(e){
   // Android=Chrome／iPhone=Safari で sos/ を開き直す
   // ★SOSアプリの置き場所。防災情報センター本体のアプリと範囲が重なるとインストールできない端末があるため、
   //   別リポジトリ（https://mkms0822-ops.github.io/dwa-sos/sos-beacon.html）に置くことを推奨。
-  //   そこに置いてあればそちらを開き、無ければサイト内の sos/ を開く。
-  var SOS_APP_URL = 'https://mkms0822-ops.github.io/dwa-sos/';
-  var SOS_APP_PAGE = 'sos-beacon.html';   // dwa-sos リポジトリ内のSOSアプリのファイル名
-  var SOS_APP_FALLBACK = 'sos/';
-  function sosResolveAppUrl() {
-    return fetch(SOS_APP_URL + 'manifest.webmanifest', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? SOS_APP_URL + SOS_APP_PAGE : SOS_APP_FALLBACK; })
-      .catch(function () { return SOS_APP_FALLBACK; })
-      .then(function (u) { return new URL(u + '?install=1', location.href).href; });
-  }
+  //   ※押した直後に開かないとChromeの起動が止められるため、通信での確認はしない。
+  var SOS_APP_INSTALL_URL = 'https://mkms0822-ops.github.io/dwa-sos/sos-beacon.html?install=1';
   // 「アプリとして入れる」：DWAアプリ（ホーム画面から起動）の中ではインストールできないため、
   // Android=Chrome／iPhone=Safari で開き直す
   window.sosGoInstallApp = function (a) {
@@ -19719,17 +19711,19 @@ document.addEventListener('keydown', function(e){
     var ua = navigator.userAgent || '';
     var isAndroid = /Android/i.test(ua);
     var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    sosResolveAppUrl().then(function (url) {
-      if (standalone && isAndroid) {
-        var u = new URL(url);
-        location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-      } else if (standalone && isIOS) {
-        location.href = 'x-safari-' + url;   // iOS 17以降はSafariで開く。開けない場合は遷移先で案内を表示
-        setTimeout(function () { location.href = url; }, 1200);
-      } else {
-        location.href = url;
-      }
-    });
+    var url = SOS_APP_INSTALL_URL;
+    if (standalone && isAndroid) {
+      url += '&via=browser';
+      var u = new URL(url);
+      location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      // 開けなかったときは、手順を案内するページへ進む
+      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 2000);
+    } else if (standalone && isIOS) {
+      location.href = 'x-safari-' + url;   // iOS 17以降はSafariで開く。開けない場合は遷移先で案内を表示
+      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 1200);
+    } else {
+      location.href = url;
+    }
     return false;
   };
   window.sosSetTheme(load('dwa_sos_theme') === 'light' ? 'light' : 'dark');
