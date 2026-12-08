@@ -14,7 +14,7 @@
       ファイルを更新したら必ず日付部分を新しくしてください。
    ========================================================= */
 
-const CACHE_NAME = 'dwa-bousai-2026-12-08-02';   /* ← 更新のたびに必ず変える */
+const CACHE_NAME = 'dwa-bousai-2026-12-08-03';   /* ← 更新のたびに必ず変える */
 
 /* 最初に入れておくもの。増やしすぎると初回が重くなるので最小限に */
 const PRECACHE = [
@@ -22,6 +22,9 @@ const PRECACHE = [
   './index.html',
   './manifest.json'
 ];
+
+/* SOSビーコン（sos/）のオフライン用キャッシュ。圏外で起動できなくなるため、本体からは消さない */
+const isSosCache = (k) => k.startsWith('dwa-sos-');
 
 /* ---------- インストール ---------- */
 self.addEventListener('install', (event) => {
@@ -41,7 +44,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(
-      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      keys.filter((k) => k !== CACHE_NAME && !isSosCache(k)).map((k) => caches.delete(k))
     );
     /* ナビゲーションの先読みが使えるなら有効にする */
     if (self.registration.navigationPreload) {
@@ -59,7 +62,7 @@ self.addEventListener('message', (event) => {
   }
   if (data.type === 'CLEAR_CACHE') {
     event.waitUntil(
-      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+      caches.keys().then((keys) => Promise.all(keys.filter((k) => !isSosCache(k)).map((k) => caches.delete(k))))
     );
   }
 });
