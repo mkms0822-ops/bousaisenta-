@@ -60,6 +60,10 @@
   }
   .tool-btn svg{width:16px;height:16px;flex:0 0 auto;color:var(--accent);}
   .tool-btn:hover{border-color:var(--accent);}
+  /* 「リンク」の右に必ず「説明書」を並べる */
+  .toolbar{gap:8px 6px;}
+  .toolbar .tool-btn{padding-left:11px;padding-right:11px;white-space:nowrap;}
+  .tool-pair{display:flex;gap:6px;}
   .tool-fs{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel-soft);}
   .tool-fs .tool-btn{border:none;border-radius:0;padding:8px 14px;font-size:14px;}
   .tool-fs .tool-btn:first-child{border-right:1px solid var(--line);}
@@ -483,6 +487,10 @@
   .privacy-body .pv-src{margin:-6px 0 14px;padding-left:1.3em;}
   .privacy-body .pv-src li{margin:0 0 6px;overflow-wrap:anywhere;}
   .privacy-body .pv-src a{color:inherit;text-decoration:underline;}
+  .help-panel{outline:none;}
+  .help-panel ol,.help-panel ul{margin:0 0 12px;padding-left:1.4em;}
+  .help-panel li{margin:0 0 7px;}
+  .help-first{border:2px solid var(--danger);border-radius:12px;padding:11px 13px;margin:0 0 14px;font-weight:700;}
   .pv-h{
     font-size:13.5px;font-weight:700;color:var(--ink);
     margin:16px 0 7px;padding-left:9px;border-left:3px solid var(--accent);
@@ -531,9 +539,14 @@
     <button type="button" class="tool-btn" onclick="shareCurrent()">
       <span id="shareBtnIcon"></span>共有
     </button>
-    <button type="button" class="tool-btn" onclick="copyLink()" title="いま表示しているページのURLをコピーします">
-      <span id="linkBtnIcon"></span>リンク
-    </button>
+    <div class="tool-pair">
+      <button type="button" class="tool-btn" onclick="copyLink()" title="いま表示しているページのURLをコピーします">
+        <span id="linkBtnIcon"></span>リンク
+      </button>
+      <button type="button" class="tool-btn" id="helpBtn" onclick="openHelpModal()" aria-haspopup="dialog" title="このマニュアルの使い方">
+        <span id="helpBtnIcon"></span>説明書
+      </button>
+    </div>
   </div>
 
   <div class="search-wrap">
@@ -567,7 +580,7 @@
   <footer class="app-footer">
     <button type="button" class="footer-link" onclick="openPrivacyModal()">プライバシーポリシー・出典</button>
     <span class="footer-note">本ツールは応急対応の参考情報です。緊急時は迷わず119番／110番へ。</span>
-    <span class="footer-note">最終更新：2026年12月8日（竜巻・雷、海・川の事故、作業事故を追加）</span>
+    <span class="footer-note">最終更新：2026年12月8日（竜巻・雷、海・川の事故、作業事故、説明書を追加）</span>
   </footer>
 
 </div>
@@ -634,6 +647,58 @@
     <h2 id="areaTitle">#7119 対応地域・受付時間</h2>
     <div id="areaBody"></div>
     <button type="button" class="aed-close" onclick="closeAreaModal()">✕ 閉じる</button>
+  </div>
+</div>
+
+<!-- ===== 説明書 オーバーレイ ===== -->
+<div class="aed-overlay" id="helpOverlay" onclick="if(event.target===this)closeHelpModal()">
+  <div class="aed-panel privacy-panel help-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1">
+    <h2 id="helpTitle">説明書（使い方）</h2>
+    <div class="privacy-body">
+      <div class="help-first">いま緊急のときは、読まずに119番（火事・救急）・110番（事件・事故）・118番（海の事故）へ。</div>
+      <div class="pv-h">1. 基本の使い方</div>
+      <ol>
+        <li>最初の画面で、起きている事故や災害を選ぶ。</li>
+        <li>質問が出たら、いまの状況に近いものを選ぶ。</li>
+        <li>STEP 1から順番に行動する。<b>赤い文字</b>は命に関わる大事なこと、<b>緑の文字</b>はまず行うこと。</li>
+        <li>「もどる」で1つ前、「最初の画面にもどる」で最初に戻る。画面上の「ホーム ›」の文字からも戻れる。</li>
+      </ol>
+      <div class="pv-h">2. 言葉で探す</div>
+      <p>上の検索欄に「雷」「クラゲ」「ガス」などと入れると、関係するページが出ます。長い文より、短い言葉1つの方が見つかりやすくなります。「✕」で検索を消します。</p>
+      <div class="pv-h">3. 上に並ぶボタン</div>
+      <ul>
+        <li><b>ライト表示／ダーク表示</b>：画面の明るさを切り替える。</li>
+        <li><b>A- ／ A+</b>：文字を小さく・大きくする。</li>
+        <li><b>コピー</b>：いま見ている手順を文章でコピーする。</li>
+        <li><b>印刷</b>：いま見ているページを印刷する。</li>
+        <li><b>共有</b>：いま見ているページをLINEやメールなどで送る（使えない端末では、リンクをコピー）。</li>
+        <li><b>リンク</b>：いま見ているページのURLをコピーする。開くと、同じページが直接出る。</li>
+        <li><b>説明書</b>：この画面を開く。</li>
+      </ul>
+      <div class="pv-h">4. 緊急のボタン</div>
+      <ul>
+        <li><b>119番・110番</b>：スマホで押すと電話アプリが開く。海の事故のページには118番のボタンもある。パソコンでは、電話からかける。</li>
+        <li><b>AEDを探す</b>：近くのAEDを地図で探せるサイトを案内する。</li>
+        <li><b>避難所・一時避難所を探す</b>：避難が必要なページの下に出る。</li>
+      </ul>
+      <div class="pv-h">5. 手順のページでできること</div>
+      <ul>
+        <li><b>手順を読み上げる</b>：両手がふさがっているときに便利。もう一度押すと止まる。</li>
+        <li><b>圧迫リズム音を鳴らす</b>：胸骨圧迫のテンポ（1分間に100〜120回）を音で知らせる。</li>
+        <li><b>胸骨圧迫の動画を見る</b>：やり方を動画で確認する。</li>
+        <li><b>関連ページのボタン</b>：止血ややけどなど、次に必要な手当てへ移る。</li>
+      </ul>
+      <p>音が出ないときは、音量とマナーモードを確認してください。端末やブラウザによっては、読み上げが使えないことがあります。</p>
+      <div class="pv-h">6. ふだんの備え</div>
+      <ul>
+        <li>家族と一緒に、身近な事故や災害のページを読んでおく。</li>
+        <li>圏外や停電に備えて、大事なページを印刷しておく。</li>
+        <li>スマホのホーム画面やブックマークに追加しておく。</li>
+      </ul>
+      <div class="pv-h">7. ご注意</div>
+      <p>このマニュアルは応急対応の参考情報です。119番の通信指令員、救急隊、医師の指示があるときは、そちらを優先してください。AEDや避難所の検索、動画には通信が必要です。情報の根拠は「<button type="button" class="footer-link" style="padding:0" onclick="closeHelpModal();openPrivacyModal()">プライバシーポリシー・出典</button>」で確認できます。</p>
+    </div>
+    <button type="button" class="aed-close" onclick="closeHelpModal()">✕ 閉じる</button>
   </div>
 </div>
 
@@ -781,6 +846,7 @@ const ICON = {
   pill: S('<rect x="6" y="17" width="36" height="14" rx="7" transform="rotate(-35 24 24)"/><path d="M19 17l10 14"/>'),
   bug: S('<ellipse cx="24" cy="27" rx="7" ry="10"/><circle cx="24" cy="13" r="4"/><path d="M24 17v20M17 24H8M17 31l-8 4M31 24h9M31 31l8 4M18 20l-7-5M30 20l7-5"/>'),
   bolt: S('<path d="M27 4 11 27h11l-3 17 18-25H26z"/>'),
+  book: S('<path d="M24 12c-4-3-10-4-18-4v30c8 0 14 1 18 4 4-3 10-4 18-4V8c-8 0-14 1-18 4z"/><path d="M24 12v30"/>'),
   twister: S('<path d="M8 8h32M11 15h26M15 22h19M19 29h12M22 36h7M25 43h2"/>'),
   wave: S('<path d="M4 18c5-6 9-6 13 0s9 6 13 0 9-6 14 0"/><path d="M4 29c5-6 9-6 13 0s9 6 13 0 9-6 14 0"/><path d="M4 40c5-6 9-6 13 0s9 6 13 0 9-6 14 0"/>'),
   boat: S('<path d="M6 29h36l-6 10H12z"/><path d="M24 29V6l13 17H24"/><path d="M4 44c4-3 7-3 10 0s7 3 10 0 7-3 10 0 7 3 10 0"/>'),
@@ -4524,7 +4590,7 @@ function closeShelterModal(){
 }
 /* Escキーで閉じる */
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape'){ closeAedModal(); closeShelterModal(); closeAreaModal(); closePrivacyModal(); }
+  if(e.key === 'Escape'){ closeAedModal(); closeShelterModal(); closeAreaModal(); closePrivacyModal(); closeHelpModal(); }
 });
 /* ハートアイコンを各所に流し込む */
 (function initAedIcons(){
@@ -4547,6 +4613,7 @@ document.addEventListener('keydown', function(e){
   set('printBtnIcon', ICON.print);
   set('shareBtnIcon', ICON.share);
   set('linkBtnIcon', ICON.link);
+  set('helpBtnIcon', ICON.book);
   set('searchIcon', ICON.search);
 })();
 
@@ -4645,6 +4712,21 @@ function closeAreaModal(){
 }
 
 /* ===== プライバシーポリシー モーダル ===== */
+function openHelpModal(){
+  const ov = document.getElementById('helpOverlay');
+  if(!ov) return;
+  ov.classList.add('open');
+  ov.scrollTop = 0;
+  const p = ov.querySelector('.aed-panel');
+  if(p){ p.scrollTop = 0; p.focus({preventScroll:true}); }
+}
+function closeHelpModal(){
+  const ov = document.getElementById('helpOverlay');
+  if(!ov || !ov.classList.contains('open')) return;
+  ov.classList.remove('open');
+  const b = document.getElementById('helpBtn');
+  if(b) b.focus({preventScroll:true});
+}
 function openPrivacyModal(){
   const ov = document.getElementById('privacyOverlay');
   if(ov){ ov.classList.add('open'); }
