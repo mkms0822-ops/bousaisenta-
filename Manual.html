@@ -480,6 +480,9 @@
   .privacy-body{font-size:13px;line-height:1.8;color:var(--ink);}
   .privacy-body .pv-lead{color:var(--muted);margin:0 0 14px;}
   .privacy-body p{margin:0 0 12px;}
+  .privacy-body .pv-src{margin:-6px 0 14px;padding-left:1.3em;}
+  .privacy-body .pv-src li{margin:0 0 6px;overflow-wrap:anywhere;}
+  .privacy-body .pv-src a{color:inherit;text-decoration:underline;}
   .pv-h{
     font-size:13.5px;font-weight:700;color:var(--ink);
     margin:16px 0 7px;padding-left:9px;border-left:3px solid var(--accent);
@@ -537,7 +540,7 @@
     <div class="search-input-row">
       <span id="searchIcon"></span>
       <input type="text" id="searchInput" inputmode="search" autocomplete="off"
-        placeholder="キーワードで探す（例：AED、停電、ガス、地震）"
+        placeholder="キーワードで探す（例：AED、雷、クラゲ、巻き込まれ）"
         oninput="onSearchInput(this.value)" onkeydown="onSearchKeydown(event)"
         aria-label="マニュアル内をキーワード検索">
       <button type="button" class="search-clear" id="searchClearBtn" onclick="clearSearch()" aria-label="検索をクリア">✕</button>
@@ -562,9 +565,9 @@
   <div id="view"></div>
 
   <footer class="app-footer">
-    <button type="button" class="footer-link" onclick="openPrivacyModal()">プライバシーポリシー</button>
+    <button type="button" class="footer-link" onclick="openPrivacyModal()">プライバシーポリシー・出典</button>
     <span class="footer-note">本ツールは応急対応の参考情報です。緊急時は迷わず119番／110番へ。</span>
-    <span class="footer-note">最終更新：2026年11月30日（停電・断水・ガスを追加）</span>
+    <span class="footer-note">最終更新：2026年12月8日（竜巻・雷、海・川の事故、作業事故を追加）</span>
   </footer>
 
 </div>
@@ -651,19 +654,66 @@
       <p>本ツール自体は、アクセス解析ツールや広告配信サービスを利用していません。利用者を識別・追跡する目的の情報収集は行いません。</p>
 
       <div class="pv-h">4. 電話発信について</div>
-      <p>「119番」「110番」「#7119」「#8000」「#9910」などの電話ボタンを押すと、お使いの端末の電話アプリが起動します。発信や通話は各電話会社・相談窓口の管理下で行われ、本ツールが通話内容を取得することはありません。</p>
+      <p>「119番」「110番」「118番」「中毒110番」「#7119」「#8000」「#9910」などの電話ボタンを押すと、お使いの端末の電話アプリが起動します。発信や通話は各電話会社・相談窓口の管理下で行われ、本ツールが通話内容を取得することはありません。</p>
 
       <div class="pv-h">5. 外部サイト・外部コンテンツについて</div>
       <p>本ツールには、外部サイトへのリンクや外部コンテンツの埋め込みが含まれます。具体的には、AED設置場所の検索サイト（日本救急医療財団「全国AEDマップ」、AED財団「AED N@VI」）、避難所・避難場所の検索サイト（国土地理院「指定緊急避難場所マップ」、Yahoo!天気・災害「避難場所マップ」）へのリンク、および胸骨圧迫の解説動画・サイバー攻撃と情報漏洩の解説動画（YouTube）の埋め込み表示です。解説動画のサムネイル画像はYouTubeのサーバーから読み込まれます。</p>
       <p>これらのリンク先・埋め込み先では、それぞれの事業者により、Cookie等を用いた情報取得が行われる場合があります。特にYouTube動画を再生した場合、Google社のプライバシーポリシーに基づき情報が取得されることがあります。外部サイト・外部サービスにおける情報の取り扱いについては、各事業者のプライバシーポリシーをご確認ください。</p>
 
       <div class="pv-h">6. 免責事項</div>
-      <p>本ツールに掲載する応急手当・救命処置等の情報は、消防庁・日本救急医療財団・JAF・厚生労働省・国土交通省・気象庁・内閣府(防災担当)・内閣官房（国民保護ポータル）・赤十字国際委員会(ICRC)・国際放射線防護委員会(ICRP)・各自治体の国民保護資料、電気・ガス・水道の各事業者等の公開情報を参考に作成していますが、その完全性・最新性を保証するものではありません。実際の救命・救護にあたっては、119番通報時の通信指令員の指示や、医療従事者・専門機関の判断を優先してください。本ツールの利用により生じた損害について、運営者は責任を負いかねます。</p>
+      <p>本ツールに掲載する応急手当・救命処置等の情報は、消防庁・日本救急医療財団・JAF・厚生労働省・国土交通省・気象庁・海上保安庁・農林水産省・内閣府(防災担当)・内閣官房（国民保護ポータル）・赤十字国際委員会(ICRC)・国際放射線防護委員会(ICRP)・各自治体の国民保護資料、電気・ガス・水道の各事業者等の公開情報を参考に作成していますが、その完全性・最新性を保証するものではありません。実際の救命・救護にあたっては、119番通報時の通信指令員の指示や、医療従事者・専門機関の判断を優先してください。本ツールの利用により生じた損害について、運営者は責任を負いかねます。</p>
 
-      <div class="pv-h">7. 本ポリシーの変更</div>
+      <div class="pv-h" id="pvSources">7. 根拠・出典について</div>
+      <p>2026年12月8日に追加した「竜巻・雷」「海の事故」「川・池・用水路の事故」「作業事故」は、主に次の資料と、一般的な応急手当の考え方をもとに、運営者が要約・再構成したものです。各機関が本ツールを監修・承認したものではなく、医師などの専門家による個別の監修も受けていません。「※」は、主に参考にした内容です。資料によって見解が分かれるものは、危険の少ない方法を採用しました。</p>
+      <p><b>竜巻・雷</b></p>
+      <ul class="pv-src">
+        <li><a href="https://www.jma.go.jp/jma/kishou/know/toppuu/tornado4-3.html" target="_blank" rel="noopener">気象庁「竜巻から身を守るには」</a></li>
+        <li><a href="https://www.jma.go.jp/jma/kishou/know/toppuu/thunder4-3.html" target="_blank" rel="noopener">気象庁「雷から身を守るには」（日本大気電気学会の安全対策Q&amp;Aを引用）</a></li>
+        <li><a href="https://www.pref.niigata.lg.jp/sec/bosaikikaku/1356770825594.html" target="_blank" rel="noopener">新潟県「竜巻注意情報が発表されたら」</a></li>
+        <li><a href="https://www.weather.gov/safety/tornado-during" target="_blank" rel="noopener">米国国立気象局（NWS）「During a Tornado」※車内での行動</a></li>
+        <li><a href="https://www.weather.gov/safety/lightning-victims" target="_blank" rel="noopener">米国国立気象局（NWS）「Lightning Victims」※落雷にあった人の救護</a></li>
+      </ul>
+      <p><b>海の事故</b></p>
+      <ul class="pv-src">
+        <li><a href="https://www6.kaiho.mlit.go.jp/watersafety/" target="_blank" rel="noopener">海上保安庁「ウォーターセーフティガイド」</a></li>
+        <li><a href="https://www.kaiho.mlit.go.jp/doc/tel118.html" target="_blank" rel="noopener">海上保安庁「海の事件・事故は118番」</a></li>
+        <li><a href="https://www.kaiho.mlit.go.jp/09kanku/safety_news/202607.pdf" target="_blank" rel="noopener">第九管区海上保安本部「海の安全通信」2026年7月 ※離岸流</a></li>
+        <li><a href="https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html" target="_blank" rel="noopener">沖縄県「海のキケン生物」リーフレット・応急処置シート</a></li>
+        <li><a href="https://www.seto.kyoto-u.ac.jp/shirahama_aqua/wp-content/uploads/2023/03/kurageni-sasaretara.pdf" target="_blank" rel="noopener">京都大学白浜水族館「クラゲに刺されたら」</a></li>
+        <li><a href="https://www.msdmanuals.com/ja-jp/home" target="_blank" rel="noopener">MSDマニュアル（クラゲ・エイ・軟体動物による刺し傷、減圧症、動脈ガス塞栓症）</a></li>
+      </ul>
+      <p><b>川・池・用水路の事故</b></p>
+      <ul class="pv-src">
+        <li><a href="https://www.mlit.go.jp/river/kankyo/play/anzenriyou.html" target="_blank" rel="noopener">国土交通省「河川水難事故防止ポータルサイト」</a></li>
+        <li><a href="https://www.kkr.mlit.go.jp/himeji/kasen/kanri/suinananzen/loj3jf0000003wj7-att/mizubehandbook_01.pdf" target="_blank" rel="noopener">河川財団「水辺の安全ハンドブック」</a></li>
+        <li><a href="https://www.mext.go.jp/content/20260421-mext_kyousei02-000049357_1.pdf" target="_blank" rel="noopener">農林水産省・文部科学省 通知（用排水路・ため池の転落事故）2026年4月</a></li>
+        <li><a href="https://www.vdh.virginia.gov/environmental-health/public-beach/river-safety/" target="_blank" rel="noopener">バージニア州保健局「River Safety」※流されたときの姿勢</a></li>
+        <li><a href="https://damsafety.org/public-safety-hazards" target="_blank" rel="noopener">米国州ダム安全担当者協会（ASDSO）「Public Safety Hazards」※堰の渦</a></li>
+        <li><a href="https://amp.cbc.ca/lite/story/1.7074714" target="_blank" rel="noopener">CBC（カナダ放送協会）※氷が割れたときの行動</a></li>
+      </ul>
+      <p><b>作業事故（機械・薬品）</b></p>
+      <ul class="pv-src">
+        <li><a href="https://anzeninfo.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「職場のあんぜんサイト」</a></li>
+        <li><a href="https://anzeninfo.mhlw.go.jp/anzen/gmsds/7664-39-3.html" target="_blank" rel="noopener">同 安全データシート（フッ化水素）</a></li>
+        <li><a href="https://jsite.mhlw.go.jp/iwate-roudoukyoku/content/contents/002902552.pdf" target="_blank" rel="noopener">岩手労働局 機械災害の防止資料（非常停止・掃除等の運転停止）</a></li>
+        <li><a href="https://jsite.mhlw.go.jp/shizuoka-roudoukyoku/content/contents/001668619.pdf" target="_blank" rel="noopener">静岡労働局 酸素欠乏症・硫化水素中毒の資料</a></li>
+        <li><a href="https://www.mhlw.go.jp/topics/2003/06/tp0626-3a7.html" target="_blank" rel="noopener">厚生労働省 硫化水素中毒の災害事例（救助者の二次災害）</a></li>
+        <li><a href="https://www.pref.akita.lg.jp/uploads/public/archive_0000027754_00/%E5%8F%A3%E9%A0%AD%E6%8C%87%E5%B0%8E%E3%83%97%E3%83%AD%E3%83%88%E3%82%B3%E3%83%AB%EF%BC%88R4.10.17%E6%94%B9%E8%A8%82%EF%BC%89.pdf" target="_blank" rel="noopener">秋田県MC協議会「口頭指導プロトコル」※止血・切断された指の保存</a></li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11721198/" target="_blank" rel="noopener">高圧注入損傷に関する論文（PMC11721198）</a></li>
+        <li><a href="https://ehs.lbl.gov/service/cryogenic-liquid-safety/cryogenic-liquid-burns-and-frostbite/" target="_blank" rel="noopener">ローレンス・バークレー国立研究所 ※極低温液体による凍傷</a></li>
+        <li><a href="https://www.pref.wakayama.lg.jp/prefg/050100/d00210677_d/fil/kougi11_1.pdf" target="_blank" rel="noopener">和歌山県 災害医療研修資料（クラッシュ症候群）</a></li>
+      </ul>
+      <p><b>救命処置・低体温症（共通）</b></p>
+      <ul class="pv-src">
+        <li><a href="https://www.fdma.go.jp/laws/tutatsu/items/20261023_kyuuki_01.pdf" target="_blank" rel="noopener">消防庁通知「救急蘇生法の指針2025（市民用）」を踏まえた応急手当（2026年10月）</a></li>
+        <li><a href="https://www.fdma.go.jp/singi_kento/kento/items/kento221_18_shiryo8.pdf" target="_blank" rel="noopener">消防庁検討会資料 ※低体温症の人の扱い方</a></li>
+      </ul>
+      <p>資料の確認日：2026年12月8日。リンク先の内容や住所は変更されることがあります。そのほかのページは、「6. 免責事項」に挙げた機関などの公開情報を参考にしています。</p>
+
+      <div class="pv-h">8. 本ポリシーの変更</div>
       <p>本ツールの内容変更や法令の改正等に応じて、本ポリシーを予告なく変更することがあります。</p>
 
-      <p class="pv-foot">制定日：2026年6月</p>
+      <p class="pv-foot">制定日：2026年6月／改定日：2026年12月8日（根拠・出典を追加）</p>
     </div>
     <button type="button" class="aed-close" onclick="closePrivacyModal()">✕ 閉じる</button>
   </div>
@@ -731,11 +781,15 @@ const ICON = {
   pill: S('<rect x="6" y="17" width="36" height="14" rx="7" transform="rotate(-35 24 24)"/><path d="M19 17l10 14"/>'),
   bug: S('<ellipse cx="24" cy="27" rx="7" ry="10"/><circle cx="24" cy="13" r="4"/><path d="M24 17v20M17 24H8M17 31l-8 4M31 24h9M31 31l8 4M18 20l-7-5M30 20l7-5"/>'),
   bolt: S('<path d="M27 4 11 27h11l-3 17 18-25H26z"/>'),
+  twister: S('<path d="M8 8h32M11 15h26M15 22h19M19 29h12M22 36h7M25 43h2"/>'),
+  wave: S('<path d="M4 18c5-6 9-6 13 0s9 6 13 0 9-6 14 0"/><path d="M4 29c5-6 9-6 13 0s9 6 13 0 9-6 14 0"/><path d="M4 40c5-6 9-6 13 0s9 6 13 0 9-6 14 0"/>'),
+  boat: S('<path d="M6 29h36l-6 10H12z"/><path d="M24 29V6l13 17H24"/><path d="M4 44c4-3 7-3 10 0s7 3 10 0 7-3 10 0 7 3 10 0"/>'),
+  gear: S('<circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="4"/><path d="M24 13V5M24 43v-8M13 24H5M43 24h-8M16.2 16.2l-5.6-5.6M37.4 37.4l-5.6-5.6M16.2 31.8l-5.6 5.6M37.4 10.6l-5.6 5.6"/>'),
   tap: S('<path d="M8 14h18v7H8z"/><path d="M26 16h6a4 4 0 0 1 4 4v5"/><path d="M17 14V8M12 8h10"/><path d="M36 31c1.6 2.2 2.6 3.8 2.6 5.3a2.6 2.6 0 0 1-5.2 0c0-1.5 1-3.1 2.6-5.3z"/>'),
 };
 
 /* =========================================================
-   データ：8カテゴリ × 分岐ツリー
+   データ：カテゴリ × 分岐ツリー
    node: { q, lead, options:[{label, sub, icon, next|result}] }
    result: { badge, level, title, sub, steps:[{icon,head,desc,type}], note, call }
    ========================================================= */
@@ -1443,6 +1497,958 @@ const TREE = {
           {icon:'ear', head:'一人で判断しない', desc:'近所と声をかけ合い、要援護者がいれば一緒に避難する。'},
         ],
         note:{type:'',text:'警戒レベル4「避難指示」で全員避難。レベル5は手遅れの段階です。'}
+      }),
+    }
+  },
+
+  tornado: {
+    title:'竜巻・雷', icon:'twister', color:'#8fa8ff',
+    root:{
+      q:'いまの状況はどれですか？', lead:'急に暗くなる・雷鳴が聞こえる・冷たい風が吹く・大粒の雨やひょうが降る。これは発達した積乱雲が近づいているサインです。',
+      options:[
+        {label:'竜巻が来そう・見えた', sub:'ろうと状の雲・ゴーという音・物が舞い上がる', icon:'twister', next:'t_where'},
+        {label:'雷が鳴っている', sub:'落雷から身を守る', icon:'bolt', next:'l_where'},
+        {label:'雷に打たれた人がいる', sub:'すぐ救命処置', icon:'heart', next:'l_hit'},
+        {label:'ひょうが降ってきた', sub:'氷のかたまりから頭を守る', icon:'snow', next:'hail'},
+        {label:'竜巻が通り過ぎた', sub:'けが・がれき・電線・ガス', icon:'check', next:'t_after'},
+      ]
+    },
+    nodes:{
+      t_where:{
+        q:'いま、どこにいますか？', lead:'竜巻は短い時間で迫ってきます。見物や撮影をせず、すぐ身を守ってください。',
+        options:[
+          {label:'建物の中にいる', sub:'家・学校・職場・店', icon:'door', next:'t_in'},
+          {label:'屋外にいる', sub:'道・畑・グラウンド・テント', icon:'run', next:'t_out'},
+          {label:'車の中にいる', sub:'運転中・停車中', icon:'car', next:'t_car'},
+        ]
+      },
+      t_in: r({
+        level:'crit', badge:'竜巻・屋内', title:'竜巻が迫ったとき（建物の中）',
+        sub:'窓から離れ、一番下の階の、窓のない部屋で頭と首を守ります。',
+        steps:[
+          {icon:'window', head:'窓から離れる', desc:'割れたガラスや飛んできた物が危険。時間があるときだけ、窓・雨戸・シャッター・カーテンを閉める。', type:'crit'},
+          {icon:'door', head:'1階の窓のない部屋へ', desc:'建物の一番下の階で、家の中心に近い、窓のない部屋（トイレ・廊下・物入れなど）へ移る。地下があれば地下へ。', type:'do'},
+          {icon:'duck', head:'机の下などで身を小さく', desc:'丈夫な机やテーブルの下に入り、両腕やクッション・布団で頭と首を守る。', type:'crit'},
+          {icon:'warn', head:'広い部屋・プレハブは避ける', desc:'体育館・食堂など広い部屋は、屋根や壁が崩れやすい。プレハブ・物置・車庫にいるときは、間に合うなら頑丈な建物へ移る。'},
+        ],
+        note:{type:'',text:'大雨の浸水や土砂災害のおそれがあるときは、地下や低い階が危険な場合があります。周りの状況を見て判断してください。'},
+        links:[{to:'t_after', label:'竜巻が通り過ぎたあとの行動', icon:'check'}]
+      }),
+      t_out: r({
+        level:'crit', badge:'竜巻・屋外', title:'竜巻が迫ったとき（屋外）',
+        sub:'頑丈な建物へ。間に合わなければ、頑丈な物の陰や、くぼみで身を小さくします。',
+        steps:[
+          {icon:'run', head:'近くの頑丈な建物へ', desc:'鉄筋コンクリートなどの頑丈な建物に入り、窓から離れる。', type:'do'},
+          {icon:'warn', head:'物置・車庫・テントに入らない', desc:'車庫・物置・プレハブ・テントは飛ばされたり壊れたりする。電柱や太い木も倒れるので近づかない。', type:'crit'},
+          {icon:'duck', head:'間に合わなければ身を小さく', desc:'頑丈な構造物の陰や、水のないくぼみ・溝で身を小さくする。', type:'crit'},
+          {icon:'cover', head:'頭と首を守る', desc:'かばんや腕で頭と首を覆う。けがの多くは飛んできた物が原因。'},
+        ],
+        note:{type:'danger',text:'大雨で水が流れている水路や溝には入らないでください。流されるおそれがあります。'},
+        links:[{to:'t_after', label:'竜巻が通り過ぎたあとの行動', icon:'check'}]
+      }),
+      t_car: r({
+        level:'crit', badge:'竜巻・車内', title:'竜巻が迫ったとき（車の中）',
+        sub:'車は横転したり飛ばされたりします。車の中は安全な場所ではありません。',
+        steps:[
+          {icon:'run', head:'近くの頑丈な建物へ移る', desc:'間に合うなら、車を離れて頑丈な建物に入る。', type:'do'},
+          {icon:'car', head:'竜巻と競争しない', desc:'進む方向は急に変わることがある。渋滞や見通しの悪い中を、速度を上げて逃げようとしない。'},
+          {icon:'duck', head:'間に合わなければ低い姿勢で', desc:'安全に停車し、シートベルトをしたまま窓より低く伏せて、頭と首を守る。車より明らかに低い、水のないくぼみに移れるなら、そこで伏せる方法もある。', type:'crit'},
+          {icon:'warn', head:'高架下・トンネル出口に止まらない', desc:'高架下は風が強まり、物が飛び込んでくる。道路をふさぐと追突事故にもつながる。', type:'crit'},
+        ],
+        note:{type:'',text:'車内にとどまるか、くぼみに移るかは、どちらも最後の手段です。早めに建物へ避難するのが一番の対策です。'},
+        links:[{to:'t_after', label:'竜巻が通り過ぎたあとの行動', icon:'check'}]
+      }),
+      t_after: r({
+        level:'warn', badge:'竜巻のあと', title:'竜巻が通り過ぎたあとの行動',
+        sub:'けが人の確認と、電線・ガス・がれきによる二次被害を防ぎます。',
+        steps:[
+          {icon:'aid', head:'けが人を確認し、119番', desc:'意識がない・大出血・下敷きの人がいれば119番。', type:'crit'},
+          {icon:'bolt', head:'切れた・垂れた電線に近づかない', desc:'触れている物や水たまりからも感電する。電力会社（送配電会社）に連絡する。', type:'crit'},
+          {icon:'gas', head:'ガスのにおいを確認', desc:'においがしたら火も電気のスイッチも使わず、屋外へ出てガス会社に連絡する。'},
+          {icon:'shoes', head:'靴と手袋で身を守る', desc:'ガラスや釘が散らばっている。長袖・長ズボン、底の厚い靴、手袋を着ける。', type:'do'},
+          {icon:'ear', head:'次の竜巻・雷に備える', desc:'積乱雲が続くと、また起こることがある。気象情報を確認し、頑丈な建物で待つ。'},
+          {icon:'eye', head:'片づける前に写真を撮る', desc:'安全な範囲で、壊れた所を外側と内側から撮る。罹災証明や保険の手続きに使える。'},
+        ],
+        note:{type:'danger',text:'傾いた建物や屋根の上には入らない・上がらないでください。'},
+        links:[
+          {cat:'lifeline', to:'gasleak', label:'ガスのにおいがするとき', icon:'gas'},
+          {cat:'rescue', to:'collapse_judge', label:'下敷きの人がいるとき', icon:'rescue'},
+          {cat:'aid', to:'bleed', label:'出血しているとき', icon:'aid'},
+        ],
+        call:true, shelter:true
+      }),
+      l_where:{
+        q:'いま、どこにいますか？', lead:'雷鳴が聞こえたら、次は自分の所に落ちるおそれがあります。',
+        options:[
+          {label:'屋外・近くに建物や車がある', sub:'グラウンド・公園・道・ゴルフ場', icon:'run', next:'l_out'},
+          {label:'屋外・逃げ込める場所がない', sub:'田畑・広場・河原', icon:'warn', next:'l_none'},
+          {label:'山・尾根にいる', sub:'登山・ハイキング', icon:'high', next:'l_mt'},
+          {label:'海・川・プールにいる', sub:'遊泳・釣り・ボート・サーフィン', icon:'water', next:'l_water'},
+          {label:'建物の中にいる', sub:'家の中でも注意が必要', icon:'door', next:'l_in'},
+        ]
+      },
+      l_out: r({
+        level:'crit', badge:'雷・すぐ避難', title:'雷が鳴ったとき（近くに建物や車がある）',
+        sub:'遠くで小さく聞こえても危険です。すぐ建物か車の中へ入ります。',
+        steps:[
+          {icon:'run', head:'すぐに安全な空間へ', desc:'鉄筋コンクリートの建物、自動車（オープンカーは不可）、バス、列車の中は比較的安全。木造の家の中も基本的に安全。', type:'do'},
+          {icon:'warn', head:'木の下で雨宿りしない', desc:'木に落ちた雷が、そばの人に飛び移る（側撃雷）。木の幹・枝・葉から最低2mは離れる。', type:'crit'},
+          {icon:'door', head:'テント・東屋・軒先は避ける', desc:'壁のない屋根だけの場所や軒先は安全ではない。車の中では、ドアや窓などの金属部分に触れない。', type:'crit'},
+          {icon:'hand', head:'長い物を高く上げない', desc:'傘・釣り竿・ゴルフクラブ・バットなどを、体より高く突き出さない。'},
+          {icon:'ear', head:'試合・作業はすぐ中止', desc:'「まだ大丈夫」と待たない。最後の雷鳴から20分以上たち、雷の活動がやむまで再開しない。'},
+        ],
+        note:{type:'',text:'気象庁の「雷ナウキャスト」で、雷の激しさと1時間先までの予測を確認できます。'},
+        links:[{to:'l_none', label:'逃げ込める場所がないとき', icon:'warn'}]
+      }),
+      l_none: r({
+        level:'crit', badge:'雷・逃げ場がない', title:'雷が鳴ったとき（逃げ込める場所がない）',
+        sub:'高い物から適切に離れて、姿勢を低くします。完全に安全な方法ではありません。',
+        steps:[
+          {icon:'high', head:'電柱・鉄塔の「保護範囲」へ', desc:'電柱・煙突・鉄塔・建物などのてっぺんを45度以上の角度で見上げる範囲で、その物から4m以上離れた所に移る。', type:'do'},
+          {icon:'warn', head:'高い木には近づかない', desc:'木の幹だけでなく、すべての枝・葉から最低2m以上離れる。', type:'crit'},
+          {icon:'duck', head:'両足をそろえてしゃがむ', desc:'頭を下げて姿勢を低くし、耳をふさぐ。寝転んだり手をついたりしない（地面を流れる電気を受けやすい）。', type:'crit'},
+          {icon:'hand', head:'持ち物を高く上げない', desc:'傘や長い物は地面に置き、体から離す。'},
+          {icon:'run', head:'グループは離れる', desc:'全員が同時に打たれないよう、間隔をあける。雷がやんで20分以上たってから、安全な建物へ移る。'},
+        ],
+        note:{type:'danger',text:'ゴム長靴や雨がっぱを着ていても、金属を外しても、落雷は防げません。'}
+      }),
+      l_mt: r({
+        level:'crit', badge:'雷・山', title:'山で雷にあったとき',
+        sub:'山頂・尾根・一本の木から離れ、できるだけ早く低い所や山小屋へ。',
+        steps:[
+          {icon:'run', head:'山頂・尾根からすぐ下りる', desc:'高い所ほど落ちやすい。山小屋（避雷設備のある所）へ。なければ、窪地や山の中腹の低い所へ移る。', type:'crit'},
+          {icon:'warn', head:'鎖場・はしご・岩壁から離れる', desc:'鎖や鉄はしご、濡れた岩は電気が伝わる。岩壁のすぐそばや浅い岩穴の入口も避ける。', type:'crit'},
+          {icon:'duck', head:'しゃがんで待つ', desc:'両足をそろえてしゃがみ、間隔をあける。ストックやピッケルは体より高くせず、離して置く。', type:'do'},
+          {icon:'water', head:'沢の増水に注意', desc:'雷雨では沢が急に増水する。沢沿いや沢の中で待たない。'},
+        ],
+        note:{type:'',text:'夏山の雷は午後に多く発生します。早朝に出発し、昼すぎまでに行動を終える計画にしましょう。'},
+        links:[{cat:'river', to:'r_rise', label:'川・沢が増水してきたとき', icon:'water'}]
+      }),
+      l_water: r({
+        level:'crit', badge:'雷・水辺', title:'海・川・プールで雷にあったとき',
+        sub:'水面では人が一番高くなり、落雷の標的になります。すぐ水から上がります。',
+        steps:[
+          {icon:'run', head:'すぐ水から上がる', desc:'遊泳・サーフィン・釣り・SUPをやめ、砂浜・堤防・河原からも離れて、建物か車の中へ。', type:'crit'},
+          {icon:'hand', head:'釣り竿・パドルを置く', desc:'釣り竿（特にカーボン製）は電気を通しやすい。立てず、すぐ手放す。', type:'crit'},
+          {icon:'boat', head:'船はすぐ港へ', desc:'戻れないときは船室に入り、マスト・金属部分・無線機から離れる。船室がなければ、マストから離れて船の中央で低くなる。'},
+          {icon:'water', head:'川は増水にも注意', desc:'上流の雷雨で急に増水する。中州や河原に残らない。', type:'do'},
+        ],
+        note:{type:'danger',text:'水中で打たれると、感電だけでなく、動けなくなって溺れます。'},
+        links:[
+          {to:'l_hit', label:'雷に打たれた人がいるとき', icon:'heart'},
+          {cat:'river', to:'r_rise', label:'川が増水してきたとき', icon:'water'},
+        ]
+      }),
+      l_in: r({
+        level:'warn', badge:'雷・屋内', title:'雷が鳴ったとき（建物の中）',
+        sub:'建物の中は基本的に安全ですが、電線や水道管を伝わる雷に注意します。',
+        steps:[
+          {icon:'window', head:'電気器具・壁・天井から1m以上離れる', desc:'木造の家では、電気製品・コンセント・天井・壁・柱から1m以上離れると、さらに安全。', type:'do'},
+          {icon:'phone', head:'コードのつながった機器を使わない', desc:'固定電話の受話器、充電中のスマホ、コード付きの機器に触れない。コードレス機器や、充電していないスマホは使ってよい。', type:'crit'},
+          {icon:'tap', head:'入浴・洗い物は控える', desc:'水道管や水を伝わって感電するおそれ。雷がやむまで待つ。'},
+          {icon:'off', head:'プラグは雷が近づく前に抜く', desc:'パソコンやテレビを守るには、雷が遠いうちにプラグとアンテナ線・通信線を抜く。すでに近くで鳴っているときは触らない。'},
+        ],
+        note:{type:'',text:'焦げ臭い・煙が出る・火花が出るときは、落雷による火災のおそれがあります。外へ出て119番してください。'},
+        links:[{cat:'lifeline', to:'outage', label:'停電したとき', icon:'off'}]
+      }),
+      l_hit: r({
+        level:'crit', badge:'落雷・命に関わる', title:'雷に打たれた人がいるとき',
+        sub:'打たれた人の体に電気は残りません。触っても大丈夫です。すぐ救命処置をします。',
+        steps:[
+          {icon:'warn', head:'次の落雷に注意する', desc:'その場が危険なら、できるだけ早く車や建物の中へ移す。', type:'crit'},
+          {icon:'phone', head:'119番とAEDを頼む', desc:'「雷に打たれた」と伝える。', type:'crit'},
+          {icon:'hand', head:'呼吸がなければ胸骨圧迫', desc:'落雷では心臓や呼吸が止まる。普段どおりの呼吸がない・分からないときは、すぐ胸骨圧迫。できる人は人工呼吸も行う。', type:'crit'},
+          {icon:'eye', head:'複数なら、動かない人を先に', desc:'反応がなく呼吸をしていない人も、すぐ救命処置をすれば助かる可能性がある。'},
+          {icon:'aid', head:'意識があっても必ず受診', desc:'やけど・鼓膜の傷・しびれ・物忘れ・不整脈が出ることがある。倒れて頭や首を打っていないかも確認する。', type:'do'},
+        ],
+        note:{type:'danger',text:'切れた電線が触れている場合は別です。電線や、電線に触れている人には近づかず、119番と電力会社へ連絡してください。'},
+        call:true, aed:true, cpr:true,
+        links:[{cat:'aid', to:'unconscious', label:'反応がない人への対応を見る', icon:'aid'}]
+      }),
+      hail: r({
+        level:'warn', badge:'ひょう', title:'ひょうが降ってきたとき',
+        sub:'大きなひょうは、大けがや窓ガラスの破損につながります。',
+        steps:[
+          {icon:'run', head:'すぐ建物の中へ', desc:'かばんや上着で頭を守りながら、頑丈な屋根のある所へ。傘は破れることがある。', type:'do'},
+          {icon:'window', head:'窓から離れる', desc:'カーテンを閉め、窓ガラスと天窓から離れる。カーポートの下にも長くいない。', type:'crit'},
+          {icon:'car', head:'運転中は速度を落とす', desc:'急ブレーキを避け、屋根のある安全な場所に止める。車内では窓から顔をそむける。'},
+          {icon:'warn', head:'車や植物を守りに出ない', desc:'降っている間は外に出ない。雷や竜巻が続くこともある。', type:'crit'},
+        ],
+        note:{type:'',text:'やんだあとは、積もったひょうで滑りやすく、排水口が詰まって浸水することがあります。'},
+        links:[{to:'l_where', label:'雷が鳴っているとき', icon:'bolt'}]
+      }),
+    }
+  },
+
+  sea: {
+    title:'海の事故', icon:'wave', color:'#25b7d3',
+    root:{
+      q:'どんな状況ですか？', lead:'海の事件・事故は118番（海上保安庁）。浜や岸壁に救急車が必要なときは119番。迷ったらつながる方へ。地震のあとは、すぐ海から離れて高い所へ。',
+      options:[
+        {label:'人が溺れている・沈んだ', sub:'飛び込まずに助ける', icon:'rescue', next:'s_seen'},
+        {label:'自分が流された・溺れそう', sub:'離岸流・足がつった・高波', icon:'wave', next:'s_self'},
+        {label:'海に落ちた', sub:'堤防・磯・消波ブロック・船・車ごと', icon:'warn', next:'s_fall'},
+        {label:'船・ボード・カヤックの事故', sub:'転覆・漂流・衝突・火災・プロペラ', icon:'boat', next:'s_craft'},
+        {label:'ダイビング・シュノーケリング中の事故', sub:'息切れ・はぐれた・浮上後の異常', icon:'water', next:'s_under'},
+        {label:'海の生き物に刺された・かまれた', sub:'クラゲ・エイ・オコゼ・ヒョウモンダコ・サメ', icon:'bug', next:'s_animal'},
+        {label:'磯・岩場・干潟で動けない', sub:'潮が満ちた・泥や砂にはまった', icon:'lock', next:'s_stuck'},
+        {label:'海でけがをした', sub:'飛び込みで首を打った・釣り針・岩で切った', icon:'aid', next:'s_hurt'},
+        {label:'水から引き上げたあとの手当て', sub:'呼吸の確認・体温の低下', icon:'heart', next:'w_after'},
+        {label:'118番のかけ方', sub:'場所の伝え方・声が出せないとき', icon:'phone', next:'s_118'},
+      ]
+    },
+    nodes:{
+      s_118: r({
+        level:'warn', badge:'海の緊急通報', title:'118番のかけ方',
+        sub:'海上保安庁につながる緊急番号です。スマホのGPSをオンにしてかけると、位置が伝わりやすくなります。',
+        steps:[
+          {icon:'phone', head:'GPSをオンにして118番', desc:'「いつ・どこで・何があったか」「人数」「けが人の有無」「船名や目印」を伝える。', type:'do'},
+          {icon:'eye', head:'場所は見えるもので伝える', desc:'「○○灯台の右」「○○海水浴場の沖」など。地図アプリの緯度・経度を読み上げてもよい。'},
+          {icon:'hush', head:'切らずに指示を待つ', desc:'電池を節約し、かけ直しの電話に出られるようにする。防水ケースに入れたまま通話する。'},
+          {icon:'ear', head:'圏外なら音と光で知らせる', desc:'笛、両腕を大きく上下に振る、ライト、鏡の反射、信号紅炎などで知らせる。船は国際VHF無線の16チャンネルも使える。'},
+        ],
+        note:{type:'',text:'聞こえない・話しにくい方は、事前登録制の「NET118」で文字による通報ができます。海水浴場では、近くのライフセーバーにもすぐ知らせてください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_seen: r({
+        level:'crit', badge:'溺れている人', title:'海で溺れている人を見つけたとき',
+        sub:'助けに入った人まで溺れる事故が多く起きています。岸から助けます。',
+        steps:[
+          {icon:'phone', head:'大声で人を呼び、118番・119番', desc:'ライフセーバーや周りの人にも知らせる。海上の捜索は118番、救急車は119番。', type:'crit'},
+          {icon:'eye', head:'指をさして目を離さない', desc:'一人は見張りに専念する。沈んだ場所は、陸の目印と重ねて覚える。', type:'do'},
+          {icon:'water', head:'浮く物を投げる', desc:'救命浮環・クーラーボックス・空のペットボトル（少し水を入れると投げやすい）など。「浮いて待て！」と声をかける。', type:'do'},
+          {icon:'hand', head:'自分は低い姿勢で差し出す', desc:'腹ばいになり、竿・棒・ロープを差し出す。引き込まれそうなら手を放す。'},
+          {icon:'warn', head:'飛び込まない', desc:'泳ぎに自信があっても、しがみつかれる・流される危険が大きい。', type:'crit'},
+        ],
+        note:{type:'danger',text:'溺れている人は、声も出さず、手も振らずに静かに沈むことがあります。頭が上下する・立ったような姿勢で進まない人は、溺れているおそれがあります。'},
+        call:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[
+          {cat:'rescue', to:'water_judge', label:'救助してよいか判断する', icon:'rescue'},
+          {to:'w_after', label:'水から引き上げたあとの手当て', icon:'heart'},
+        ]
+      }),
+
+      /* ===== 自分が流された・溺れそう ===== */
+      s_self:{
+        q:'どんな状態ですか？', lead:'まず仰向けで浮いて、息をすること。あわてて岸へ泳がないでください。',
+        options:[
+          {label:'沖へ流されている', sub:'離岸流・風で岸に戻れない', icon:'wave', next:'s_rip'},
+          {label:'足がつった・疲れた・水を飲んだ', sub:'もう泳げない', icon:'warn', next:'s_tired'},
+          {label:'高波・引き波にさらわれそう', sub:'波打ち際・台風のうねり', icon:'storm', next:'s_wave'},
+        ]
+      },
+      s_rip: r({
+        level:'crit', badge:'離岸流', title:'沖へ流されているとき',
+        sub:'流れに逆らって岸へ泳ぐと、力尽きます。浮いて、横へ抜けます。',
+        steps:[
+          {icon:'water', head:'まず浮いて落ち着く', desc:'仰向けで大きく息を吸い、力を抜く。浮き輪やボードがあれば絶対に放さない。', type:'crit'},
+          {icon:'warn', head:'岸に向かって泳がない', desc:'離岸流は泳ぎの得意な人でも逆らえない速さになる。', type:'crit'},
+          {icon:'run', head:'岸と平行に泳ぐ', desc:'余裕があれば、岸と平行に横へ泳ぐ。流れから抜けたら、波の力を借りて斜めに岸へ向かう。', type:'do'},
+          {icon:'ear', head:'泳げなければ浮いて待つ', desc:'無理に泳がず、浮いたまま片手を大きく振って助けを求める。'},
+        ],
+        note:{type:'',text:'風で流されているときは、横に泳いでも抜けられません。浮く物につかまり、浮いて救助を待ってください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_tired: r({
+        level:'crit', badge:'もう泳げない', title:'足がつった・疲れた・水を飲んだとき',
+        sub:'泳ぐのをやめ、仰向けで浮いて息を整えます。',
+        steps:[
+          {icon:'water', head:'仰向けで大の字に浮く', desc:'あごを上げ、耳まで水につけ、手足を広げて力を抜く。息は大きく吸って胸にためる。服や靴は着けたままでよい。', type:'do'},
+          {icon:'hand', head:'つった足はゆっくり伸ばす', desc:'ふくらはぎなら、息を吸って浮きながら、つま先をすねの方へ引く。治っても同じ足を激しく使わない。'},
+          {icon:'hush', head:'水を飲んだら、せきをして出す', desc:'あわてて息を吸わず、顔を上に向けて、せきで出す。'},
+          {icon:'ear', head:'片手を振って助けを求める', desc:'両手を高く上げると体が沈む。浮いたまま片手で合図する。', type:'crit'},
+        ],
+        note:{type:'',text:'波があるときは、波に背を向けて顔に水がかからないようにします。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{to:'w_after', label:'岸に上がったあとの手当て', icon:'heart'}]
+      }),
+      s_wave: r({
+        level:'crit', badge:'高波', title:'高波・引き波にさらわれそうなとき',
+        sub:'海が穏やかに見えても、突然大きな波が来ます。波打ち際から離れます。',
+        steps:[
+          {icon:'high', head:'すぐ高い所へ離れる', desc:'波の様子を見に行かない。波が届いて濡れている所より、ずっと内側へ移る。', type:'crit'},
+          {icon:'duck', head:'引き波は低い姿勢でこらえる', desc:'足元をすくわれたら、しゃがんで手をつき、波が引いた瞬間に陸側へ逃げる。', type:'do'},
+          {icon:'water', head:'波に巻かれたら頭を守る', desc:'両腕で頭を守って体を丸める。力を抜いて浮き上がり、息をしてから次の波に備える。'},
+          {icon:'warn', head:'物や人を追って海に入らない', desc:'流されたボールや帽子はあきらめる。人が流されたら、浮く物を投げて通報する。', type:'crit'},
+        ],
+        note:{type:'danger',text:'台風が遠くにあっても、大きなうねりが届きます。強い揺れを感じたとき・津波の警報や注意報が出たときは、すぐ高台へ避難してください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{cat:'quake', to:'tsunami', label:'津波からの避難を見る', icon:'high'}]
+      }),
+
+      /* ===== 海に落ちた ===== */
+      s_fall:{
+        q:'どこから落ちましたか？', lead:'落ちた直後は、冷たさで息が乱れます。まず1分、浮くことだけに集中してください。',
+        options:[
+          {label:'堤防・岸壁・磯・消波ブロック', sub:'釣り・散歩中の転落', icon:'warn', next:'s_pier'},
+          {label:'船から人が落ちた', sub:'落ちた人・船に残った人', icon:'boat', next:'s_over'},
+          {label:'車ごと海に落ちた', sub:'水没した車からの脱出', icon:'car', next:'s_car'},
+        ]
+      },
+      s_pier: r({
+        level:'crit', badge:'海中転落', title:'堤防・磯・消波ブロックから落ちたとき',
+        sub:'服を着たまま浮き、登れる場所か救助を待ちます。',
+        steps:[
+          {icon:'water', head:'まず浮いて息を整える', desc:'仰向けで浮く。服や靴は体温と浮力を保つので脱がない。重い荷物は外す。', type:'crit'},
+          {icon:'wave', head:'岩・消波ブロックから離れる', desc:'波でたたきつけられる、すき間に吸い込まれるおそれ。波が荒いときは、少し沖で浮いて待つ。', type:'crit'},
+          {icon:'high', head:'はしご・階段・砂浜を探す', desc:'垂直な岸壁は登れない。無理に登って体力を使わず、はしごや階段のある所へ。', type:'do'},
+          {icon:'phone', head:'118番・笛で知らせる', desc:'防水したスマホで118番。笛を吹く、片手を振る。'},
+          {icon:'hand', head:'陸の人は浮く物とロープを', desc:'救命浮環やクーラーボックスを投げ、はしごのある所へ誘導する。竿だけで引き上げようとしない。'},
+        ],
+        note:{type:'',text:'消波ブロックのすき間に落ちると、外から見えず、声も波の音で届きません。上に乗らない、一人で釣らない、ライフジャケットを着る、が一番の対策です。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        call:true,
+        links:[{to:'w_cold', label:'体が冷えた人の手当て', icon:'thermo'}]
+      }),
+      s_over: r({
+        level:'crit', badge:'船からの転落', title:'船から人が落ちたとき',
+        sub:'見失わないことと、プロペラに近づけないことが大切です。',
+        steps:[
+          {icon:'ear', head:'「人が落ちた！」と叫ぶ', desc:'操船者に左右どちらに落ちたかを伝える。一人は指をさし続け、絶対に目を離さない。', type:'crit'},
+          {icon:'water', head:'浮く物をすぐ投げる', desc:'救命浮環・ライフジャケット・クーラーボックスなど。目印にもなる。GPSのある船は位置を記録する。', type:'do'},
+          {icon:'boat', head:'プロペラを遠ざけ、ゆっくり戻る', desc:'船尾を落ちた人から離すように舵を切る。近づいたらエンジンを中立にし、引き上げるときは止める。', type:'crit'},
+          {icon:'hand', head:'落ちた人は浮いて待つ', desc:'船を追って泳がない。ライフジャケットがあれば、膝を胸に抱えて体温を守る。複数なら寄り添う。'},
+          {icon:'phone', head:'見失ったらすぐ118番', desc:'自分たちで探し続けて通報を遅らせない。落ちた時刻・位置・服の色・ライフジャケットの有無を伝える。', type:'crit'},
+        ],
+        note:{type:'danger',text:'助けようとして飛び込むと、船も二人目も失うおそれがあります。はしごやロープの輪を使って引き上げてください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[
+          {to:'w_cold', label:'体が冷えた人の手当て', icon:'thermo'},
+          {to:'w_after', label:'水から引き上げたあとの手当て', icon:'heart'},
+        ]
+      }),
+      s_car: r({
+        level:'crit', badge:'車の転落', title:'車ごと海に落ちたとき',
+        sub:'電話より脱出が先です。浮いている間に、窓から出ます。',
+        steps:[
+          {icon:'hand', head:'シートベルトを外す', desc:'外れなければカッターで切る。子どもは大人が外し、先に出す。', type:'crit'},
+          {icon:'window', head:'窓を開けて・割って出る', desc:'浮いているうちに窓から出る。開かなければ、脱出用ハンマーで側面の窓を割る（フロントガラスは割れない）。', type:'crit'},
+          {icon:'door', head:'沈んだら水圧が下がるのを待つ', desc:'割れないときは、車内の水が胸や首まで来て内外の差が小さくなったら、大きく息を吸ってドアを強く押す。'},
+          {icon:'phone', head:'出てから118番・119番', desc:'浮いて岸に向かい、車内に残った人の人数を伝える。車の中に戻らない。', type:'do'},
+        ],
+        note:{type:'',text:'目撃した人は、飛び込まずに118番・119番へ。沈んだ位置を、陸の目印と重ねて覚えてください。'},
+        call:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{cat:'car', to:'submerge', label:'水没した車からの脱出を見る', icon:'car'}]
+      }),
+
+      /* ===== 船・ボードの事故 ===== */
+      s_craft:{
+        q:'何が起きましたか？', lead:'全員がライフジャケットを着けているか、すぐ確認してください。',
+        options:[
+          {label:'転覆した・ひっくり返った', sub:'ミニボート・ヨット・カヤック', icon:'boat', next:'s_cap'},
+          {label:'SUP・カヤック・フロートで流された', sub:'風や潮で岸に戻れない', icon:'wave', next:'s_sup'},
+          {label:'エンジンが止まった・漂流', sub:'故障・燃料切れ・バッテリー上がり', icon:'off', next:'s_drift'},
+          {label:'衝突・乗り揚げ・浸水', sub:'船に穴があいた・沈みそう', icon:'warn', next:'s_crash'},
+          {label:'船が火事', sub:'エンジン・燃料・調理の火', icon:'fire', next:'s_fire'},
+          {label:'プロペラ・水上バイクに接触した', sub:'深い切り傷・大出血・体内の傷', icon:'aid', next:'s_prop'},
+        ]
+      },
+      s_cap: r({
+        level:'crit', badge:'転覆', title:'船・ボートが転覆したとき',
+        sub:'岸が近く見えても泳がず、船につかまって待ちます。',
+        steps:[
+          {icon:'hand', head:'船から離れない', desc:'ひっくり返った船も浮いていることが多く、見つけてもらいやすい。できれば船底に上がり、体を水から出す。', type:'crit'},
+          {icon:'ear', head:'人数を確認する', desc:'名前を呼び合い、全員がそろっているか確かめる。船の下に閉じ込められた人は、下へ潜って外に出る。', type:'do'},
+          {icon:'phone', head:'118番・笛・信号で知らせる', desc:'位置・人数・船の色を伝える。防水ケースのスマホは体につけておく。', type:'crit'},
+          {icon:'thermo', head:'体温を守る', desc:'服を脱がず、寄り添って膝を抱える。むやみに動かない。'},
+        ],
+        note:{type:'',text:'カヤックや小型ヨットは、練習して起こせる人だけが起こして乗り直します。2回失敗したら、体力を残して救助を呼んでください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{to:'w_cold', label:'体が冷えた人の手当て', icon:'thermo'}]
+      }),
+      s_sup: r({
+        level:'crit', badge:'風・潮で漂流', title:'SUP・カヤック・フロートで流されたとき',
+        sub:'ボードやフロートから離れないことが、命を守ります。',
+        steps:[
+          {icon:'hand', head:'ボードから離れない', desc:'ボードは大きな浮き具。リーシュコードをつけたまま、つかまるか上に乗る。', type:'crit'},
+          {icon:'duck', head:'腹ばいになってこぐ', desc:'立っていると風を受けて流される。腹ばいで風の影響を減らし、岸か、風の弱い所へ向かう。', type:'do'},
+          {icon:'phone', head:'戻れないと思ったら、すぐ118番', desc:'体力と電池があるうちに通報する。', type:'crit'},
+          {icon:'ear', head:'目立って待つ', desc:'パドルを立てて振る、笛を吹く。日が沈む前に知らせる。'},
+        ],
+        note:{type:'danger',text:'浮き輪やフロートで遊ぶ子どもが流されても、泳いで追いかけないでください。フロートは風で人が泳ぐより速く流されます。「つかまって！」と声をかけて通報を。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_drift: r({
+        level:'warn', badge:'漂流', title:'エンジンが止まって漂流したとき',
+        sub:'直そうとして時間を使う前に、流されない手段をとり、早めに通報します。',
+        steps:[
+          {icon:'guard', head:'全員ライフジャケットを着る', desc:'着ていない人がいれば、すぐ着ける。', type:'crit'},
+          {icon:'lock', head:'アンカーを入れる', desc:'浅い所ならアンカーで止める。深ければシーアンカーやバケツを船首から流し、船首を波に向ける。', type:'do'},
+          {icon:'phone', head:'早めに118番・仲間の船・救助サービスへ', desc:'位置・人数・船の特徴・流されている方向を伝える。岩場や航路に近づいているときは急ぐ。', type:'crit'},
+          {icon:'eye', head:'燃料・電源・プロペラを確認', desc:'燃料コック・残量・バッテリー端子・キルスイッチを見る。プロペラのロープは、エンジンを切ってキーを抜いてから外す。水に入らない。'},
+          {icon:'water', head:'水と体温を保つ', desc:'海水は飲まない。日陰や上着で体を守る。'},
+        ],
+        note:{type:'',text:'船を離れて泳がないでください。船は人より見つけやすく、安全です。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_crash: r({
+        level:'crit', badge:'衝突・浸水', title:'船が衝突・乗り揚げ・浸水したとき',
+        sub:'人の安全、通報、浸水を止める、の順です。',
+        steps:[
+          {icon:'guard', head:'ライフジャケットと人数確認', desc:'海に落ちた人・けが人がいないか、相手の船も含めて確認する。', type:'crit'},
+          {icon:'phone', head:'すぐ118番', desc:'位置・人数・けが人・浸水の状況を伝える。', type:'crit'},
+          {icon:'warn', head:'あわてて離脱しない', desc:'岩に乗り揚げたとき、無理に後進すると穴が広がって沈むことがある。浸水がないか確かめてから判断する。', type:'crit'},
+          {icon:'water', head:'穴をふさぎ、水をくみ出す', desc:'布・毛布・クッションを当てて押さえ、ポンプやバケツで排水する。', type:'do'},
+          {icon:'boat', head:'沈む前に離れる準備', desc:'救命いかだ・浮く物・信号・飲み水・スマホを集める。沈むまでは船にとどまり、離れるときは全員でまとまる。'},
+        ],
+        note:{type:'',text:'船内にガソリンのにおいがするときは、火を使わず、電気のスイッチやエンジンにも触れないでください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_fire: r({
+        level:'crit', badge:'船舶火災', title:'船が火事になったとき',
+        sub:'逃げ場が限られます。消火と脱出の準備を同時に進めます。',
+        steps:[
+          {icon:'guard', head:'ライフジャケットを着て風上へ', desc:'煙と炎の風上に集まる。', type:'crit'},
+          {icon:'phone', head:'すぐ118番', desc:'消火の前に、手の空いた人が通報する。', type:'crit'},
+          {icon:'off', head:'エンジン・燃料・電源を止める', desc:'エンジンを切り、燃料コックと電源を切る。燃える物を遠ざける。'},
+          {icon:'fire', head:'消火器で根元をねらう', desc:'エンジンルームのふたは大きく開けない（空気が入って燃え上がる）。すき間から消火器を使う。油や電気の火に水をかけない。', type:'do'},
+          {icon:'run', head:'消えなければ早めに離れる', desc:'浮く物を持ち、風上側から海に入って船から離れる。全員でまとまる。', type:'crit'},
+        ],
+        note:{type:'danger',text:'ガソリンやガスボンベは爆発するおそれがあります。海面に油が広がって燃えることもあるので、十分に離れてください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_prop: r({
+        level:'crit', badge:'プロペラ・水上バイク', title:'プロペラや水上バイクで、けがをしたとき',
+        sub:'大出血を強く押さえて止めます。外から見えない体内の傷にも注意します。',
+        steps:[
+          {icon:'off', head:'エンジンを止め、キーを抜く', desc:'中立でもプロペラが回っていることがある。完全に止まってから近づく。', type:'crit'},
+          {icon:'hand', head:'傷口を強く押さえる', desc:'タオルなどを当てて体重をかけて押さえ続ける。深い傷には布を詰めて押さえる。', type:'crit'},
+          {icon:'phone', head:'118番・岸では119番', desc:'どの港に着けば救急車と合流できるか、指示を受ける。', type:'crit'},
+          {icon:'warn', head:'水上バイクの後ろから落ちた人は必ず受診', desc:'噴き出す水流が肛門や膣から入り、腸などを傷つけることがある。腹痛・出血があれば119番。飲食はさせない。', type:'do'},
+          {icon:'thermo', head:'保温して横に寝かせる', desc:'濡れた体を拭き、毛布や上着で包む。'},
+        ],
+        note:{type:'',text:'止血帯は、専用品があって使い方の訓練を受けた人だけが使います。細いひもや針金で縛ると、神経や血管を傷つけます。'},
+        call:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{cat:'work', to:'w_amp', label:'指・手足が切断されたとき', icon:'hand'}]
+      }),
+
+      /* ===== 水中の事故 ===== */
+      s_under:{
+        q:'どんな状態ですか？', lead:'苦しいときは、まず水面で浮力を確保して、息をすることが最優先です。',
+        options:[
+          {label:'シュノーケリング中に苦しい', sub:'水が入った・息切れ・流された', icon:'water', next:'s_snor'},
+          {label:'ダイビング中のトラブル', sub:'空気切れ・はぐれた・からまった', icon:'rescue', next:'s_dive'},
+          {label:'潜ったあとに具合が悪い', sub:'しびれ・痛み・めまい・意識の異常', icon:'warn', next:'s_dcs'},
+        ]
+      },
+      s_snor: r({
+        level:'crit', badge:'シュノーケリング', title:'シュノーケリング中に苦しくなったとき',
+        sub:'仰向けになって顔を出し、浮く物につかまります。',
+        steps:[
+          {icon:'water', head:'仰向けになって顔を出す', desc:'シュノーケルを口から外し、空気を直接吸う。マスクは鼻まで無理に外さなくてよい。', type:'crit'},
+          {icon:'hand', head:'浮力を確保する', desc:'ライフジャケットやフロートにつかまる。おもりを着けていれば外す。', type:'crit'},
+          {icon:'ear', head:'仲間を呼ぶ', desc:'片手を振る・笛を吹く。息切れや胸の苦しさは、心臓や肺の異常のサインのこともある。', type:'do'},
+          {icon:'run', head:'落ち着いてから、浅い所へ', desc:'流れに逆らわず、背浮きのままゆっくり移動する。戻れなければ浮いて118番・救助を待つ。'},
+        ],
+        note:{type:'danger',text:'水中で息をこらえる前に深呼吸を何度も繰り返す（過換気）と、苦しさを感じないまま気を失います。絶対にしないでください。'},
+        call:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{to:'w_after', label:'岸に上がったあとの手当て', icon:'heart'}]
+      }),
+      s_dive: r({
+        level:'crit', badge:'ダイビング', title:'ダイビング中にトラブルが起きたとき',
+        sub:'止まる・息をする・考える。息を止めて浮上しないことが鉄則です。',
+        steps:[
+          {icon:'stop', head:'止まって、ゆっくり呼吸', desc:'岩などにつかまって止まり、深く息を吐く。残りの空気と深さを確認する。', type:'do'},
+          {icon:'hand', head:'空気切れは仲間から分けてもらう', desc:'合図を送り、予備のレギュレーターをもらって一緒に浮上する。', type:'crit'},
+          {icon:'high', head:'息を止めずに浮上する', desc:'「あー」と声を出すように息を吐き続ける。止めると肺が破れるおそれ。できるだけゆっくり上がる。', type:'crit'},
+          {icon:'eye', head:'はぐれたら1分だけ探す', desc:'見つからなければ、安全に浮上して水面で合流する。'},
+          {icon:'water', head:'水面で浮力を確保', desc:'BCDに空気を入れ、必要ならウエイトを捨てる。フロートや笛で合図し、見失ったら118番。', type:'do'},
+        ],
+        note:{type:'',text:'網やロープにからまったら、暴れずに止まり、仲間に外してもらうか、ナイフで切ります。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{to:'s_dcs', label:'潜ったあとに具合が悪いとき', icon:'warn'}]
+      }),
+      s_dcs: r({
+        level:'crit', badge:'減圧症・空気塞栓', title:'潜ったあとに具合が悪いとき',
+        sub:'浮上して数分以内の意識の異常は、命に関わります。軽い痛みやしびれも、減圧症のおそれがあります。',
+        steps:[
+          {icon:'phone', head:'すぐ119番（海上は118番）', desc:'意識の異常・まひ・けいれん・胸の痛み・息苦しさ・血を吐く・しびれ・強いめまい。「ダイビングのあと」と伝える。', type:'crit'},
+          {icon:'aid', head:'横に寝かせて酸素を吸わせる', desc:'仰向けで安静にする（吐くときは横向き）。ダイビング船や店に酸素があれば、使える人が高い濃度で吸わせる。', type:'do'},
+          {icon:'hand', head:'呼吸がなければ心肺蘇生', desc:'胸骨圧迫とAED。できる人は人工呼吸も行う。', type:'crit'},
+          {icon:'warn', head:'もう一度潜らない・高い所へ行かない', desc:'治そうとして再び潜らない。飛行機に乗る・車で峠を越えると、悪化することがある。', type:'crit'},
+          {icon:'eye', head:'潜水の記録を伝える', desc:'最大の深さ・時間・浮上の様子・症状が出た時刻。ダイブコンピュータを持っていく。'},
+        ],
+        note:{type:'',text:'減圧症の多くは浮上後6時間以内に症状が出ますが、1〜2日後のこともあります。関節の痛みや皮膚のまだら模様だけでも、早く受診してください。'},
+        call:true, aed:true, cpr:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+
+      /* ===== 海の生き物 ===== */
+      s_animal:{
+        q:'何に刺され・かまれましたか？', lead:'息苦しい・全身のじんましん・顔色が悪い・ぐったりするときは、種類に関係なく、すぐ119番。まず海から上がってください。',
+        options:[
+          {label:'クラゲ・イソギンチャクなど', sub:'ミミズ腫れ・触手がついている', icon:'bug', next:'s_jelly'},
+          {label:'エイ・オコゼ・ゴンズイ・ウニなど', sub:'毒のあるトゲが刺さった', icon:'warn', next:'s_spine'},
+          {label:'ヒョウモンダコ・ウミヘビ・イモガイ', sub:'痛みが軽くても命に関わる', icon:'poison', next:'s_neuro'},
+          {label:'サメ・ウツボ・ダツなど', sub:'かまれた・魚が刺さった・大出血', icon:'aid', next:'s_bite'},
+          {label:'分からない', sub:'海の中で急に痛んだ', icon:'search', next:'s_unk'},
+        ]
+      },
+      s_jelly: r({
+        level:'warn', badge:'クラゲ', title:'クラゲなどに刺されたとき',
+        sub:'こすらず、真水をかけず、海水で洗います。酢は種類によって逆効果です。',
+        steps:[
+          {icon:'warn', head:'全身症状はすぐ119番', desc:'息苦しい・全身のじんましん・顔や唇の腫れ・意識がもうろう・広い範囲を刺された。処方されたエピペンがあれば使う。', type:'crit'},
+          {icon:'hand', head:'こすらない・真水をかけない', desc:'砂でこする、真水で洗う、アルコールをかけると、残った毒針が発射される。', type:'crit'},
+          {icon:'water', head:'海水で洗い、触手を取る', desc:'海水をかけて流し、残った触手をピンセットや手袋でそっと外す。素手で触らない。', type:'do'},
+          {icon:'poison', head:'酢を使うのはハブクラゲだけ', desc:'ハブクラゲ（沖縄・奄美）には酢をたっぷりかけてから触手を取る。カツオノエボシ（青い浮き袋）には酢は逆効果。種類が分からなければ使わない。', type:'crit'},
+          {icon:'thermo', head:'冷やして受診', desc:'痛みは、布で包んだ氷や保冷剤で冷やす（氷が溶けた真水を直接つけない）。痛みが強い・広い・子どもや高齢者は受診する。'},
+        ],
+        note:{type:'',text:'浜に打ち上げられて死んだクラゲや、ちぎれた触手でも刺されます。触らないでください。'},
+        call:true
+      }),
+      s_spine: r({
+        level:'warn', badge:'毒のトゲ', title:'エイ・オコゼ・ゴンズイ・ウニなどに刺されたとき',
+        sub:'トゲの毒は、やけどしない熱さのお湯で痛みがやわらぐことがあります。',
+        steps:[
+          {icon:'warn', head:'胸・腹・首に刺さったら抜かずに119番', desc:'大出血・息苦しさ・ぐったりするときも、すぐ119番。深く刺さったトゲは抜かない。', type:'crit'},
+          {icon:'hand', head:'出血を押さえ、傷を洗う', desc:'見えている小さなトゲはそっと取り、海水や水道水で洗う。ウニのトゲは折れやすいので、無理にほじらない。', type:'do'},
+          {icon:'thermo', head:'40〜45℃のお湯につける', desc:'必ず、刺されていない手で熱すぎないか確かめる。痛みがやわらぐまで、30分〜1時間半ほどを目安につける。', type:'do'},
+          {icon:'aid', head:'必ず受診する', desc:'トゲが残る・化膿する・破傷風のおそれがある。オニダルマオコゼ（沖縄・奄美など）は命に関わるので119番。', type:'crit'},
+        ],
+        note:{type:'danger',text:'しびれて熱さを感じにくく、やけどしやすい状態です。45℃を超えるお湯は使わないでください。エイのトゲは死んだあとも毒が残ります。'},
+        call:true
+      }),
+      s_neuro: r({
+        level:'crit', badge:'神経の毒', title:'ヒョウモンダコ・ウミヘビ・イモガイのとき',
+        sub:'痛みが軽くても、あとから体がまひして息が止まるおそれがあります。すぐ119番です。',
+        steps:[
+          {icon:'phone', head:'症状がなくても、すぐ119番', desc:'唇や手足のしびれ・まぶたが下がる・ろれつが回らない・力が入らないのは危険なサイン。', type:'crit'},
+          {icon:'stop', head:'歩かせず、安静にする', desc:'かまれた手足を動かさない。一人にしない。', type:'do'},
+          {icon:'warn', head:'口で吸わない・切らない・縛らない', desc:'毒を飲み込む危険や、傷を悪くするおそれがある。', type:'crit'},
+          {icon:'hand', head:'息が止まったら心肺蘇生', desc:'毒が切れるまで呼吸を助ければ、回復する可能性がある。できる人は人工呼吸も行い、救急隊が来るまで続ける。', type:'crit'},
+        ],
+        note:{type:'',text:'ヒョウモンダコは青い輪や線の模様が浮き出る小さなタコで、本州の沿岸でも見つかっています。きれいな巻き貝（イモガイ）も、生きているものは拾わないでください。'},
+        call:true, aed:true, cpr:true
+      }),
+      s_bite: r({
+        level:'crit', badge:'かみ傷・刺し傷', title:'サメ・ウツボにかまれた、ダツが刺さったとき',
+        sub:'海から上げて、強く押さえて止血します。',
+        steps:[
+          {icon:'run', head:'落ち着いて海から上がる', desc:'周りの人も全員上がらせる。サメが離れないときは、鼻先・目・えらを強くたたく。', type:'crit'},
+          {icon:'phone', head:'119番（海上は118番）', desc:'大出血・大きな傷・意識の異常はすぐ通報する。', type:'crit'},
+          {icon:'hand', head:'傷口を強く押さえ続ける', desc:'タオルなどを当て、体重をかけて押さえる。血がにじんでも外さず、上から重ねる。', type:'crit'},
+          {icon:'warn', head:'刺さった魚は抜かない', desc:'ダツなどが刺さっているときは、抜くと大出血する。動かないように支え、長ければ体から離れた所で切る。', type:'crit'},
+          {icon:'aid', head:'小さな傷でも受診', desc:'海の細菌による感染や、破傷風のおそれがある。指が離れたら、拾って持っていく。', type:'do'},
+        ],
+        note:{type:'danger',text:'肝臓の病気・糖尿病・免疫が弱い方は、海水で傷が急に悪化することがあります。腫れ・強い痛み・発熱・水ぶくれが出たら、すぐ救急外来へ。'},
+        call:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}],
+        links:[{cat:'work', to:'w_amp', label:'指・手足が切断されたとき', icon:'hand'}]
+      }),
+      s_unk: r({
+        level:'warn', badge:'種類が分からない', title:'何に刺されたか分からないとき',
+        sub:'海から上がり、海水で洗い、全身の症状を見ます。',
+        steps:[
+          {icon:'run', head:'すぐ海から上がる', desc:'水中で具合が悪くなると溺れる。一人にしない。', type:'crit'},
+          {icon:'phone', head:'全身症状はすぐ119番', desc:'息苦しい・しびれが広がる・ろれつが回らない・じんましん・ぐったり・吐く。', type:'crit'},
+          {icon:'water', head:'海水で洗い、こすらない', desc:'酢・真水・アルコールはかけない。口で吸わない。', type:'do'},
+          {icon:'eye', head:'傷を見て写真を撮る', desc:'線状の腫れはクラゲ、小さな穴やトゲは魚やウニの可能性。受診のときに見せる。'},
+          {icon:'aid', head:'軽くても数時間は様子を見る', desc:'痛みが増す・しびれる・熱が出るときは受診する。'},
+        ],
+        call:true,
+        links:[
+          {to:'s_jelly', label:'クラゲなどに刺されたとき', icon:'bug'},
+          {to:'s_spine', label:'毒のあるトゲが刺さったとき', icon:'warn'},
+        ]
+      }),
+
+      /* ===== 動けない ===== */
+      s_stuck:{
+        q:'どんな状況ですか？', lead:'潮は思ったより速く満ちます。早めの通報が命を守ります。',
+        options:[
+          {label:'潮が満ちて戻れない', sub:'磯・岩場・洞窟・離れた島', icon:'wave', next:'s_tide'},
+          {label:'泥や砂に足がはまった', sub:'干潟・潮干狩り', icon:'shoes', next:'s_mud'},
+          {label:'砂に人が埋まった', sub:'砂浜の落とし穴・砂のトンネル', icon:'shovel', next:'s_sand'},
+        ]
+      },
+      s_tide: r({
+        level:'crit', badge:'取り残された', title:'磯・岩場・洞窟に取り残されたとき',
+        sub:'泳いで戻らず、高い所で救助を待ちます。',
+        steps:[
+          {icon:'high', head:'波が届かない高い所へ', desc:'海藻や貝がついている高さまでは水が来る。それより上へ。崖は登らない。', type:'crit'},
+          {icon:'phone', head:'早めに118番', desc:'場所・人数・体調を伝える。潮が満ちきる前に連絡する。', type:'crit'},
+          {icon:'wave', head:'泳いで戻らない', desc:'波で岩にたたきつけられる。流れも速くなっている。', type:'crit'},
+          {icon:'thermo', head:'体温を守り、目立つ', desc:'風を避けて寄り添う。明るい色の物やライトを振る。', type:'do'},
+        ],
+        note:{type:'',text:'海の洞窟の中にいるときは、水位が上がりきる前に通報し、すぐ外へ出られる間に出てください。'},
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_mud: r({
+        level:'crit', badge:'泥・砂にはまった', title:'干潟や泥で足が抜けないとき',
+        sub:'もがくほど沈みます。体重を広く分散させて、ゆっくり抜きます。',
+        steps:[
+          {icon:'stop', head:'もがかない', desc:'力まかせに足を引き抜こうとしない。荷物を手放す。', type:'crit'},
+          {icon:'duck', head:'後ろに座る・寝て体重を分散', desc:'板・クーラーボックス・上着を下に敷き、体を寝かせる。', type:'do'},
+          {icon:'shoes', head:'足を小さく揺らして抜く', desc:'すき間に水や空気を入れながら、片足ずつゆっくり抜く。長靴は脱いでもよい。抜けたら、はって来た方向へ戻る。'},
+          {icon:'phone', head:'抜けなければ、すぐ118番・119番', desc:'潮が満ちる前に通報する。助ける人は近づきすぎず、板の上から手や棒を差し出す。', type:'crit'},
+        ],
+        note:{type:'',text:'潮干狩りでは、干潮の時刻を過ぎたら戻り始めてください。'},
+        call:true,
+        tels:[{num:'118', label:'118番に電話する', sub:'海上保安庁（海の事件・事故）'}]
+      }),
+      s_sand: r({
+        level:'crit', badge:'砂に埋まった', title:'砂に人が埋まったとき',
+        sub:'数分で窒息します。人を集め、顔と胸を先に掘り出します。',
+        steps:[
+          {icon:'phone', head:'119番と、大勢の助けを呼ぶ', desc:'ライフセーバーにも知らせる。', type:'crit'},
+          {icon:'warn', head:'穴のふちに立たない', desc:'重みでさらに崩れる。周りの人を離し、広い範囲から掘る。', type:'crit'},
+          {icon:'hand', head:'手で顔と胸から掘り出す', desc:'頭の近くはスコップを使わない。口と鼻の砂を取り、息ができるようにする。', type:'do'},
+          {icon:'aid', head:'引っ張らず、全身を掘る', desc:'手足を無理に引かない。呼吸がなければ、すぐ胸骨圧迫。'},
+        ],
+        note:{type:'',text:'砂浜では、腰より深い穴や横穴を掘らないでください。掘った穴は必ず埋め戻しましょう。'},
+        call:true, aed:true, cpr:true
+      }),
+
+      /* ===== けが ===== */
+      s_hurt:{
+        q:'どんなけがですか？', lead:'意識がない・大出血・手足が動かないときは、すぐ119番。',
+        options:[
+          {label:'飛び込み・波で首や頭を打った', sub:'首の痛み・しびれ・動けない', icon:'warn', next:'w_neck'},
+          {label:'釣り針が刺さった', sub:'指・顔・目', icon:'hand', next:'s_hook'},
+          {label:'岩・貝・ガラスで切った', sub:'出血・化膿のおそれ', icon:'aid', next:'s_cut'},
+        ]
+      },
+      w_neck: r({
+        level:'crit', badge:'首のけが', title:'飛び込み・波で首や頭を打ったとき',
+        sub:'首の神経を傷つけると、まひや呼吸停止につながります。首を動かさないことが大切です。',
+        steps:[
+          {icon:'water', head:'まず顔を水から出す', desc:'うつぶせで浮いていたら、頭と体を一緒にゆっくり仰向けにする。息ができることが最優先。', type:'crit'},
+          {icon:'phone', head:'119番', desc:'首の痛み・手足のしびれ・動かない・意識がもうろうのときは、すぐ通報する。', type:'crit'},
+          {icon:'hand', head:'頭と首を両手で支える', desc:'首を曲げない・ひねらない・引っ張らない。呼吸があり、安全な浅い水の中なら、複数の人で支えて救急隊を待つ。', type:'do'},
+          {icon:'aid', head:'呼吸がなければ引き上げて心肺蘇生', desc:'首のけがが疑われても、命が優先。固い所に寝かせて胸骨圧迫を始める。', type:'crit'},
+          {icon:'thermo', head:'歩かせず、保温する', desc:'「大丈夫」と言っても、歩かせず、座らせない。'},
+        ],
+        note:{type:'',text:'深さの分からない場所、堤防や橋、岩の上からの飛び込みは絶対にしないでください。浅瀬で波に巻かれて首を痛めることもあります。'},
+        call:true, aed:true, cpr:true
+      }),
+      s_hook: r({
+        level:'warn', badge:'釣り針', title:'釣り針が刺さったとき',
+        sub:'目・顔・首、深い所は抜かずに受診します。',
+        steps:[
+          {icon:'eye', head:'目に刺さったら絶対に抜かない', desc:'押さえず、紙コップなどをかぶせて触れないようにし、119番か眼科の救急へ。', type:'crit'},
+          {icon:'off', head:'糸を切る', desc:'引っ張られないよう、ルアーやほかの針を外し、糸を切る。', type:'do'},
+          {icon:'warn', head:'かえしがあれば無理に抜かない', desc:'引き抜くと傷が広がる。針を固定して、外科・整形外科・救急外来へ。', type:'crit'},
+          {icon:'water', head:'抜けた傷はよく洗う', desc:'かえしのない針が浅く刺さって自然に抜けたときは、水道水で洗って押さえる。破傷風の予防について相談する。'},
+        ],
+        note:{type:'',text:'帽子と偏光グラスで、頭と目を守れます。投げる前に後ろの人を確認してください。'}
+      }),
+      s_cut: r({
+        level:'warn', badge:'切り傷', title:'岩・貝・ガラスで切ったとき',
+        sub:'押さえて止血し、水道水で洗います。海の傷は化膿しやすいので注意します。',
+        steps:[
+          {icon:'hand', head:'押さえて止血', desc:'清潔な布で強く押さえる。止まらない・勢いよく出るときは119番。', type:'crit'},
+          {icon:'water', head:'水道水や飲み水で洗う', desc:'砂・貝のかけらを流す。深く刺さった物は抜かない。', type:'do'},
+          {icon:'aid', head:'深い・足の裏の傷は受診', desc:'破片が残る・破傷風のおそれ。最後の破傷風の予防接種の時期を伝える。'},
+          {icon:'warn', head:'急な腫れ・発熱は救急へ', desc:'肝臓の病気・糖尿病・免疫が弱い方は、海の細菌で急速に重症になることがある。', type:'crit'},
+        ],
+        links:[{cat:'aid', to:'bleed', label:'出血しているときの手当て', icon:'aid'}]
+      }),
+
+      /* ===== 引き上げたあと（海・川共通） ===== */
+      w_after: r({
+        level:'crit', badge:'溺れた人の手当て', title:'水から引き上げたあとの手当て',
+        sub:'水を吐かせるより、呼吸の確認と心肺蘇生が先です。',
+        steps:[
+          {icon:'phone', head:'119番とAEDを頼む', desc:'安全な平らな場所に、仰向けに寝かせる。', type:'crit'},
+          {icon:'eye', head:'反応と呼吸を10秒以内で確認', desc:'普段どおりの呼吸がない・しゃくり上げるような呼吸・分からないときは、心停止と考える。', type:'crit'},
+          {icon:'hand', head:'胸骨圧迫と、できれば人工呼吸', desc:'溺れた人は酸素不足なので、訓練を受けた人は人工呼吸も行う（圧迫30回と人工呼吸2回）。できなければ胸骨圧迫だけでよい。', type:'crit'},
+          {icon:'warn', head:'腹を押して水を出さない', desc:'吐いた物がのどに詰まり、心肺蘇生も遅れる。吐いたら顔を横に向けてかき出し、すぐ再開する。', type:'crit'},
+          {icon:'heart', head:'胸を拭いてからAED', desc:'水たまりから移し、胸の水を拭いてパッドを貼る。体全体が濡れていても使える。', type:'do'},
+          {icon:'thermo', head:'呼吸があれば横向きで保温', desc:'濡れた服を脱がせて毛布で包む。元気に見えても、せき・息苦しさ・眠気・胸の痛みがあれば、すぐ受診する。'},
+        ],
+        note:{type:'danger',text:'水を飲んだあとは、数時間たってから呼吸が悪くなることがあります。意識を失った人・強くせき込んだ人は、回復しても必ず受診してください。'},
+        call:true, aed:true, cpr:true,
+        links:[
+          {to:'w_cold', label:'体が冷えた人の手当て', icon:'thermo'},
+          {cat:'aid', to:'aed_caution', label:'AED使用時の注意を見る', icon:'heart'},
+        ]
+      }),
+      w_cold: r({
+        level:'crit', badge:'低体温症', title:'水で体が冷えた人の手当て',
+        sub:'震えが止まって、ぼんやりしてきたら重症です。そっと扱い、すぐ119番。',
+        steps:[
+          {icon:'phone', head:'意識がおかしければ119番', desc:'ろれつが回らない・つじつまが合わない・歩けない・冷えているのに震えていない。', type:'crit'},
+          {icon:'hand', head:'水平に寝かせ、乱暴に動かさない', desc:'強い刺激で心臓が止まることがある。歩かせない。手足をもんだり、こすったりしない。', type:'crit'},
+          {icon:'cover', head:'濡れた服を脱がせて包む', desc:'風の当たらない所で、動かさないよう服を切って脱がせ、乾いた毛布・アルミシートで頭まで包む。地面との間にも敷く。', type:'do'},
+          {icon:'thermo', head:'震えて意識がはっきりしていれば温める', desc:'胸・わきの下を、布で包んだカイロや湯たんぽで温める。自分で飲めるなら、温かく甘い飲み物。酒は飲ませない。'},
+          {icon:'warn', head:'重症なら急に温めない', desc:'熱い風呂やストーブで急に温めない。これ以上冷えないように包み、救急隊を待つ。', type:'crit'},
+        ],
+        note:{type:'',text:'冷え切った人は脈や呼吸が弱く、分かりにくくなります。呼吸がないと思ったら胸骨圧迫を始め、救急隊が来るまであきらめずに続けてください。'},
+        call:true, aed:true, cpr:true
+      }),
+    }
+  },
+
+  river: {
+    title:'川・池・用水路の事故', icon:'water', color:'#3fc9a0',
+    root:{
+      q:'どんな状況ですか？', lead:'川の事故は119番。橋の名前や、近くの建物で場所を伝えます。助けるときも水に入らないでください。',
+      options:[
+        {label:'人が溺れている・流された', sub:'岸から助ける', icon:'rescue', next:'r_seen'},
+        {label:'自分が流された・動けない', sub:'急流・深み・足がはさまった・堰', icon:'wave', next:'r_self'},
+        {label:'増水した・中州に取り残された', sub:'急な雨・ダムの放流', icon:'storm', next:'r_water'},
+        {label:'用水路・側溝・ため池に落ちた', sub:'はい上がれない・ふたの下へ流される', icon:'warn', next:'r_canal'},
+        {label:'カヌー・ラフティング・SUPの事故', sub:'転覆・岩や倒木に張りついた', icon:'boat', next:'r_boat'},
+        {label:'氷が割れて落ちた', sub:'凍った湖・池・川', icon:'snow', next:'r_ice'},
+        {label:'車ごと川に落ちた・流された', sub:'水没した車からの脱出', icon:'car', next:'r_car'},
+        {label:'飛び込み・転倒・滑落のけが', sub:'首・頭・骨折・切り傷', icon:'aid', next:'r_hurt'},
+        {label:'釣り竿が電線に触れた', sub:'感電', icon:'bolt', next:'r_rod'},
+        {label:'水から引き上げたあとの手当て', sub:'呼吸の確認・体温の低下', icon:'heart', next:'r_after'},
+      ]
+    },
+    nodes:{
+      r_seen: r({
+        level:'crit', badge:'溺れている人', title:'川で溺れている人を見つけたとき',
+        sub:'川では、助けに入った家族や友人が亡くなる事故が多く起きています。岸から助けます。',
+        steps:[
+          {icon:'phone', head:'大声で人を呼び、119番', desc:'橋の名前・目印・流された方向・人数・服の色を伝える。', type:'crit'},
+          {icon:'ear', head:'「浮いて待て！」と声をかける', desc:'仰向けで、足を下流に向けるよう伝える。', type:'do'},
+          {icon:'water', head:'下流側に先回りして投げる', desc:'ロープ・ペットボトル・クーラーボックスなどを投げる。岸の高く安全な所から、腹ばいで。ロープを自分の体に巻かない。', type:'do'},
+          {icon:'eye', head:'目を離さない', desc:'一人は見張り役。沈んだ所を、岸の目印で覚える。下流にも人を配置する。'},
+          {icon:'warn', head:'水に入らない', desc:'手をつないで入る「人の鎖」も、一人が倒れると全員が流される。', type:'crit'},
+        ],
+        note:{type:'danger',text:'流された帽子・サンダル・ボール・ペットは、追いかけないでください。'},
+        call:true,
+        links:[
+          {cat:'rescue', to:'water_judge', label:'救助してよいか判断する', icon:'rescue'},
+          {cat:'sea', to:'w_after', label:'水から引き上げたあとの手当て', icon:'heart'},
+        ]
+      }),
+
+      /* ===== 自分が流された ===== */
+      r_self:{
+        q:'どんな状態ですか？', lead:'流れの中では、立とうとしないでください。足がはさまると、浅い所でも溺れます。',
+        options:[
+          {label:'流されている', sub:'急流・瀬', icon:'wave', next:'r_drift'},
+          {label:'急な深みにはまった', sub:'足がつかない・沈む', icon:'warn', next:'r_deep'},
+          {label:'足が岩にはさまった', sub:'流れで倒される', icon:'lock', next:'r_foot'},
+          {label:'堰・滝つぼの渦から出られない', sub:'白い泡・巻き込まれる流れ', icon:'storm', next:'r_weir'},
+          {label:'倒木・柵・ブロックに引き寄せられる', sub:'水だけが通り抜ける場所', icon:'stop', next:'r_strain'},
+        ]
+      },
+      r_drift: r({
+        level:'crit', badge:'流された', title:'川で流されたとき',
+        sub:'仰向けで足を下流に。立たずに、流れのゆるい所まで待ちます。',
+        steps:[
+          {icon:'water', head:'仰向けで、足を下流に向ける', desc:'つま先を水面に出し、ひざを軽く曲げる。足で岩を押して避け、頭とおしりを守る。', type:'crit'},
+          {icon:'warn', head:'立とうとしない', desc:'足が岩の間にはさまると、流れに押し倒されて顔が出せなくなる。手で川底に触れるほど浅く、流れがゆるい所まで待つ。', type:'crit'},
+          {icon:'run', head:'流れのゆるい岸へ斜めに', desc:'流れに逆らわず、腕でかいて斜めに岸へ寄る。カーブでは内側の岸の方が浅く、ゆるやか。', type:'do'},
+          {icon:'hand', head:'投げられたロープは胸の前で持つ', desc:'仰向けで、ロープを肩にかけるようにして持つ。手首や体に巻かない。'},
+          {icon:'eye', head:'下流の堰・倒木に注意', desc:'水面が急に消えて見える所や、白い泡、倒木が見えたら、早めに岸へ泳ぐ。', type:'crit'},
+        ],
+        note:{type:'',text:'ライフジャケットがないときは、息を大きく吸って胸にため、浮く物があれば胸に抱えます。'},
+        links:[{to:'r_strain', label:'倒木やブロックに引き寄せられるとき', icon:'stop'}]
+      }),
+      r_deep: r({
+        level:'crit', badge:'深み', title:'急な深みにはまったとき',
+        sub:'川底は一歩で深くなります。来た方へ戻ろうとせず、まず浮きます。',
+        steps:[
+          {icon:'water', head:'大きく息を吸って仰向けに浮く', desc:'あごを上げ、手足を広げる。服や靴は脱がない。', type:'crit'},
+          {icon:'wave', head:'流れに身をまかせる', desc:'流れがあれば足を下流へ。逆らわずに、浅い所へ出るのを待つ。', type:'do'},
+          {icon:'high', head:'沈む流れでは、あわてず息をこらえる', desc:'引き込まれても体を丸めて頭を守る。流れが弱まったら、明るい方へ浮かび上がる。'},
+          {icon:'ear', head:'浮きながら助けを呼ぶ', desc:'息を吸った直後に、短く声を出す。', type:'do'},
+        ],
+        note:{type:'',text:'カーブの外側、岩の周り、橋脚の下流、堰の下は、深くえぐれています。冷たい水で体が動かなくなることもあります。'},
+        links:[{to:'r_drift', label:'川で流されたとき', icon:'wave'}]
+      }),
+      r_foot: r({
+        level:'crit', badge:'足がはさまった', title:'足が川底の岩にはさまったとき',
+        sub:'倒れると顔を出せなくなります。息のできる姿勢を保つことが最優先です。',
+        steps:[
+          {icon:'guard', head:'倒れず、顔を水の上に保つ', desc:'岩や棒、仲間につかまって体を支える。', type:'crit'},
+          {icon:'shoes', head:'入った方向と逆に足を抜く', desc:'多くは上流側へ戻すと抜ける。靴ひもをゆるめ、靴を残して足だけ抜く。', type:'do'},
+          {icon:'phone', head:'すぐ119番・大声で助けを呼ぶ', desc:'「足がはさまっている」と伝える。', type:'crit'},
+          {icon:'hand', head:'助ける人は岸からロープで支える', desc:'両岸から張ったロープなどで、本人が上半身を預けられるようにする。流れの中に入って引っ張らない。', type:'crit'},
+        ],
+        note:{type:'danger',text:'ライフジャケットを着ていても、流れに押されると顔を出せなくなります。ひざより深い流れの中は歩かないでください。'},
+        call:true
+      }),
+      r_weir: r({
+        level:'crit', badge:'堰・滝つぼ', title:'堰や滝つぼの渦から出られないとき',
+        sub:'堰の下では、水が回転して人を引き戻します。抜け出すのは非常に難しく、近づかないことが一番です。',
+        steps:[
+          {icon:'water', head:'顔が出たら必ず息を吸う', desc:'泡の中は空気が多く、体が浮きにくい。頭を腕で守る。', type:'crit'},
+          {icon:'wave', head:'水面を下流へ泳いでも戻される', desc:'水面の流れは堰に向かっている。真っすぐ下流へ泳ぎ続けて体力を使わない。', type:'crit'},
+          {icon:'run', head:'底の流れに乗って下流へ抜ける', desc:'息を吸って体を丸め、引き込まれたら川底に沿って下流へ進み、離れてから浮かぶ。端が近ければ、岸に向かって横へ移る方法もある。', type:'do'},
+          {icon:'phone', head:'見つけた人は119番', desc:'「堰で回されている」と伝える。岸から浮く物やロープを投げる。船や泳ぎで近づくと、救助者も巻き込まれる。', type:'crit'},
+        ],
+        note:{type:'danger',text:'高さ1mほどの低い堰でも、ライフジャケットを着ていても、抜け出せずに亡くなる事故が起きています。'},
+        call:true
+      }),
+      r_strain: r({
+        level:'crit', badge:'倒木・ブロック', title:'倒木や消波ブロックに引き寄せられるとき',
+        sub:'水だけが通り抜け、人は張りついて動けなくなります。早く気づいて避けます。',
+        steps:[
+          {icon:'run', head:'見えたら全力で避ける', desc:'うつぶせになり、流れに対して斜めに、障害物のない岸側へ泳ぐ。', type:'crit'},
+          {icon:'high', head:'避けられなければ、頭から乗り上がる', desc:'ぶつかる直前に腹ばいで頭を下流に向け、両腕で倒木の上に体を押し上げる。足から入ると、下に引き込まれる。', type:'crit'},
+          {icon:'hand', head:'上に乗ったら動かず待つ', desc:'息のできる姿勢を保ち、助けを呼ぶ。', type:'do'},
+          {icon:'phone', head:'見つけた人は119番', desc:'上流側から近づかない。岸からロープを渡す。', type:'crit'},
+        ],
+        note:{type:'',text:'倒木、護岸や橋脚の周りのブロック、取水口の柵、ヤナの周りには近づかないでください。'},
+        call:true
+      }),
+
+      /* ===== 増水 ===== */
+      r_water:{
+        q:'いまの状況は？', lead:'目の前が晴れていても、上流の雨やダムの放流で急に増水します。',
+        options:[
+          {label:'増水しそう・水が濁ってきた', sub:'すぐ川から上がる', icon:'warn', next:'r_rise'},
+          {label:'中州・対岸に取り残された', sub:'もう渡れない', icon:'lock', next:'r_island'},
+        ]
+      },
+      r_rise: r({
+        level:'crit', badge:'増水のサイン', title:'川・沢が増水してきたとき',
+        sub:'サインに気づいたら、荷物を置いてすぐ高い所へ。数分で水位が上がることがあります。',
+        steps:[
+          {icon:'run', head:'すぐ川から上がり、高い所へ', desc:'河原・中州・橋の下から離れる。テントや道具は置いていく。', type:'crit'},
+          {icon:'eye', head:'危険なサインを知る', desc:'水が濁る・落ち葉や流木が流れてくる・水かさが増える・急に冷たくなる・上流に黒い雲・雷鳴・ダムのサイレン。', type:'do'},
+          {icon:'warn', head:'川を渡って戻らない', desc:'来るときに渡れた所も、渡れなくなる。車も対岸なら、同じ側の高い所へ逃げる。', type:'crit'},
+          {icon:'ear', head:'周りの人に知らせる', desc:'大声で呼びかける。増水した川を見に行かない。'},
+        ],
+        note:{type:'danger',text:'ダムのサイレンや放送は、これから水が増える合図です。雨が降っていなくても、すぐ上がってください。'},
+        links:[
+          {to:'r_island', label:'中州に取り残されたとき', icon:'lock'},
+          {cat:'storm', to:'flood', label:'水が迫ってきたとき（浸水）', icon:'water'},
+        ]
+      }),
+      r_island: r({
+        level:'crit', badge:'中州に孤立', title:'中州・対岸に取り残されたとき',
+        sub:'渡らずに、一番高い所で早く119番します。',
+        steps:[
+          {icon:'phone', head:'すぐ119番', desc:'橋の名前・人数・子どもや高齢者の有無・水位の様子を伝える。まだ余裕があるうちに通報する。', type:'crit'},
+          {icon:'warn', head:'川を渡らない', desc:'ひざの深さでも、流れが速いと立っていられない。', type:'crit'},
+          {icon:'high', head:'中州の一番高い所へ', desc:'草木の生えた高い所に集まる。太くて丈夫な木があれば、登ってつかまる。', type:'do'},
+          {icon:'guard', head:'浮く物を身につける', desc:'ライフジャケット、なければ空のペットボトルやクーラーボックス。子どもを先に。', type:'do'},
+          {icon:'ear', head:'目立つ物を振る', desc:'明るい色の服、ライト、笛で知らせる。ヘリコプターが来たら、飛ばされる物を片づける。'},
+        ],
+        note:{type:'',text:'流されてしまったら、仰向けで足を下流に向け、浮いて助けを待ちます。'},
+        call:true,
+        links:[{to:'r_drift', label:'川で流されたとき', icon:'wave'}]
+      }),
+
+      /* ===== 用水路・ため池 ===== */
+      r_canal:{
+        q:'どこに落ちましたか？', lead:'浅い用水路でも、転んで顔が水につかると亡くなることがあります。',
+        options:[
+          {label:'用水路・側溝', sub:'流れが速い・ふたや水門の下へ', icon:'water', next:'r_ditch'},
+          {label:'ため池・堀', sub:'斜面が滑って上がれない', icon:'warn', next:'r_pond'},
+        ]
+      },
+      r_ditch: r({
+        level:'crit', badge:'用水路', title:'用水路・側溝に落ちたとき',
+        sub:'顔を水から出すことが最優先です。暗渠（ふたの下）や水門に流される前に、つかまります。',
+        steps:[
+          {icon:'guard', head:'顔を上げて息をする', desc:'浅くても、うつぶせのままにならない。頭を打って動けない人は、すぐ顔を水から上げる。', type:'crit'},
+          {icon:'hand', head:'ふち・はしご・柵につかまる', desc:'流されるときは足を下流へ。はしご・橋・階段を探す。', type:'do'},
+          {icon:'phone', head:'119番で水門・ポンプの停止も頼む', desc:'「用水路で流された」と伝え、下流に水門・暗渠・ポンプがあることを知らせる。管理者（土地改良区・市町村）にも連絡する。', type:'crit'},
+          {icon:'warn', head:'深い・速い水路には入らない', desc:'下流に先回りし、棒やロープを差し出す。浅くて流れがゆるいときだけ、足元を確かめて助ける。', type:'crit'},
+          {icon:'car', head:'自転車・バイクの下敷きは先に顔を', desc:'すぐに動かせなければ、まず顔が水につからないよう支える。'},
+        ],
+        note:{type:'',text:'用水路の事故は高齢者に多く、夜や大雨のときは道路との境目が見えなくなります。大雨のときに水路や田んぼを見に行かないでください。'},
+        call:true, aed:true,
+        links:[{cat:'sea', to:'w_after', label:'水から引き上げたあとの手当て', icon:'heart'}]
+      }),
+      r_pond: r({
+        level:'crit', badge:'ため池', title:'ため池・堀に落ちたとき',
+        sub:'岸のシートやコンクリートは滑り、はい上がれません。浮いて助けを待ちます。',
+        steps:[
+          {icon:'water', head:'仰向けで浮く', desc:'もがいて登ろうとすると、力尽きて沈む。靴をはいたまま浮く。', type:'crit'},
+          {icon:'high', head:'階段・ネット・はしごを探す', desc:'見えていれば、背浮きのままゆっくり近づく。なければ動かずに待つ。', type:'do'},
+          {icon:'phone', head:'見つけた人は119番', desc:'池の名前や近くの目印を伝える。「浮いて待て」と声をかける。', type:'crit'},
+          {icon:'warn', head:'斜面を下りて手を伸ばさない', desc:'助けようとした人も滑り落ちる。平らな所から、ロープをつけた浮く物を投げる。', type:'crit'},
+        ],
+        note:{type:'',text:'農業用の水路やため池などに転落して亡くなる方は、毎年100人以上います（農林水産省）。柵の中に入って釣りをしないでください。'},
+        call:true,
+        links:[{cat:'sea', to:'w_after', label:'水から引き上げたあとの手当て', icon:'heart'}]
+      }),
+
+      r_boat: r({
+        level:'crit', badge:'カヌー・ラフト', title:'カヌー・ラフティング・SUPの事故',
+        sub:'ボートの上流側に回り、岩との間にはさまれないようにします。',
+        steps:[
+          {icon:'boat', head:'ボートの上流側にいる', desc:'下流側にいると、水の重みでボートと岩の間にはさまれる。', type:'crit'},
+          {icon:'water', head:'仰向けで足を下流に', desc:'立たずに浮く。ボートやパドルは、安全なときだけ持つ。ガイドの指示に従う。', type:'do'},
+          {icon:'off', head:'からまったらリーシュを外す', desc:'SUPのリーシュが岩や枝に引っかかると、水中に引き込まれる。川では、すぐ外せる腰のリーシュを使う。', type:'crit'},
+          {icon:'high', head:'岩に張りついたら岩の方へ体重を', desc:'ボートが岩に当たったら、全員が岩側（高い側）へ移り、転覆を防ぐ。'},
+          {icon:'phone', head:'人数を確認し、足りなければ119番', desc:'ボートの下に人がいないか確かめる。', type:'crit'},
+        ],
+        note:{type:'',text:'転覆したボートの下に入ってしまったら、手で船べりをたどって、上流側か横へ出ます。'},
+        call:true,
+        links:[{to:'r_drift', label:'川で流されたとき', icon:'wave'}]
+      }),
+      r_ice: r({
+        level:'crit', badge:'氷が割れた', title:'氷が割れて水に落ちたとき',
+        sub:'最初の1分は息を整え、体が動く10分ほどの間にはい上がります。',
+        steps:[
+          {icon:'hush', head:'まず1分、呼吸を整える', desc:'冷たさで息が乱れる。氷のふちにつかまり、ゆっくり息をする。', type:'crit'},
+          {icon:'hand', head:'歩いてきた方の氷に腕をのせる', desc:'来た方向の氷は、体重を支えられた氷。弱い氷は割りながら、固い所まで進む。', type:'do'},
+          {icon:'run', head:'バタ足で水平になり、はい上がる', desc:'足を後ろへ伸ばして蹴り、腹ばいで氷に滑り上がる。', type:'do'},
+          {icon:'warn', head:'立たずに転がって離れる', desc:'すぐ立つとまた割れる。転がるか、はって来た道を戻る。', type:'crit'},
+          {icon:'phone', head:'見つけた人は119番・近づかない', desc:'岸からロープや棒、はしごを差し出す。やむを得ず近づくときは、腹ばいになる。', type:'crit'},
+        ],
+        note:{type:'',text:'上がれないときは、腕を氷の上に伸ばしたまま動かさずに待ちます。袖が凍りつき、意識を失っても沈みにくくなります。'},
+        call:true,
+        links:[{cat:'sea', to:'w_cold', label:'体が冷えた人の手当て', icon:'thermo'}]
+      }),
+      r_car: r({
+        level:'crit', badge:'車の転落', title:'車ごと川に落ちた・流されたとき',
+        sub:'電話より脱出が先です。浮いている間に、窓から出ます。',
+        steps:[
+          {icon:'hand', head:'シートベルトを外し、窓から出る', desc:'窓が開かなければ、脱出用ハンマーで側面の窓を割る。子どもを先に出す。', type:'crit'},
+          {icon:'high', head:'浅く止まっていれば屋根の上へ', desc:'流れが速いときは、泳がずに屋根の上で119番して待つ。車が動き始めたら、下流側にいない。', type:'crit'},
+          {icon:'water', head:'流されたら仰向けで足を下流へ', desc:'立たずに、浮いて岸へ寄る。', type:'do'},
+          {icon:'phone', head:'119番', desc:'人数、車内に残った人、橋の名前や目印を伝える。', type:'crit'},
+        ],
+        call:true,
+        links:[{cat:'car', to:'submerge', label:'水没した車からの脱出を見る', icon:'car'}]
+      }),
+      r_hurt: r({
+        level:'crit', badge:'けが', title:'飛び込み・転倒・滑落でけがをしたとき',
+        sub:'頭・首・背中を打ったら、動かさずに119番です。',
+        steps:[
+          {icon:'phone', head:'頭・首・背中のけがは119番', desc:'意識がない・手足がしびれる・動かない・強い頭痛・吐く。沢や崖の下では、場所と近づき方も伝える。', type:'crit'},
+          {icon:'guard', head:'顔が水につからないよう支える', desc:'頭と首をまっすぐ支える。増水や落石の危険があるときだけ、体をまっすぐにしたまま移す。', type:'crit'},
+          {icon:'hand', head:'出血は押さえて止める', desc:'清潔な布で強く押さえる。', type:'do'},
+          {icon:'aid', head:'骨折は、そのままの形で固定', desc:'枝や雑誌を当てて、布で支える。無理に伸ばさない。'},
+          {icon:'thermo', head:'濡れた服を替えて保温', desc:'夏でも、川の水で体は冷える。'},
+        ],
+        note:{type:'',text:'川で切った傷は、飲める水でよく洗ってください。あとから発熱・筋肉痛・目の充血などが出たら、川に入ったことを伝えて受診します。'},
+        call:true,
+        links:[
+          {cat:'sea', to:'w_neck', label:'飛び込みで首や頭を打ったとき', icon:'warn'},
+          {cat:'poison', to:'p_sting', label:'ハチ・ヘビなどに刺された・かまれたとき', icon:'bug'},
+        ]
+      }),
+      r_rod: r({
+        level:'crit', badge:'感電', title:'釣り竿が電線に触れたとき',
+        sub:'カーボン製の竿は電気をよく通します。触れなくても、近づくだけで感電することがあります。',
+        steps:[
+          {icon:'warn', head:'倒れた人・竿・電線に触らない', desc:'竿が電線から離れ、電気が止まったと確認できるまで近づかない。濡れた地面や水にも電気が流れる。', type:'crit'},
+          {icon:'phone', head:'119番と電力会社（送配電会社）へ', desc:'近くの電柱の番号を伝えると、場所が分かる。', type:'crit'},
+          {icon:'hand', head:'安全になったら呼吸を確認', desc:'普段どおりの呼吸がなければ、胸骨圧迫とAED。', type:'crit'},
+          {icon:'aid', head:'意識があっても必ず受診', desc:'体の中のやけどや、遅れて出る不整脈のおそれがある。', type:'do'},
+        ],
+        note:{type:'',text:'仕掛けや糸が電線に引っかかったときも、自分で取らずに電力会社へ連絡してください。移動するときは竿を縮めます。'},
+        call:true, aed:true, cpr:true
+      }),
+      r_after: r({
+        level:'crit', badge:'救命処置', title:'水から引き上げたら、まず呼吸を確認',
+        sub:'水を吐かせようとせず、すぐ心肺蘇生を始めます。くわしい手順は下のボタンから。',
+        steps:[
+          {icon:'phone', head:'119番とAEDを頼む', desc:'増水の危険がない、平らな場所に寝かせる。', type:'crit'},
+          {icon:'hand', head:'呼吸がなければ胸骨圧迫', desc:'できる人は人工呼吸も行う。腹は押さない。', type:'crit'},
+          {icon:'thermo', head:'濡れた服を脱がせて保温', desc:'呼吸があれば横向きに寝かせ、毛布や上着で包む。', type:'do'},
+        ],
+        call:true, aed:true, cpr:true,
+        links:[
+          {cat:'sea', to:'w_after', label:'溺れた人の手当てをくわしく見る', icon:'heart'},
+          {cat:'sea', to:'w_cold', label:'体が冷えた人の手当て', icon:'thermo'},
+        ]
       }),
     }
   },
@@ -2168,6 +3174,311 @@ const TREE = {
     }
   },
 
+  work: {
+    title:'作業事故（機械・薬品）', icon:'gear', color:'#ff8f6b',
+    root:{
+      q:'どんな事故ですか？', lead:'まず機械を止める・電源を切る。助ける人が二人目のけが人にならないことが大切です。工場・工事・農作業・日曜大工で使えます。',
+      options:[
+        {label:'手足・体が機械に巻き込まれた', sub:'ローラー・ベルト・プレス・回転軸', icon:'gear', next:'w_caught'},
+        {label:'指・手足が切断された', sub:'切れた部分の保存のしかた', icon:'hand', next:'w_amp'},
+        {label:'重い物・車両の下敷き', sub:'フォークリフト・重機・トラクター・荷物', icon:'warn', next:'w_crush'},
+        {label:'刃物・電動工具でけがをした', sub:'丸のこ・グラインダー・チェーンソー・草刈機', icon:'aid', next:'w_tool'},
+        {label:'物が刺さった・高圧で打ち込まれた', sub:'釘・鉄筋・塗料・グリース・油圧', icon:'bolt', next:'w_pierce'},
+        {label:'目に入った・光で目を痛めた', sub:'鉄粉・切りくず・溶接の光・レーザー', icon:'eye', next:'w_eye'},
+        {label:'機械・電線で感電した', sub:'低圧・高圧', icon:'bolt', next:'w_elec'},
+        {label:'熱い物・蒸気・爆発でやけど', sub:'溶けた金属・熱湯・引火', icon:'fire', next:'w_burn'},
+        {label:'薬品の事故', sub:'かかった・目に入った・吸った・飲んだ・漏れた', icon:'poison', next:'c_menu'},
+        {label:'タンク・ピット・マンホールで倒れた', sub:'酸欠・硫化水素', icon:'gas', next:'w_oxy'},
+        {label:'事故のあとの連絡・手続き', sub:'現場の保存・労災', icon:'phone', next:'w_report'},
+      ]
+    },
+    nodes:{
+      w_caught: r({
+        level:'crit', badge:'巻き込まれ', title:'手足・体が機械に巻き込まれたとき',
+        sub:'止める・電源を断つ・119番。無理に引き抜かず、逆回転もさせません。',
+        steps:[
+          {icon:'stop', head:'非常停止ボタンを押す', desc:'近くの人に「止めて！」と叫ぶ。ボタンやロープがなければ、主電源・プラグ・エンジンを切る。', type:'crit'},
+          {icon:'lock', head:'電源を断ち、動かないようにする', desc:'ブレーカーを切り、鍵を抜き、誰も入れないよう見張る。空気圧・油圧・ばね・惰性・重みで、止めたあとも動くことがある。', type:'crit'},
+          {icon:'phone', head:'119番「機械にはさまれている」', desc:'救助隊が必要なこと、はさまれた部位、機械の種類、意識と出血を伝える。', type:'crit'},
+          {icon:'warn', head:'引き抜かない・逆回転させない', desc:'傷が広がり、大出血する。機械の分解は、救助隊と、機械に詳しい人で相談して行う。', type:'crit'},
+          {icon:'hand', head:'出血を押さえ、声をかけ続ける', desc:'手の届く傷を布で強く押さえる。体を支え、保温する。飲食はさせない。', type:'do'},
+        ],
+        note:{type:'danger',text:'首や胸がはさまれて息ができないときは、待てません。機械を止めたうえで、119番の指示を受けながら、すぐに圧迫をゆるめてください。服・ひも・髪が首を締めているときは、すぐ切ります。'},
+        call:true,
+        links:[
+          {to:'w_amp', label:'指・手足が切断されたとき', icon:'hand'},
+          {to:'w_cloth', label:'服・手袋・髪が巻き込まれたとき', icon:'warn'},
+          {cat:'snow', to:'blower', label:'除雪機を使うときの注意', icon:'ac'},
+        ]
+      }),
+      w_cloth: r({
+        level:'crit', badge:'服・手袋・髪', title:'服・手袋・髪が巻き込まれたとき',
+        sub:'一瞬で体ごと引き込まれます。機械を止め、布や髪を切って離します。',
+        steps:[
+          {icon:'stop', head:'非常停止・電源を切る', desc:'引っ張り合わない。手で布をつかみに行くと、手も巻き込まれる。', type:'crit'},
+          {icon:'hush', head:'首が締まっていれば、すぐ切る', desc:'機械が止まったら、はさみやカッターで服・ひも・髪を切り、息ができるようにする。', type:'crit'},
+          {icon:'phone', head:'119番', desc:'意識がおかしい・息苦しい・皮膚や頭皮がはがれた・手足が変形しているとき。', type:'crit'},
+          {icon:'aid', head:'はがれた皮膚も持っていく', desc:'頭皮や皮膚がはがれたら、傷を清潔な布で押さえ、はがれた部分は切断された指と同じように冷やして運ぶ。', type:'do'},
+        ],
+        note:{type:'',text:'ボール盤などの回転する機械では、手袋をしないのが基本です。袖口を締め、長い髪・タオル・ひもを出さず、掃除や詰まり取りは必ず止めてから行ってください。'},
+        call:true,
+        links:[{to:'w_amp', label:'切断された部分の保存のしかた', icon:'hand'}]
+      }),
+      w_amp: r({
+        level:'crit', badge:'切断', title:'指・手足が切断されたとき',
+        sub:'止血が先、切れた部分の保存はその次です。正しく運べば、つながる可能性があります。',
+        steps:[
+          {icon:'hand', head:'傷口を強く押さえる', desc:'清潔な布を当て、両手で強く押さえ続ける。可能なら高く上げる。できれば手袋やビニール袋を使い、血に直接触れない。', type:'crit'},
+          {icon:'phone', head:'119番「切断」と伝える', desc:'どこが、いつ切れたかを伝える。つなぐ手術ができる病院への搬送につながる。', type:'crit'},
+          {icon:'bag', head:'切れた部分を袋に入れて冷やす', desc:'汚れがひどければ水道水でさっと流し、清潔なガーゼで軽く包む→ビニール袋に入れて密閉→その袋ごと氷水に入れる。', type:'do'},
+          {icon:'warn', head:'直接、水や氷につけない', desc:'水に浸す・氷に直接触れさせる・ドライアイス・消毒液はだめ。組織が傷む。', type:'crit'},
+          {icon:'aid', head:'皮一枚でもつながっていれば切らない', desc:'元の位置に近い形で支え、ガーゼで包んで固定する。', type:'crit'},
+        ],
+        note:{type:'',text:'細いひもや針金で縛ると、神経や血管を傷つけます。押さえても止まらない大出血では、専用の止血帯があり、訓練を受けた人がいれば使い、締めた時刻を記録します。手術に備え、飲食はさせないでください。'},
+        call:true
+      }),
+      w_crush: r({
+        level:'crit', badge:'下敷き', title:'重い物・車両の下敷きになったとき',
+        sub:'二次事故を防ぎ、はさまれた時間を確認します。',
+        steps:[
+          {icon:'off', head:'エンジン停止・動き止め', desc:'鍵を抜き、ブレーキと車輪止めをかける。荷崩れや、再び倒れてこないかを確かめる。', type:'crit'},
+          {icon:'phone', head:'119番「下敷き」と伝える', desc:'何の下に、どの部位が、何時から。重機や救助隊が必要なことを伝える。', type:'crit'},
+          {icon:'hand', head:'胸・首・腹なら、すぐ圧迫をとる', desc:'息ができないときは一刻を争う。安全にできるなら、人を集めてジャッキや角材で支えながら持ち上げる。', type:'crit'},
+          {icon:'eye', head:'長時間なら救急隊を待つ', desc:'太ももや腕などが長く（目安は1時間以上）はさまれていたら、急に外すと心臓が止まることがある（クラッシュ症候群）。危険が迫っていなければ、119番の指示を受けてから外す。', type:'crit'},
+          {icon:'thermo', head:'保温して声をかける', desc:'元気そうに見えても急変する。はさまれた時刻と、外れた時刻を記録して伝える。', type:'do'},
+        ],
+        note:{type:'danger',text:'持ち上げるときは、支えの下に体を入れないでください。燃料漏れがあれば、火気を遠ざけます。'},
+        call:true,
+        links:[{cat:'rescue', to:'collapse_judge', label:'救助してよいか判断する', icon:'rescue'}]
+      }),
+      w_tool: r({
+        level:'crit', badge:'刃物・電動工具', title:'刃物・電動工具でけがをしたとき',
+        sub:'工具を止めて、傷を強く押さえます。',
+        steps:[
+          {icon:'off', head:'工具を止め、電源を抜く', desc:'刃は止まるまで回り続ける。チェーンソー・草刈機はエンジンを切る。草刈機で作業中の人には、正面の離れた所から合図し、止まるまで近づかない。', type:'crit'},
+          {icon:'hand', head:'傷を強く押さえ続ける', desc:'布を当てて体重をかける。血がにじんでも外さず、重ねて押さえる。深い傷には布を詰めて押さえる。', type:'crit'},
+          {icon:'phone', head:'119番の目安', desc:'勢いよく出血・止まらない・首や胸や腹や太もも・骨や腱が見える・指が動かない・しびれる・顔が青い。', type:'crit'},
+          {icon:'aid', head:'小さく見えても受診', desc:'手の傷は、腱や神経が切れていることがある。土や木くずで汚れた傷は、破傷風のおそれ。', type:'do'},
+        ],
+        note:{type:'',text:'チェーンソーや丸のこの跳ね返り（キックバック）、グラインダーの砥石の破裂、草刈機の飛び石に注意。保護めがね・防護ズボン・安全カバーを必ず使ってください。'},
+        call:true,
+        links:[
+          {to:'w_amp', label:'指・手足が切断されたとき', icon:'hand'},
+          {to:'w_pierce', label:'破片や物が刺さったとき', icon:'warn'},
+        ]
+      }),
+      w_pierce: r({
+        level:'crit', badge:'刺さった・高圧注入', title:'物が刺さった・高圧で打ち込まれたとき',
+        sub:'刺さった物は抜きません。高圧の塗料や油は、傷が小さくても緊急手術が必要なことがあります。',
+        steps:[
+          {icon:'warn', head:'刺さった物を抜かない', desc:'抜くと大出血する。布で周りを囲んで動かないように支える。釘打ち機の釘も同じ。', type:'crit'},
+          {icon:'phone', head:'胸・腹・首・頭・目・太ももは119番', desc:'長い鉄筋などは、動かないよう支えたまま救助隊を待つ。', type:'crit'},
+          {icon:'bolt', head:'高圧の塗料・グリース・油圧は、すぐ救急へ', desc:'針の穴ほどの傷で痛みが軽くても、中で広がって指が腐ることがある。腫れるのを待たず、数時間以内に手術のできる病院へ。', type:'crit'},
+          {icon:'bag', head:'製品名と圧力を伝える', desc:'入った物の容器や安全データシート（SDS）を持っていく。「高圧で注入された」と必ず伝える。', type:'do'},
+          {icon:'hand', head:'もまない・絞り出さない', desc:'手を楽な高さに上げ、飲食をせずに受診する。'},
+        ],
+        note:{type:'',text:'油圧ホースの漏れを手で探さないでください。作業前に圧力を抜き、ノズルを人に向けないようにします。'},
+        call:true
+      }),
+      w_eye: r({
+        level:'warn', badge:'目のけが', title:'目に物が入った・光で目を痛めたとき',
+        sub:'こすらず、刺さった物は抜かず、眼科へ。薬品なら、まず水で洗います。',
+        steps:[
+          {icon:'water', head:'薬品が入ったら、すぐ水で洗う', desc:'ほかの手当てより先に、15分以上流水で洗い続ける。', type:'crit'},
+          {icon:'warn', head:'刺さった・強く当たったら洗わない', desc:'触らず、押さえず、紙コップなどで覆って119番か救急の眼科へ。両目を閉じて安静にする。', type:'crit'},
+          {icon:'eye', head:'粉じん・鉄粉はこすらず流す', desc:'きれいな水で流す。ゴロゴロする・見えにくいときは眼科で取ってもらう。鉄粉はさびが残る。', type:'do'},
+          {icon:'light', head:'溶接の光による痛み', desc:'数時間後に、強い痛み・涙・まぶしさが出る（電気性眼炎）。暗くして冷やし、こすらず眼科へ。車の運転はしない。'},
+          {icon:'phone', head:'レーザー・急に見えにくいときは、すぐ受診', desc:'痛みがなくても、目の奥が傷ついていることがある。', type:'crit'},
+        ],
+        note:{type:'',text:'グラインダーやハンマー作業のあとの「何か当たった気がする」は、目の中に破片が入っていることがあります。必ず受診してください。'},
+        links:[{to:'c_eye', label:'薬品が目に入ったとき', icon:'eye'}]
+      }),
+      w_elec: r({
+        level:'crit', badge:'感電', title:'機械・電線で感電したとき',
+        sub:'電気を切るまで、倒れた人に触りません。',
+        steps:[
+          {icon:'off', head:'先に電源を切る', desc:'ブレーカー・主電源を切る。100V・200Vで切れないときだけ、乾いた木の棒などで、電線や機械を離す。', type:'crit'},
+          {icon:'warn', head:'高圧は近づくだけで感電する', desc:'電柱の電線・キュービクル・クレーンの接触事故は、電力会社（送配電会社）や電気主任技術者が停電を確認するまで、大きく離れる。', type:'crit'},
+          {icon:'car', head:'電線に触れた重機からは降りない', desc:'火が出ていなければ車内で待つ。燃えて降りるしかないときは、車体と地面に同時に触れないよう両足をそろえて飛び降り、小さくすり足で離れる。', type:'crit'},
+          {icon:'phone', head:'119番・呼吸がなければ心肺蘇生', desc:'安全を確認してから、胸骨圧迫とAED。', type:'crit'},
+          {icon:'aid', head:'意識があっても受診', desc:'体内のやけど・不整脈のおそれ。高い所から落ちたけがも確認する。', type:'do'},
+        ],
+        call:true, aed:true, cpr:true,
+        links:[{cat:'lifeline', to:'leakage', label:'家庭での漏電・感電', icon:'bolt'}]
+      }),
+      w_burn: r({
+        level:'crit', badge:'作業中のやけど', title:'熱い物・蒸気・爆発でやけどしたとき',
+        sub:'火を消し、すぐ流水で冷やします。',
+        steps:[
+          {icon:'fire', head:'服に火がついたら、止まる・倒れる・転がる', desc:'走らない。両手で顔を覆って転がるか、水や消火器、厚い布で消す。', type:'crit'},
+          {icon:'water', head:'流水で20分ほど冷やす', desc:'服の上からでよい。貼りついた服・アスファルト・樹脂・金属は、はがさずに冷やす。', type:'do'},
+          {icon:'phone', head:'119番の目安', desc:'広い範囲・顔・首・手・陰部・皮膚が白や黒・声がかれる・鼻毛が焦げている・狭い所で煙や熱気を吸った。', type:'crit'},
+          {icon:'hand', head:'指輪・時計・ベルトを早く外す', desc:'腫れる前に外す。水ぶくれはつぶさず、薬や油を塗らない。'},
+          {icon:'thermo', head:'広いやけどは冷やしすぎない', desc:'体が冷えないよう、ほかの部分を毛布で包む。清潔な布やラップで軽く覆って救急隊を待つ。'},
+        ],
+        note:{type:'danger',text:'溶けた金属や燃えている金属（マグネシウム・アルミの粉など）には、水をかけないでください。水蒸気爆発や、激しく燃え上がるおそれがあります。'},
+        call:true,
+        links:[{cat:'aid', to:'burn', label:'やけどの応急手当を見る', icon:'fire'}]
+      }),
+      w_oxy: r({
+        level:'crit', badge:'酸欠・硫化水素', title:'タンク・ピット・マンホールで人が倒れたとき',
+        sub:'助けに入った人が次々に倒れる事故です。絶対に中へ入りません。',
+        steps:[
+          {icon:'warn', head:'中に入らない・のぞき込まない', desc:'一呼吸で意識を失うことがある。防じんマスクや防毒マスクでは、酸欠は防げない。', type:'crit'},
+          {icon:'phone', head:'119番「酸欠・ガスの疑い」', desc:'人数・場所の種類・深さ・入っていた物を伝える。周りの人を風上へ離す。', type:'crit'},
+          {icon:'window', head:'外から空気を送る', desc:'送風機があれば、外から新鮮な空気を送る。酸素ボンベの酸素は入れない（火災・爆発のおそれ）。可燃性ガスのおそれがあるときは、スイッチを入れない。', type:'do'},
+          {icon:'rescue', head:'引き上げは外から', desc:'命綱やつり上げ装置につながっているときだけ、外から引き上げる。入るのは、空気呼吸器と命綱を着けた、訓練を受けた人だけ。', type:'crit'},
+          {icon:'hand', head:'外に出したら心肺蘇生', desc:'風上の新鮮な空気の所で、呼吸を確認する。硫化水素や薬品が疑われるときは、口をつける人工呼吸をせず、胸骨圧迫とAED。'},
+        ],
+        note:{type:'danger',text:'硫化水素は卵の腐ったにおいがしますが、濃いと鼻がまひして、においを感じなくなります。「におわないから安全」ではありません。'},
+        call:true, aed:true, cpr:true
+      }),
+
+      /* ===== 薬品 ===== */
+      c_menu:{
+        q:'薬品の事故はどれですか？', lead:'製品の容器やSDS（安全データシート）を、救急隊や医師に見せてください。手袋などで自分を守ってから助けます。',
+        options:[
+          {label:'皮膚・服にかかった', sub:'酸・アルカリ・溶剤・粉の薬品', icon:'water', next:'c_skin'},
+          {label:'目に入った', sub:'すぐ15分以上洗う', icon:'eye', next:'c_eye'},
+          {label:'ガス・蒸気を吸った', sub:'塩素・アンモニア・有機溶剤', icon:'gas', next:'c_gas'},
+          {label:'飲み込んだ', sub:'無理に吐かせない', icon:'pill', next:'c_drink'},
+          {label:'フッ化水素酸（フッ酸）', sub:'少量・痛みがなくても命に関わる', icon:'warn', next:'c_hf'},
+          {label:'漏れた・混ざった', sub:'避難・換気・立入禁止', icon:'poison', next:'c_spill'},
+          {label:'薬品が燃えた・爆発した', sub:'水をかけてはいけない物もある', icon:'fire', next:'c_fire'},
+          {label:'液体窒素・ドライアイスに触れた', sub:'凍傷・酸欠', icon:'snow', next:'c_cryo'},
+        ]
+      },
+      c_skin: r({
+        level:'crit', badge:'薬品・皮膚', title:'薬品が皮膚・服にかかったとき',
+        sub:'服を脱ぎながら、すぐ大量の水で洗い流します。中和はしません。',
+        steps:[
+          {icon:'water', head:'すぐ緊急シャワー・流水へ', desc:'洗い始めが早いほど軽くすむ。最低15〜20分以上、アルカリ（苛性ソーダ・セメントなど）はさらに長く洗う。', type:'crit'},
+          {icon:'shoes', head:'服・靴・手袋・時計を外す', desc:'洗いながら脱ぐ。頭からかぶる服は、切って脱がせる。助ける人も手袋と保護めがねを着ける。', type:'do'},
+          {icon:'hand', head:'粉は、先に払い落とす', desc:'生石灰などの粉は、乾いた布やはけで払ってから大量の水で洗う。水と激しく反応する物（金属ナトリウムなど）は、SDSに従う。', type:'crit'},
+          {icon:'warn', head:'中和剤・薬・油を塗らない', desc:'酸とアルカリを混ぜると熱が出て、悪化する。', type:'crit'},
+          {icon:'phone', head:'119番の目安', desc:'広い範囲・顔・手・陰部・強い痛み・皮膚が白や黒・気分が悪い・毒性の強い薬品。洗いながら通報する。', type:'crit'},
+        ],
+        note:{type:'danger',text:'フッ化水素酸（フッ酸・一部のさび取りやガラス加工の薬品）は別の対応が必要です。少量でも、すぐ119番してください。'},
+        call:true,
+        links:[{to:'c_hf', label:'フッ化水素酸がついたとき', icon:'warn'}],
+        tels:[
+          {num:'0727272499', label:'中毒110番（大阪）072-727-2499', sub:'24時間・一般向け', kind:'soft'},
+          {num:'0298529999', label:'中毒110番（つくば）029-852-9999', sub:'24時間・一般向け', kind:'soft'}
+        ]
+      }),
+      c_eye: r({
+        level:'crit', badge:'薬品・目', title:'薬品が目に入ったとき',
+        sub:'失明を防ぐのは、最初の数十秒です。すぐ洗い始め、洗い続けます。',
+        steps:[
+          {icon:'water', head:'すぐ15分以上洗う', desc:'洗眼器・水道・シャワー・ペットボトルの水でよい。まぶたを指で開き、目頭から目じりへ流す。', type:'crit'},
+          {icon:'eye', head:'コンタクトは洗いながら外す', desc:'簡単に外れるときだけ外す。外れなくても洗い続ける。反対の目に流れ込まないようにする。', type:'do'},
+          {icon:'phone', head:'洗いながら119番・眼科へ', desc:'アルカリ（苛性ソーダ・セメント・生石灰・カビ取り剤など）は目の奥まで進む。30分以上、救急隊が来るまで洗い続ける。', type:'crit'},
+          {icon:'warn', head:'こすらない・中和しない・目薬をささない', desc:'製品名やSDSを持って受診する。', type:'crit'},
+        ],
+        call:true,
+        links:[{cat:'poison', to:'p_contact', label:'家庭用の薬品がついたとき', icon:'poison'}]
+      }),
+      c_gas: r({
+        level:'crit', badge:'薬品・吸入', title:'薬品のガス・蒸気を吸ったとき',
+        sub:'自分の安全を確保し、風上の新鮮な空気の所へ移します。',
+        steps:[
+          {icon:'run', head:'風上・屋外へ逃げる', desc:'息を浅くし、口と鼻を覆って離れる。塩素や硫化水素は空気より重く、低い所にたまる。', type:'crit'},
+          {icon:'warn', head:'装備なしで助けに入らない', desc:'濃いガスの中で倒れている人は、外から換気し、救助隊を待つ。', type:'crit'},
+          {icon:'phone', head:'119番', desc:'薬品名・時間・人数・症状を伝える。せき・息苦しさ・のどの痛み・めまい・意識の異常は危険。', type:'crit'},
+          {icon:'aid', head:'楽な姿勢で安静にする', desc:'息苦しければ座らせ、服をゆるめて保温する。汚れた服は脱がせる。', type:'do'},
+          {icon:'hand', head:'呼吸がなければ胸骨圧迫とAED', desc:'助ける人も中毒になるので、口をつける人工呼吸はしない。'},
+        ],
+        note:{type:'danger',text:'塩素・二酸化窒素（溶接・硝酸）・ホスゲンなどは、数時間〜1日たってから肺に水がたまることがあります。楽になっても安静にして、必ず受診してください。'},
+        call:true, aed:true,
+        links:[{cat:'poison', to:'p_gas', label:'家庭でガス・煙を吸ったとき', icon:'gas'}]
+      }),
+      c_drink: r({
+        level:'crit', badge:'薬品・飲み込んだ', title:'作業用の薬品を飲み込んだとき',
+        sub:'吐かせません。口をすすぎ、119番か中毒110番の指示を受けます。',
+        steps:[
+          {icon:'warn', head:'無理に吐かせない', desc:'酸・アルカリは、のどを二度焼く。灯油・シンナーは、肺に入って重い肺炎を起こす。', type:'crit'},
+          {icon:'phone', head:'症状があれば119番', desc:'意識がおかしい・息苦しい・口やのどが痛い・吐く・けいれん。農薬・メタノール・不凍液・フッ酸・毒劇物は、症状がなくても119番。', type:'crit'},
+          {icon:'water', head:'口をすすいで吐き出す', desc:'水や牛乳を飲ませるかどうかは薬品で違う。自己判断で飲ませず、中毒110番や119番の指示に従う。', type:'do'},
+          {icon:'bag', head:'容器・SDSを持っていく', desc:'飲んだ量と時刻を伝える。吐いたら横向きに寝かせる。'},
+        ],
+        note:{type:'',text:'飲み物のペットボトルや紙コップに、薬品を移し替えないでください。誤飲の大きな原因です。'},
+        call:true,
+        tels:[
+          {num:'0727272499', label:'中毒110番（大阪）072-727-2499', sub:'24時間・一般向け', kind:'soft'},
+          {num:'0298529999', label:'中毒110番（つくば）029-852-9999', sub:'24時間・一般向け', kind:'soft'}
+        ]
+      }),
+      c_hf: r({
+        level:'crit', badge:'フッ化水素酸', title:'フッ化水素酸（フッ酸）がついたとき',
+        sub:'皮膚から深くしみ込み、骨や心臓を傷つけます。少量で、痛みがなくても、すぐ119番です。',
+        steps:[
+          {icon:'water', head:'すぐ大量の水で洗う', desc:'服・靴・手袋を脱ぎながら、数秒でも早く洗い始める。助ける人は、フッ酸に対応した手袋を着ける。', type:'crit'},
+          {icon:'phone', head:'119番「フッ化水素酸」と伝える', desc:'濃度・範囲・時刻を伝える。薄い液では、痛みが数時間〜1日遅れて出る。', type:'crit'},
+          {icon:'aid', head:'グルコン酸カルシウムの軟膏・ゲル', desc:'職場に備えてあれば、よく洗ったあと、手袋をした手で繰り返し塗り込む。目には使わない。', type:'do'},
+          {icon:'eye', head:'目に入ったら洗い続ける', desc:'水で洗いながら救急隊を待つ。', type:'crit'},
+          {icon:'gas', head:'吸ったら新鮮な空気の所で安静に', desc:'息苦しさが遅れて出る。元気でも必ず受診する。'},
+        ],
+        note:{type:'danger',text:'治療薬のある病院が限られます。扱う職場は、解毒用の軟膏と、受け入れ先の病院をあらかじめ決めておいてください。'},
+        call:true
+      }),
+      c_spill: r({
+        level:'crit', badge:'漏えい・混合', title:'薬品が漏れた・混ざったとき',
+        sub:'正体が分からないときは、片づけより避難が先です。',
+        steps:[
+          {icon:'run', head:'周りに知らせ、風上へ避難', desc:'大声で知らせ、立入禁止にする。低い所や地下に行かない。', type:'crit'},
+          {icon:'off', head:'火気・電気スイッチを使わない', desc:'溶剤や可燃性ガスは、小さな火花で爆発する。換気は、安全に開けられる窓や扉だけ。', type:'crit'},
+          {icon:'warn', head:'混ざったら触らず離れる', desc:'塩素系漂白剤と酸で塩素ガス、硫黄を含む薬品と酸で硫化水素が出る。泡・熱・煙・においが出たら、すぐ離れる。', type:'crit'},
+          {icon:'phone', head:'119番・責任者へ連絡', desc:'薬品名・量・場所・けが人。下水や川に流れたら、自治体にも連絡する。', type:'crit'},
+          {icon:'bag', head:'片づけは、SDSと保護具がそろってから', desc:'少量で、性質が分かり、訓練を受けた人だけが行う。おがくずや布に酸化剤を吸わせない（発火のおそれ）。', type:'do'},
+        ],
+        call:true,
+        links:[{to:'c_gas', label:'ガスや蒸気を吸ったとき', icon:'gas'}]
+      }),
+      c_fire: r({
+        level:'crit', badge:'薬品火災', title:'薬品が燃えた・爆発したとき',
+        sub:'水をかけてよいか分からなければ、消さずに逃げて119番です。',
+        steps:[
+          {icon:'run', head:'すぐ避難して119番', desc:'有毒な煙の風上へ。燃えている物の名前と、近くのボンベや薬品を伝える。', type:'crit'},
+          {icon:'water', head:'水をかけてはいけない物がある', desc:'金属ナトリウム・マグネシウムやアルミの粉・カーバイド・濃硫酸・油や溶剤。爆発や飛び散りのおそれ。', type:'crit'},
+          {icon:'fire', head:'消すのは小さな火で、方法が分かるときだけ', desc:'出口を背にする。溶剤は粉末・二酸化炭素消火器、金属の火は乾いた砂や専用の消火剤。', type:'do'},
+          {icon:'warn', head:'ボンベ・ドラム缶から大きく離れる', desc:'熱せられると破裂する。煙が収まっても戻らない。', type:'crit'},
+        ],
+        call:true,
+        links:[
+          {to:'w_burn', label:'やけどしたとき', icon:'fire'},
+          {cat:'fire', to:'smoke', label:'煙が充満したときの避難', icon:'cover'},
+        ]
+      }),
+      c_cryo: r({
+        level:'crit', badge:'極低温', title:'液体窒素・ドライアイスに触れたとき',
+        sub:'凍傷と酸欠の2つの危険があります。まず換気のよい所へ。',
+        steps:[
+          {icon:'run', head:'すぐ部屋の外へ', desc:'気化すると体積が数百倍になり、酸素がなくなる。倒れた人がいても、換気できるまで中に入らず119番。', type:'crit'},
+          {icon:'shoes', head:'服・手袋は、くっついていなければ脱ぐ', desc:'皮膚に貼りついた物は、無理にはがさない。', type:'crit'},
+          {icon:'hand', head:'こすらない・熱湯や火で温めない', desc:'感覚がなく、やけどしやすい。薬を塗らず、水ぶくれもつぶさない。', type:'crit'},
+          {icon:'cover', head:'清潔な布でゆるく覆って受診', desc:'しびれて痛みがなくても、深く傷んでいることがある。ぬるま湯で温めるかどうかは、119番・医師・職場の手順に従う。', type:'do'},
+          {icon:'eye', head:'目に入ったら、すぐ119番・眼科へ', desc:'こすらず、すぐ医師の診察を受ける。'},
+        ],
+        note:{type:'',text:'エレベーターや車内に、液体窒素や大量のドライアイスと一緒に乗らないでください。密閉した容器は破裂します。'},
+        call:true,
+        links:[{to:'w_oxy', label:'酸欠で人が倒れたとき', icon:'gas'}]
+      }),
+
+      w_report: r({
+        level:'warn', badge:'事故のあと', title:'作業事故のあとの連絡・手続き',
+        sub:'救護が終わったら、二次事故を防ぎ、記録を残します。',
+        steps:[
+          {icon:'lock', head:'機械を止めたまま立入禁止', desc:'原因が分かるまで再開しない。救護に必要な場合を除き、現場を動かさない。', type:'crit'},
+          {icon:'phone', head:'責任者・家族に連絡', desc:'死亡・重大な事故は、警察と労働基準監督署へもすぐ連絡する。'},
+          {icon:'eye', head:'写真とメモを残す', desc:'時刻・場所・機械の状態・薬品名・見ていた人。', type:'do'},
+          {icon:'aid', head:'仕事中のけがは「労災」と伝えて受診', desc:'原則として、健康保険ではなく労災保険を使う。パートやアルバイトも対象。できれば労災指定の医療機関へ。', type:'do'},
+          {icon:'warn', head:'会社は労働者死傷病報告を', desc:'仕事中のけがなどで休業・死亡したときは、労働基準監督署への報告が必要。報告しない・うそを書く「労災かくし」は違法。', type:'crit'},
+        ],
+        note:{type:'',text:'会社が手続きをしてくれないときも、本人が労働基準監督署に相談・請求できます。自営業や農業の方は、特別加入の有無を確認してください。'}
+      }),
+    }
+  },
+
   rescue: {
     title:'救助してよいか判断', icon:'rescue', color:'#ffd23f',
     root:{
@@ -2199,7 +3510,8 @@ const TREE = {
           {icon:'warn', head:'自分の体は水に入れない', desc:'足だけでも水に入ると、流れや水底の急な深みで自分もおぼれる危険がある。踏み込まない。', type:'crit'},
         ],
         note:{type:'danger',text:'「投げる→伸ばす→こぐ(船)→泳ぐ」の順が原則で、泳いで近づくのは最後の手段です。自信がなければ無理をせず、専門の救助を待ってください。'},
-        call:true
+        call:true,
+        links:[{cat:'sea', to:'w_after', label:'水から引き上げたあとの手当て', icon:'heart'}]
       }),
       water_swim_warn: r({
         level:'crit', badge:'原則、直接は入らないで', title:'泳いで助けようとしているとき',
