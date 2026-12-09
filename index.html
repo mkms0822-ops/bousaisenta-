@@ -6761,7 +6761,88 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
   </a>
 </div>
 
-<!-- ===== ツールタブ（災害情報タブの直下・横一列） ===== -->
+<!-- ===== 防犯ツールタブ（災害情報タブの下・開閉式） ===== -->
+<style id="bouhan-tabs-style">
+.bh-wrap{ background:var(--bg); padding:6px 8px; container-type:inline-size; }
+.bh-toggle{ display:flex; align-items:center; gap:10px; width:100%; min-height:46px; box-sizing:border-box; margin:0; padding:6px 8px 6px 14px; border:0; border-radius:10px; background:linear-gradient(180deg,#6d4bc0,#523399); color:#fff; font-family:var(--user-font); cursor:pointer; text-align:left; box-shadow:0 3px 0 #35206b; }
+.bh-toggle:hover{ filter:brightness(1.1); }
+.bh-toggle:active{ transform:translateY(2px); box-shadow:0 1px 0 #35206b; }
+.bh-toggle:focus-visible,.bh-t:focus-visible,.bh-m:focus-visible,.bh-all:focus-visible{ outline:3px solid #ffc24d; outline-offset:1px; }
+.bh-toggle .bh-ti{ font-size:20px; line-height:1; }
+.bh-toggle .bh-tt{ flex:1; min-width:0; font-size:15px; font-weight:800; line-height:1.3; }
+.bh-toggle .bh-ts{ display:block; font-size:11px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bh-toggle .bh-pill{ display:flex; align-items:center; justify-content:center; gap:6px; flex-shrink:0; min-width:84px; box-sizing:border-box; padding:8px 10px; border-radius:99px; background:#fff; color:#4a2d8c; font-size:13px; font-weight:800; line-height:1; }
+.bh-arrow{ font-size:11px; transition:transform .2s; }
+.bh-toggle[aria-expanded="true"] .bh-arrow{ transform:rotate(180deg); }
+.bh-panel{ max-width:1100px; margin:9px auto 4px; padding:12px; box-sizing:border-box; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); }
+.bh-panel[hidden]{ display:none; }
+.bh-h{ margin:16px 0 7px; font-size:13px; font-weight:800; color:var(--text); }
+.bh-h:first-child{ margin-top:0; }
+.bh-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:8px; }
+.bh-mgrid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+@container (min-width:700px){ .bh-mgrid{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.bh-t,.bh-m,.bh-all{ display:flex; align-items:center; gap:9px; box-sizing:border-box; width:100%; margin:0; border:1px solid var(--border); border-radius:8px; background:var(--surface2); color:var(--text); font-family:var(--user-font); text-align:left; text-decoration:none; cursor:pointer; line-height:1.45; }
+.bh-t{ min-height:58px; padding:8px 11px; }
+.bh-t b{ display:block; font-size:14px; font-weight:800 !important; }
+.bh-t small{ display:block; font-size:11.5px; opacity:.8; }
+.bh-i{ font-size:22px; flex-shrink:0; }
+.bh-m{ min-height:48px; padding:7px 9px; font-size:12.5px; font-weight:700; border-left:4px solid #8a63e0; }
+.bh-all{ justify-content:center; min-height:44px; margin-top:7px; padding:7px; font-size:13px; font-weight:800; background:#523399; border-color:#523399; color:#fff; }
+.bh-t:hover,.bh-m:hover{ border-color:#8a63e0; }
+.bh-all:hover{ filter:brightness(1.15); }
+.bh-call{ margin:12px 0 0; font-size:12px; line-height:1.7; }
+.bh-call a{ color:inherit; font-weight:800; }
+</style>
+<section class="bh-wrap" id="bouhanTabs" data-tour="bouhan" aria-label="防犯ツール">
+  <button type="button" class="bh-toggle" id="bouhanToggle" onclick="toggleBouhan()" aria-expanded="false" aria-controls="bouhanPanel"><span class="bh-ti" aria-hidden="true">🚨</span><span class="bh-tt">防犯ツール<span class="bh-ts">緊急対応・犯罪マップ・防犯診断</span></span><span class="bh-pill"><span id="bouhanState">開く</span><span class="bh-arrow" aria-hidden="true">▼</span></span></button>
+  <div class="bh-panel" id="bouhanPanel" hidden>
+    <h3 class="bh-h">いま困っている（緊急対応マニュアル 防犯）</h3>
+    <div class="bh-mgrid">
+      <a class="bh-m" href="Manual.html#guard/intruder" onclick="return openGuardManual('intruder')"><span aria-hidden="true">🏠</span><span>家に侵入された・物音</span></a>
+      <a class="bh-m" href="Manual.html#guard/follow" onclick="return openGuardManual('follow')"><span aria-hidden="true">👣</span><span>外でつけられている</span></a>
+      <a class="bh-m" href="Manual.html#guard/approach" onclick="return openGuardManual('approach')"><span aria-hidden="true">✋</span><span>声をかけられ怖い</span></a>
+      <a class="bh-m" href="Manual.html#guard/fraud" onclick="return openGuardManual('fraud')"><span aria-hidden="true">📞</span><span>不審な電話・訪問</span></a>
+      <a class="bh-m" href="Manual.html#guard/parcel" onclick="return openGuardManual('parcel')"><span aria-hidden="true">📦</span><span>注文していない商品が届いた</span></a>
+      <a class="bh-m" href="Manual.html#guard/tokuryu" onclick="return openGuardManual('tokuryu')"><span aria-hidden="true">🚪</span><span>強盗・訪問（トクリュウ）</span></a>
+      <a class="bh-m" href="Manual.html#guard/yamibaito" onclick="return openGuardManual('yamibaito')"><span aria-hidden="true">⚠️</span><span>闇バイトに誘われた・応募した</span></a>
+      <a class="bh-m" href="Manual.html#guard/missing" onclick="return openGuardManual('missing')"><span aria-hidden="true">🔎</span><span>家族・知り合いが行方不明</span></a>
+    </div>
+    <a class="bh-all" href="Manual.html#guard" onclick="return openGuardManual()">防犯ページをすべて見る</a>
+    <h3 class="bh-h">知る・調べる</h3>
+    <div class="bh-grid">
+      <a class="bh-t" href="https://mkms0822-ops.github.io/Crime-risk-app/" target="_blank" rel="noopener" data-track="button:いまの犯罪リスク（防犯タブ）"><span class="bh-i" aria-hidden="true">🕒</span><span><b>いまの犯罪リスク</b><small>時間帯・場所ごとの犯罪の多さと対策</small></span></a>
+      <a class="bh-t" href="https://mkms0822-ops.github.io/kyoakuhanzai-toukei/" target="_blank" rel="noopener" data-track="button:重大犯罪・トクリュウ事件マップ（防犯タブ）"><span class="bh-i" aria-hidden="true">🗺️</span><span><b>重大犯罪・トクリュウ事件マップ</b><small>2026年の事件を地図で確認</small></span></a>
+    </div>
+    <h3 class="bh-h">住まいを守る</h3>
+    <div class="bh-grid">
+      <a class="bh-t" href="bouhan-shindan.html" target="_blank" rel="noopener" data-track="button:住まいの防犯診断・見積もり（防犯タブ）"><span class="bh-i" aria-hidden="true">📋</span><span><b>住まいの防犯診断・見積もり</b><small>弱点のスコアと対策費用の目安</small></span></a>
+      <button type="button" class="bh-t" onclick="openSosSecurity()"><span class="bh-i" aria-hidden="true">🔐</span><span><b>SOSビーコン 防犯モード</b><small>スマホで侵入・ガラス破壊を検知</small></span></button>
+      <a class="bh-t" href="https://mkms0822-ops.github.io/bouhan-goods-amazon-link/" target="_blank" rel="noopener" data-track="button:防犯グッズ リンク集（防犯タブ）"><span class="bh-i" aria-hidden="true">🛒</span><span><b>防犯グッズ リンク集<span class="pr-badge" style="margin-left:6px;">PR</span></b><small>犯罪統計から選ぶ防犯用品（広告を含みます）</small></span></a>
+    </div>
+    <h3 class="bh-h">体験して学ぶ</h3>
+    <div class="bh-grid">
+      <a class="bh-t" href="https://mkms0822-ops.github.io/tokuryu-simulator/" target="_blank" rel="noopener" data-track="button:トクリュウ対策シミュレーター（防犯タブ）"><span class="bh-i" aria-hidden="true">🎧</span><span><b>トクリュウ対策シミュレーター</b><small>ニセ警察官・闇バイト・投資詐欺の手口</small></span></a>
+      <a class="bh-t" href="https://mkms0822-ops.github.io/tokuryu-simulator2/" target="_blank" rel="noopener" data-track="button:トクリュウ防犯シミュレーター（防犯タブ）"><span class="bh-i" aria-hidden="true">🎮</span><span><b>トクリュウ防犯シミュレーター</b><small>強盗・訪問・受け渡しなど対面の8場面</small></span></a>
+    </div>
+    <h3 class="bh-h">ネットの防犯</h3>
+    <div class="bh-grid">
+      <button type="button" class="bh-t" onclick="openLeakGuide()"><span class="bh-i" aria-hidden="true">🛡️</span><span><b>個人情報が漏れたら</b><small>情報漏洩・サイバー攻撃の対処ガイド</small></span></button>
+      <a class="bh-t" href="https://mkms0822-ops.github.io/PHPLIVE/" target="_blank" rel="noopener" data-track="button:サイバー攻撃・脆弱性状況ボード（防犯タブ）"><span class="bh-i" aria-hidden="true">💻</span><span><b>サイバー攻撃・脆弱性状況ボード</b><small>最新の攻撃・脆弱性情報</small></span></a>
+    </div>
+    <p class="bh-call">危険を感じたら <a href="tel:110">110番</a>／警察への相談 <a href="tel:%239110">#9110</a>／消費生活の相談 <a href="tel:188">188</a></p>
+  </div>
+</section>
+<script>
+function toggleBouhan(){
+  var p = document.getElementById('bouhanPanel');
+  var open = p.hidden;
+  p.hidden = !open;
+  document.getElementById('bouhanToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.getElementById('bouhanState').textContent = open ? '閉じる' : '開く';
+}
+</script>
+
+<!-- ===== ツールタブ（防犯ツールタブの下・横一列） ===== -->
 <style id="tool-tabs-style">
 .tool-tabs{ container-type:inline-size; background:var(--tab-bg); border-bottom:1px solid rgba(0,180,255,.15); }
 .tool-tabs-in{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); max-width:1100px; margin:0 auto; }
@@ -12291,6 +12372,7 @@ const tourSteps = [
   { sel:'[data-tour="lang"]', title:'🌐 English / 多言語表示', text:'メニューの「サイトご利用ガイド」にある「English / 言語」ボタンです。お使いのブラウザの翻訳機能を使うと、このサイトを英語など多言語で読めます。ボタンを押すと、スマホ・パソコン別の翻訳手順を日本語と英語で案内します。海外の方や、英語で読みたい方はこちらをご利用ください。', onShow:openHamburgerForTour, fallbackToTop:true },
   { sel:'[data-tour="line-stamp"]', title:'🎟️ LINEスタンプ', text:'メニューの「公式アカウント」にある「LINEスタンプ」ボタンです。タップするとQRコードが表示され、スマホのカメラで読み取るとLINE公式アカウントのショップカードが開きます。スタンプを貯めると特典がもらえるので、ぜひ友だち追加して貯めてみてください。', onShow:openHamburgerForTour, fallbackToTop:true },
   { sel:'[data-tour="tabs"]', title:'気象情報タブ（収納式）', text:'台風・雨雲レーダー・警報・注意報・危険警報など、気象・災害情報へのリンク集です。ふだんは「災害情報タブ」ボタンに収納されていて、タップすると開きます（いまチュートリアル用に開いています）。目的の情報にすぐアクセスできます。', onShow:openDtabsForTour },
+  { sel:'#bouhanToggle', title:'🚨 防犯ツール（開閉式）', text:'「災害情報タブ」の下にあるボタンです。タップすると、緊急対応マニュアルの防犯ページと、犯罪マップ・防犯診断・トクリュウ対策などの防犯ツールが開きます。もう一度タップすると閉じます。', onShow:closeDtabsForTour, fallbackToTop:true },
   { sel:'[data-tour="spaceweather"]', title:'🛰️ 宇宙天気', text:'NICT（情報通信研究機構）が発表する「宇宙天気」の状況です。太陽フレア・地磁気の乱れ・電波やGPSへの影響をまとめています。大規模な太陽フレアが起きると、通信・放送・測位（GPS）などに影響が出ることがあります。各項目をタップすると、NICTの詳しい解説ページが開きます。', onShow:closeDtabsForTour, fallbackToTop:true },
   { sel:'[data-tour="stats"]', title:'本日の地震サマリー', text:'本日の有感地震の回数、最大マグニチュード・最大震度、最終更新時刻をひと目で確認できます。', onShow:closeDtabsForTour },
   { sel:'.quake-list', title:'地震リスト', text:'最近発生した地震の一覧です。カードをタップすると詳細が表示されます。', fallbackToTop:true },
@@ -12301,7 +12383,7 @@ const tourSteps = [
   { sel:'[data-tour="chat"]', title:'📨 災害用伝言板', text:'災害時の安否や連絡を書き残せる「災害用伝言板」です。ボタンから専用ページが開きます。閲覧は誰でもでき、書き込みには「引き継ぎコード」での参加が必要です。', fallbackToTop:true },
   { sel:'[data-tour="share"]', title:'📤 友達紹介リンク', text:'あなた専用の紹介リンクで、このサイトを友達に教えられます。紹介リンクから友達がアクセスすると、あなたと友達の両方にスタンプを1つずつプレゼント。LINEやXでかんたんに共有できます。', fallbackToTop:true },
   { sel:'[data-tour="near"]', title:'📍 近くを探す', text:'「災害情報タブ」の中にあります（いまチュートリアル用に開いています）。<br>いまいる場所から、交番・消防署・救急病院・避難所・AED・公衆電話などを探せます。<br><br>画面上部に出る<b>緯度・経度</b>も便利です。119番で場所を説明できないとき、この数字を読み上げれば位置が伝わります。', onShow:openDtabsForTour, fallbackToTop:true },
-  { sel:'[data-tour="volunteer"]', title:'🛠 ボランティア後方支援ツール', text:'「災害情報タブ」のすぐ下に並ぶタブの、一番右にあります（メニューの「各種ツール」からも開けます）。<br>被災地へ向かう方のためのツールです。行く前の準備、持ち物、現地での安全、熱中症、帰ってからのケア。<br><br>過去の災害で実際に起きた失敗をもとにした49項目です。現地の情報を投稿して共有もできます。', fallbackToTop:true },
+  { sel:'[data-tour="volunteer"]', title:'🛠 ボランティア後方支援ツール', text:'「防犯ツール」のすぐ下に並ぶタブの、一番右にあります（メニューの「各種ツール」からも開けます）。<br>被災地へ向かう方のためのツールです。行く前の準備、持ち物、現地での安全、熱中症、帰ってからのケア。<br><br>過去の災害で実際に起きた失敗をもとにした49項目です。現地の情報を投稿して共有もできます。', fallbackToTop:true },
   { sel:'[data-tour="rank"]', title:'🏅 あなたの称号', text:'スタンプを押した日数に応じて称号が上がります。初級・中級・上級・熟練・最高峰の5段階。<br><br>タップすると詳しい画面が開き、XやLINEで共有できます。<b>一度得た称号は、なくなりません。</b>', fallbackToTop:true },
   { sel:'#stampFab', title:'📅 防災スタンプカード', text:'毎日サイトを開くと、画面右下のこのボタンから1日1個スタンプを押せます。押した日数がそのまま称号になります。<br><br>備えは、一度そろえて終わりではありません。水の期限、電池の残量、家族の連絡先。日々確認することに意味があります。さっそく押してみましょう。', showStamp:true, fallbackToCorner:true, onShow:closeDtabsForTour },
   { sel:'#pwInput', title:'🔒 復元用パスワード（任意）', text:'スタンプカードの中には「復元用パスワード」を設定できる欄があります。パスワードを決めておくと、機種変更などで別の端末にデータを引き継ぐとき、引き継ぎコードに加えてこのパスワードが必要になります。他人にコードを知られても大切なスタンプ記録を守れます。設定は任意です。忘れた場合は運営でリセットできます。', onShow:openStampCardForTour },
@@ -19049,6 +19131,7 @@ document.addEventListener('keydown', function(e){
     wrap("enterEmergency",     "action", "緊急モードに入る");
     wrap("enterMode",          "action", function (m) { return "画面モード:" + (m === "quake" ? "地震監視" : (m || "")); });
     wrap("toggleDtabs",        "action", "災害情報タブ開閉");
+    wrap("toggleBouhan",       "action", "防犯ツールタブ開閉");
     wrap("refreshAllData",     "action", "最新情報に更新");
     wrap("openHamburger",      "action", "メニューを開く");
 
@@ -20516,10 +20599,10 @@ document.addEventListener('keydown', function(e){
   var newTab = document.getElementById('dwaDocNewTab');
   var currentUrl = '';
 
-  function openDoc(title, url, trackLabel) {
+  function openDoc(title, url, trackLabel, force) {
     titleEl.textContent = title;
     newTab.setAttribute('href', url);
-    if (currentUrl !== url) {           // ページが変わったときだけ読み込み直す
+    if (force || currentUrl !== url) {  // ページが変わったとき（または force）だけ読み込み直す
       frame.setAttribute('src', url);
       currentUrl = url;
     }
@@ -20532,6 +20615,11 @@ document.addEventListener('keydown', function(e){
   window.openEmgManual = function (e) {
     if (e && e.preventDefault) e.preventDefault();
     openDoc('🚨 緊急対応マニュアル', 'Manual.html', '緊急対応マニュアルを開く');
+    return false;
+  };
+  // 緊急対応マニュアルの防犯ページ（防犯ツールタブから）。key は Manual.html の guard 内の項目名
+  window.openGuardManual = function (key) {
+    openDoc('🚨 緊急対応マニュアル（防犯）', 'Manual.html#guard' + (key ? '/' + key : ''), '緊急対応マニュアル防犯:' + (key || '一覧'), true);
     return false;
   };
   // 個人情報が漏れたら 対処ガイド（メニュー「各種ツール」／緊急対応マニュアルから）
@@ -25106,6 +25194,12 @@ document.addEventListener('keydown',function(e){
     ov.classList.add('open'); document.documentElement.classList.add('sos-app-open');
     try { fr.focus(); } catch (e) {}
     try { if (window.dwaTrack) window.dwaTrack('button', 'SOSビーコンを開く'); } catch (e) {}
+  };
+  // 防犯ツールタブから：SOSアプリの防犯モード画面を直接開く
+  window.openSosSecurity = function () {
+    window.sosOpenPanel();
+    var go = function () { try { fr.contentWindow.sosGo('sec'); return true; } catch (e) { return false; } };
+    if (!go()) fr.addEventListener('load', go, { once: true });
   };
   window.sosClosePanel = function () {
     if (ov) ov.classList.remove('open');

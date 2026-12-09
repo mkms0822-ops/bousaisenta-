@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>住まいの防犯診断・見積もりツール（DWA防災情報センター）</title>
+<meta name="description" content="チェックリストに答えるだけで、住まいの防犯スコアと弱点、対策の優先順位と概算費用がわかる防犯診断ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fs:1;
+  --bg:#f7f7f5;--surface:#ffffff;--surface2:#eef0f3;--ink:#111418;--ink2:#3d434b;--line:#c9ced6;
+  --accent:#0b4f9c;--accent-ink:#ffffff;--focus:#c2410c;--warn-bg:#fff4d6;--warn-ink:#5a3b00;
+  --sea:#dce8f3;--land:#ffffff;--landline:#8f99a6;
+  --c-robbery:#0072B2;--c-injury:#B86E00;--c-murder:#C23B00;--c-theft:#00785A;--c-arson:#A8437F;--c-attempt:#3E7FB0;--c-burglary:#7A4E2D;
+  --st-done:#1a6b36;--st-part:#8a5a00;--st-open:#a3261b;
+  --shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);
+}
+[data-theme="dark"]{
+  --bg:#111317;--surface:#1b1e24;--surface2:#262a32;--ink:#f1f3f6;--ink2:#c4cad3;--line:#4a515c;
+  --accent:#7db7ff;--accent-ink:#0b1220;--focus:#ffb070;--warn-bg:#3a2e10;--warn-ink:#ffe3a3;
+  --sea:#17222f;--land:#2b313a;--landline:#6d7785;
+  --c-robbery:#56B4E9;--c-injury:#E69F00;--c-murder:#FF7A45;--c-theft:#35C29A;--c-arson:#E58CC0;--c-attempt:#9AC7EA;--c-burglary:#D9A066;
+  --st-done:#6fd28f;--st-part:#f2c35b;--st-open:#ff8a7d;
+  --shadow:0 1px 2px rgba(0,0,0,.5);
+}
+[data-contrast="high"]{--ink2:var(--ink);--line:var(--ink);--landline:var(--ink)}
+*{box-sizing:border-box}
+html{font-size:calc(17px * var(--fs));scroll-behavior:smooth;scroll-padding-top:5.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;line-height:1.8;letter-spacing:.02em}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--accent);color:var(--accent-ink);padding:.6rem 1rem;border-radius:6px;z-index:100;font-weight:700}
+.skip:focus{top:.5rem}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== header ===== */
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:2px solid var(--line);box-shadow:var(--shadow)}
+.tb-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:.5rem;padding:.45rem .75rem;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.02rem;margin-right:auto;display:flex;align-items:center;gap:.45rem;color:var(--ink);text-decoration:none;line-height:1.3}
+.brand .logo{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:1rem}
+.tb-btns{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+.tbtn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-size:.82rem;cursor:pointer}
+.tbtn:hover{background:var(--surface2)}
+.tbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tbtn .i{font-size:1.05rem;line-height:1}
+.tb-sz{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.tb-sz button{min-height:41px;min-width:40px;border:0;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;padding:0 .5rem}
+.tb-sz button+button{border-left:1.5px solid var(--line)}
+.tb-sz button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tb-sz .lab{font-size:.75rem;padding:0 .45rem;display:flex;align-items:center;background:var(--surface2)}
+@media (max-width:760px){html{scroll-padding-top:7.5rem}.tbtn .t{display:none}.tbtn.menu .t{display:inline}.brand{font-size:.92rem;flex:1 1 0;order:0}.tbtn.menu{order:1}.tb-btns{order:2}.tb-btns{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px}.tbtn,.tb-sz{flex:0 0 auto}.tbtn{min-width:42px;padding:.2rem .45rem}.tb-sz .lab{display:none}.tb-sz button{min-width:36px}}
+
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(360px,92vw);background:var(--surface);z-index:61;transform:translateX(102%);transition:transform .25s;display:flex;flex-direction:column;border-left:2px solid var(--line);overflow-y:auto}
+.drawer.on{transform:none}
+.drawer>*{flex-shrink:0}
+.drawer[hidden]{display:flex;visibility:hidden}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-bottom:1.5px solid var(--line)}
+.dr-h h2{margin:0;font-size:1.05rem}
+.mi{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;min-height:48px;padding:.65rem 1rem;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.mi:hover{background:var(--surface2)}
+.mi small{color:var(--ink2);font-size:.78rem}
+.dr-sec{padding:.6rem 1rem .2rem;font-size:.78rem;font-weight:700;color:var(--ink2);background:var(--surface2)}
+
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,150%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:10px;z-index:80;transition:transform .25s;max-width:90vw;font-weight:700}
+.toast.show{transform:translate(-50%,0)}
+.toast:empty{display:none}
+.drawer>*{flex-shrink:0}
+main{max-width:1000px;margin:0 auto;padding:1rem .9rem 3rem}
+h1{font-size:1.55rem;line-height:1.4;margin:.6rem 0 .3rem}
+h2{font-size:1.3rem;line-height:1.4;margin:0 0 .5rem;padding-left:.6rem;border-left:6px solid var(--accent)}
+h2:focus{outline:none}
+h3{font-size:1.08rem;margin:0 0 .4rem}
+.lead{color:var(--ink2);margin:.2rem 0 1rem}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.note{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:.65rem .9rem;font-size:.9rem}
+.priv{display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--st-done);border-radius:10px;padding:.6rem .9rem;margin-bottom:1rem}
+/* steps */
+.steps{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;counter-reset:s}
+.steps button{width:100%;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:inherit;font-size:.82rem;cursor:pointer;padding:.3rem}
+.steps button .n{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--surface2);font-weight:700}
+.steps button[aria-current="step"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.steps button[aria-current="step"] .n{background:var(--accent-ink);color:var(--accent)}
+.steps button.done .n{background:var(--st-done);color:#fff}
+@media (max-width:560px){.steps .t{font-size:.72rem}}
+section.panel[hidden]{display:none}
+/* form */
+.f{margin:0 0 1.1rem;border:0;padding:0}
+.f>legend,.lab{font-weight:700;margin-bottom:.4rem;display:block}
+.radios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem}
+.radios label{display:flex;align-items:center;gap:.55rem;min-height:52px;padding:.5rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.radios input{width:1.25rem;height:1.25rem;accent-color:var(--accent)}
+.radios label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.nums label{display:block;font-weight:700}
+.nums small{display:block;color:var(--ink2);font-weight:400;font-size:.82rem}
+input[type=number],input[type=text],input[type=date],select{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:.2rem .5rem}
+.nums input{width:7rem;margin-top:.25rem}
+.chk{display:flex;align-items:center;gap:.55rem;min-height:48px}
+.chk input{width:1.25rem;height:1.25rem;accent-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin-top:1.2rem}
+.btn{min-height:52px;padding:.4rem 1.3rem;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--accent);background:var(--surface);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.05)}
+/* questions */
+.qhead{position:sticky;top:3.6rem;z-index:5;background:var(--bg);padding:.4rem 0 .6rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+@media (max-width:760px){.qhead{top:6.6rem}}
+progress{width:min(320px,60vw);height:14px;accent-color:var(--accent)}
+.qcat{margin-bottom:1rem;padding:0}
+.qcat>summary{display:flex;align-items:center;gap:.6rem;min-height:56px;padding:.6rem 1.1rem;cursor:pointer;font-weight:700;font-size:1.08rem;list-style:none}
+.qcat>summary::-webkit-details-marker{display:none}
+.qcat>summary::after{content:"▾";margin-left:.3rem;color:var(--ink2)}
+.qcat:not([open])>summary::after{content:"▸"}
+.ci{font-size:1.3rem}.cn{flex:1}.cc{font-size:.85rem;color:var(--ink2);font-weight:400}
+.why{margin:0 1.1rem .4rem;font-size:.88rem;color:var(--ink2)}
+.q{border:0;border-top:1px solid var(--line);margin:0;padding:.8rem 1.1rem}
+.q legend{float:left;width:100%;padding:0;margin-bottom:.5rem;line-height:1.6}
+.q legend+*{clear:both}
+.qn{display:inline-block;font-size:.75rem;font-weight:700;background:var(--surface2);border-radius:6px;padding:0 .4rem;margin-right:.45rem;color:var(--ink2)}
+.seg{display:flex;gap:.4rem;flex-wrap:wrap;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{min-height:46px;min-width:5.5rem;display:inline-flex;align-items:center;justify-content:center;padding:.2rem .9rem;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--surface)}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.seg input:checked+label.yes{background:var(--st-done);border-color:var(--st-done);color:#fff;font-weight:700}
+.seg input:checked+label.no{background:var(--st-open);border-color:var(--st-open);color:#fff;font-weight:700}
+.seg input:checked+label.unk{background:var(--st-part);border-color:var(--st-part);color:#fff;font-weight:700}
+[data-theme="dark"] .seg input:checked+label{color:#111}
+.seg input:checked+label::before{content:"✓ "}
+/* result */
+.scorebox{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.gauge{flex:0 0 150px}
+.gtext{flex:1 1 260px}
+.rank{font-size:1.45rem;font-weight:700;margin:0}
+.gtext .sub{font-size:.88rem;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1rem;margin-top:1rem}
+.weak{list-style:none;margin:0;padding:0}
+.weak li{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.weak small{color:var(--ink2)}
+.pri{flex:0 0 auto;font-size:.75rem;font-weight:700;border-radius:6px;padding:.1rem .45rem;color:#fff;margin-top:.15rem}
+.pri.hi{background:var(--st-open)}.pri.mid{background:var(--st-part)}.pri.lo{background:var(--ink2)}
+[data-theme="dark"] .pri{color:#111}
+.unk{font-size:.75rem;font-weight:700;color:var(--st-part);border:1.5px solid currentColor;border-radius:6px;padding:0 .35rem}
+.free li{margin-bottom:.35rem}
+details.tb summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:44px;display:flex;align-items:center}
+.dt{border-collapse:collapse;width:100%;font-size:.92rem}
+.dt th,.dt td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
+.dt thead th{background:var(--surface2);font-size:.82rem}
+/* estimate */
+.tblwrap{overflow-x:auto}
+.est th small,.est td small{display:block;color:var(--ink2);font-size:.78rem;font-weight:400}
+.est .ck input{width:1.35rem;height:1.35rem;accent-color:var(--accent)}
+.est th label{font-weight:700;cursor:pointer}
+.est .num{width:5.2rem}
+.est .u{white-space:nowrap}
+.est td:nth-child(4){white-space:nowrap}.est .pr{width:7.5rem}
+.est td.sub{font-weight:700;white-space:nowrap;text-align:right}
+.est tr.off th,.est tr.off td{opacity:.55}
+.tot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6rem;margin-top:1rem;padding:1rem 1.1rem;border:2px solid var(--accent);border-radius:12px;background:var(--surface)}
+.tot .v{font-size:1.9rem;font-weight:700;color:var(--accent)}
+.custom{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-bottom:1rem}
+.custom label{font-weight:700;display:block}
+.custom input{width:100%;margin-top:.25rem}
+@media (max-width:640px){
+ .est thead{display:none}.est,.est tbody,.est tr,.est td,.est th{display:block;width:100%}
+ .est tr{border:1.5px solid var(--line);border-radius:10px;margin-bottom:.7rem;padding:.4rem .6rem;position:relative;background:var(--surface)}
+ .est td,.est th{border:0;padding:.25rem 0}
+ .est .ck{position:absolute;right:.6rem;top:.6rem;width:auto}
+ .est th{padding-right:2.2rem}
+ .est td.sub{text-align:left}.est td.sub::before{content:"小計 "}
+}
+footer{border-top:2px solid var(--line);background:var(--surface);padding:1.4rem .9rem 2rem;font-size:.9rem}
+footer .in{max-width:1000px;margin:0 auto}
+.totop{position:fixed;right:1rem;bottom:1rem;z-index:40;min-height:48px;min-width:48px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow)}
+.printonly{display:none}
+@media print{
+ .topbar,.drawer,.scrim,.totop,.steps,.btns,.noprint,footer,.toast,.qhead{display:none!important}
+ body{background:#fff;color:#000}main{max-width:none;padding:0}
+ section.panel[hidden]{display:block!important}
+ #panel1,#panel2{display:none!important}
+ .printonly{display:block}
+ .card{box-shadow:none;break-inside:avoid}
+ .est input,.est select{border:0;background:none;padding:0;min-height:0}
+ .est tr.off{display:none}
+ details.tb{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="topbar" role="banner">
+  <div class="tb-in">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">🏠</span><span>住まいの防犯診断・見積もり</span></a>
+    <div class="tb-btns" role="toolbar" aria-label="ページの操作">
+      <button class="tbtn" id="abReload" type="button"><span class="i" aria-hidden="true">🔄</span><span class="t">更新</span></button>
+      <button class="tbtn" id="abShare" type="button"><span class="i" aria-hidden="true">📤</span><span class="t">共有</span></button>
+      <button class="tbtn" id="abLink" type="button"><span class="i" aria-hidden="true">🔗</span><span class="t">リンク</span></button>
+      <button class="tbtn" id="abTheme" type="button" aria-pressed="false"><span class="i" id="thI" aria-hidden="true">🌙</span><span class="t" id="thT">ダーク</span></button>
+      <div class="tb-sz" role="group" aria-label="文字の大きさ">
+        <span class="lab" aria-hidden="true">文字</span>
+        <button type="button" data-z="s" aria-pressed="false" aria-label="文字 小">小</button>
+        <button type="button" data-z="m" aria-pressed="true" aria-label="文字 中">中</button>
+        <button type="button" data-z="l" aria-pressed="false" aria-label="文字 大">大</button>
+      </div>
+    </div>
+    <button class="tbtn menu" id="abMenu" type="button" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="i" aria-hidden="true">☰</span><span class="t">メニュー</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drT" hidden>
+  <div class="dr-h"><h2 id="drT" style="border:0;padding:0">メニュー</h2><button class="tbtn" id="mnuX" type="button" aria-label="メニューを閉じる"><span aria-hidden="true">✕</span><span class="t">閉じる</span></button></div>
+  <div class="dr-sec">診断のステップ</div>
+  <button class="mi" type="button" data-go="1">① 住まいの情報<small>住まいの種類・窓やドアの数</small></button>
+  <button class="mi" type="button" data-go="2">② チェックリスト<small>鍵・窓・外まわり・習慣・強盗・車</small></button>
+  <button class="mi" type="button" data-go="3">③ 診断結果<small>防犯スコアと弱点</small></button>
+  <button class="mi" type="button" data-go="4">④ 対策と見積もり<small>優先順位と概算費用、印刷</small></button>
+  <div class="dr-sec">その他</div>
+  <a class="mi" href="#about">ℹ️ このツールについて<small>根拠・注意事項・プライバシー</small></a>
+  <a class="mi" href="#operator">👤 運営者情報<small>DWA防災情報センター</small></a>
+  <div class="dr-sec">表示</div>
+  <button class="mi" id="mContrast" type="button" aria-pressed="false">◐ ハイコントラスト<small>文字と線をはっきり表示</small></button>
+</div>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<main id="main" tabindex="-1">
+<div id="top"></div>
+<h1>住まいの防犯診断・見積もりツール</h1>
+<p class="lead">約30問のチェックに答えると、防犯スコアと弱点、対策の優先順位と概算費用がわかります。所要時間は5〜10分です。</p>
+<p class="priv noprint"><span aria-hidden="true">🔒</span><span>入力した内容は、この端末の中だけで計算します。<strong>どこにも送信・保存されません</strong>（ページを閉じると消えます）。住まいの弱点は防犯上とても大切な情報なので、結果の印刷物やコピーの扱いにもご注意ください。</span></p>
+
+<nav aria-label="診断のステップ"><ol class="steps">
+  <li><button type="button" id="st1" aria-current="step"><span class="n">1</span><span class="t">住まいの情報</span></button></li>
+  <li><button type="button" id="st2"><span class="n">2</span><span class="t">チェックリスト</span></button></li>
+  <li><button type="button" id="st3"><span class="n">3</span><span class="t">診断結果</span></button></li>
+  <li><button type="button" id="st4"><span class="n">4</span><span class="t">対策と見積もり</span></button></li>
+</ol></nav>
+
+<section class="panel" id="panel1" aria-labelledby="h1p">
+  <h2 id="h1p">① 住まいの情報</h2>
+  <div class="card">
+    <fieldset class="f"><legend>住まいの種類</legend>
+      <div class="radios">
+        <label><input type="radio" name="htype" value="h" checked>一戸建て</label>
+        <label><input type="radio" name="htype" value="lo">マンション・アパート（1〜3階）</label>
+        <label><input type="radio" name="htype" value="hi">マンション（4階以上）</label>
+        <label><input type="radio" name="htype" value="s">店舗兼住宅</label>
+      </div>
+    </fieldset>
+    <div class="nums">
+      <div><label for="hWin">外から近づける窓の数<small id="winHelp"></small></label><input type="number" id="hWin" min="0" max="50" value="4" inputmode="numeric"> 枚</div>
+      <div id="rowSmall"><label for="hSmall">浴室・トイレなどの小窓の数<small>人が通れそうな小さな窓</small></label><input type="number" id="hSmall" min="0" max="20" value="2" inputmode="numeric"> 枚</div>
+      <div id="rowBack"><label for="hBack">勝手口・裏口の数<small>玄関以外の出入口</small></label><input type="number" id="hBack" min="0" max="10" value="1" inputmode="numeric"> か所</div>
+      <div><label for="hCars">自家用車の台数<small>車がなければ0（車の設問は出ません）</small></label><input type="number" id="hCars" min="0" max="10" value="0" inputmode="numeric"> 台</div>
+    </div>
+    <fieldset class="f" style="margin-top:1rem"><legend>あてはまるもの（スコアの重みづけに使います）</legend>
+      <label class="chk"><input type="checkbox" id="hOld">高齢者のみの世帯・一人暮らし（強盗対策を重視）</label>
+      <label class="chk"><input type="checkbox" id="hAway">日中は家族全員が留守になることが多い（留守対策を重視）</label>
+    </fieldset>
+  </div>
+  <div class="btns"><span></span><button class="btn primary" type="button" id="toStep2">チェックリストへ進む →</button></div>
+</section>
+
+<section class="panel" id="panel2" aria-labelledby="h2p" hidden>
+  <h2 id="h2p">② チェックリスト</h2>
+  <p class="lead">できていれば「はい」、できていなければ「いいえ」。分からないものは「わからない」を選んでください（弱点として数えます）。</p>
+  <div class="qhead"><progress id="qprog" value="0" max="1" aria-labelledby="qprogT"></progress><span id="qprogT"></span><button class="tbtn" type="button" id="allYes">未回答を「わからない」にする</button></div>
+  <div id="qlist"></div>
+  <p class="note" id="qwarn" tabindex="-1" role="alert" hidden></p>
+  <div class="btns"><button class="btn" type="button" id="back1">← 住まいの情報</button><button class="btn primary" type="button" id="toStep3">診断結果を見る →</button></div>
+</section>
+
+<section class="panel" id="panel3" aria-labelledby="h3p" hidden>
+  <h2 id="h3p">③ 診断結果</h2>
+  <div class="card scorebox" id="scoreBox"></div>
+  <div class="grid2">
+    <div class="card"><h3>分野別のスコア</h3><div id="catChart"></div></div>
+    <div class="card"><h3>💡 今日からできる無料の対策</h3><ul class="free" id="freeList"></ul></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><h3>弱点（優先度の高い順）</h3><ul class="weak" id="weakList"></ul>
+    <p style="font-size:.85rem;color:var(--ink2);margin-bottom:0">優先度は、警察庁「犯罪統計書 令和7年の犯罪」で多い侵入手段（無締り・ガラス破り・窓からの侵入）を重く評価しています。</p></div>
+  <div class="btns"><button class="btn" type="button" id="back2">← チェックリスト</button><button class="btn primary" type="button" id="toStep4">対策と見積もりへ →</button></div>
+</section>
+
+<section class="panel" id="panel4" aria-labelledby="h4p" hidden>
+  <h2 id="h4p">④ 対策と見積もり</h2>
+  <p class="lead noprint">弱点に合わせた対策を表示しています。優先度の高いものには最初からチェックが入っています。方法（DIY／業者）、数量、単価は自由に変えられます。</p>
+  <div class="card custom">
+    <div><label for="cName">お客様名（任意）</label><input type="text" id="cName" autocomplete="off" placeholder="例：山田 様"></div>
+    <div><label for="cDate">診断日</label><input type="date" id="cDate"></div>
+    <div><label for="cBy">担当（任意）</label><input type="text" id="cBy" autocomplete="off" value="DWA防災情報センター"></div>
+  </div>
+  <div class="printonly card" style="margin-bottom:1rem" id="printHead"></div>
+  <div class="card tblwrap">
+    <table class="dt est" id="estTable"><caption class="vh">対策と概算費用</caption>
+      <thead><tr><th scope="col">選択</th><th scope="col">対策</th><th scope="col">方法</th><th scope="col">数量</th><th scope="col">単価（税込目安）</th><th scope="col">小計</th></tr></thead>
+      <tbody id="estBody"></tbody></table>
+  </div>
+  <div class="tot" aria-live="polite"><span>合計（税込の目安）<br><small id="estRange" style="color:var(--ink2)"></small></span><span class="v" id="estTotal">¥0</span></div>
+  <p class="note" id="estNote" hidden>⚡ 選んだ対策に、電源工事を伴う可能性があるもの（センサーライト・カメラ・インターホン）が含まれています。100Vの配線工事は電気工事士の資格が必要です。</p>
+  <p style="font-size:.85rem;color:var(--ink2)">金額は2026年時点の一般的な市販価格・施工費の幅から作った<strong>目安</strong>です。業者の価格表に合わせて単価を書き換えてください。実際の費用は現地調査で決まります。</p>
+  <div class="btns noprint">
+    <button class="btn" type="button" id="back3">← 診断結果</button>
+    <span style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn" type="button" id="btnCopy">📋 結果をコピー</button>
+      <button class="btn primary" type="button" id="btnPrint">🖨️ 印刷・PDF保存</button>
+      <button class="btn" type="button" id="btnReset">🗑️ 入力を消去</button>
+    </span>
+  </div>
+</section>
+
+<section class="card" id="about" style="margin-top:2.4rem" aria-labelledby="hAbout">
+  <h2 id="hAbout">ℹ️ このツールについて</h2>
+  <ul>
+    <li><strong>根拠：</strong>設問の重みは、警察庁「犯罪統計書 令和7年の犯罪」（一戸建ての侵入手段：ガラス破り42.2％・無締り41.5％、侵入口：居室の窓31.3％）と、強盗の下見（アポ電・訪問）の手口をもとにしています。</li>
+    <li><strong>スコアの意味：</strong>防犯対策の進み具合の目安で、侵入や強盗を防げることを保証するものではありません。</li>
+    <li><strong>費用：</strong>DIYは商品代のみ、業者は商品代と施工費を含む目安です。</li>
+    <li><strong>プライバシー：</strong>入力内容は送信も保存もしません。表示の設定（文字の大きさ・ダーク表示・ハイコントラスト）だけを、この端末のブラウザに保存します。</li>
+    <li><strong>相談先：</strong>防犯の相談は最寄りの警察署（生活安全課）へ。警察庁「<a href="https://www.npa.go.jp/safetylife/seianki26/top.html" target="_blank" rel="noopener">住まいる防犯110番<span class="vh">（新しいタブで開きます）</span></a>」も参考になります。突然訪問してきて「点検」をすすめる業者とは、その場で契約しないでください。</li>
+  </ul>
+</section>
+</main>
+
+<footer id="operator">
+  <div class="in">
+    <p><strong>運営者</strong>：古谷浩二（DWA防災情報センター）<br>
+    <strong>連絡先</strong>：<a href="mailto:dwa8791@bousai0111.info">dwa8791@bousai0111.info</a><br>
+    <strong>note</strong>：<a href="https://lit.link/8791-0111" target="_blank" rel="noopener">https://lit.link/8791-0111</a></p>
+    <p style="margin-bottom:0;color:var(--ink2)">© DWA防災情報センター</p>
+  </div>
+</footer>
+<button class="totop" id="totop" type="button" aria-label="ページの先頭へ戻る">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)},root=document.documentElement;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function yen(v){return "¥"+Math.round(v).toLocaleString()}
+function gs(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ps(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},2200)}
+
+/* ===== 設問 ===== */
+var CATS=[
+ {id:"lock",name:"鍵・ドア",icon:"🔑",why:"一戸建ての侵入窃盗の41.5％は「鍵のかけ忘れ（無締り）」です。"},
+ {id:"window",name:"窓",icon:"🪟",why:"一戸建ての侵入手段の42.2％はガラス破り、侵入口の31.3％は居室の窓です。"},
+ {id:"outside",name:"外まわり・見通し",icon:"💡",why:"侵入者は「見られる」「時間がかかる」家を避けます。"},
+ {id:"habit",name:"留守・生活習慣",icon:"🗓️",why:"空き巣は留守の家を狙います。留守を知られないことが大切です。"},
+ {id:"robbery",name:"強盗・訪問者対策",icon:"🚨",why:"トクリュウ型の強盗は、電話や訪問で在宅状況や資産を下見します。"},
+ {id:"car",name:"車",icon:"🚗",why:"人気車種は窃盗グループに狙われ続けています。"}
+];
+/* ap: 対象となる住まい  h=一戸建て lo=マンション1〜3階 hi=マンション4階以上 s=店舗兼住宅 */
+var ALL="h lo hi s",LOW="h lo s",HOUSE="h s";
+var Q=[
+ {id:"L1",c:"lock",w:5,ap:ALL,t:"ゴミ出しや近所への外出など、短い時間でも必ず鍵をかけている",free:"短時間の外出でも施錠する習慣をつける（家族全員で）"},
+ {id:"L2",c:"lock",w:4,ap:ALL,t:"玄関ドアに鍵が2つある（1ドア2ロック）"},
+ {id:"L3",c:"lock",w:3,ap:ALL,t:"玄関の鍵はピッキングに強いタイプ（ディンプルキーなど）"},
+ {id:"L4",c:"lock",w:2,ap:ALL,t:"サムターン回し対策（カバー・取り外し式つまみ）がある"},
+ {id:"L5",c:"lock",w:3,ap:HOUSE,t:"勝手口・裏口にも補助錠がある（勝手口がなければ「はい」）"},
+ {id:"L6",c:"lock",w:3,ap:ALL,t:"合鍵を郵便受け・植木鉢・メーターボックスなど家の外に隠していない",free:"家の外に隠している合鍵を回収する"},
+ {id:"W1",c:"window",w:5,ap:ALL,t:"外出時・就寝時は、窓もすべて鍵をかけている",free:"外出時・就寝前に窓の施錠を確認する（2階・浴室の窓も）"},
+ {id:"W2",c:"window",w:4,ap:ALL,t:"侵入されやすい窓（1階・ベランダ側・共用廊下側）に補助錠を付けている"},
+ {id:"W3",c:"window",w:4,ap:ALL,t:"侵入されやすい窓に防犯フィルム（全面貼り）か防犯ガラスを使っている"},
+ {id:"W4",c:"window",w:3,ap:ALL,t:"窓に開閉・振動センサー（アラーム）を付けている"},
+ {id:"W5",c:"window",w:2,ap:LOW,t:"浴室・トイレなどの小窓に、外から外れにくい面格子がある（小窓がなければ「はい」）"},
+ {id:"W6",c:"window",w:2,ap:LOW,t:"2階やベランダへの足場（室外機・物置・雨どい・塀）がない"},
+ {id:"O1",c:"outside",w:3,ap:LOW,t:"玄関・勝手口・窓まわりに人感センサーライトがある"},
+ {id:"O2",c:"outside",w:3,ap:ALL,t:"録画できる防犯カメラを設置している（マンションは共用部のカメラでも可）"},
+ {id:"O3",c:"outside",w:2,ap:HOUSE,t:"道路や隣家から見通しがよい（高い塀や生垣で死角ができていない）"},
+ {id:"O4",c:"outside",w:1,ap:HOUSE,t:"窓の下や家の裏手に防犯砂利など、歩くと音が出るものがある"},
+ {id:"H1",c:"habit",w:2,ap:ALL,t:"郵便物や新聞が何日もたまらないようにしている",free:"留守のときは郵便・新聞を止める、家族や近所に回収を頼む"},
+ {id:"H2",c:"habit",w:2,ap:ALL,t:"旅行や外出中であることを、SNSでその場で発信していない",free:"旅行・外出の投稿は帰宅後にする"},
+ {id:"H3",c:"habit",w:2,ap:ALL,t:"長く留守にするとき、照明のタイマーや近所への声かけをしている",free:"長期の留守は照明タイマーを使い、近所に一声かける"},
+ {id:"H4",c:"habit",w:1,ap:ALL,t:"近所の人とあいさつする関係がある（不審者に気づいてもらえる）",free:"近所とあいさつを交わし、見慣れない人に気づける関係をつくる"},
+ {id:"R1",c:"robbery",w:4,ap:ALL,t:"まとまった現金・金塊・貴金属を家に置いていない（置くなら固定した金庫）",free:"まとまった現金は銀行に預け、資産の話を電話や人前でしない"},
+ {id:"R2",c:"robbery",w:3,ap:ALL,t:"固定電話は常に留守番電話にしている、または迷惑電話防止機能がある",free:"固定電話を常に留守番電話にする（アポ電・下見の電話対策）"},
+ {id:"R3",c:"robbery",w:3,ap:ALL,t:"インターホンは録画できるカメラ付きで、知らない訪問者にはドアを開けない",free:"知らない訪問者・業者にはドアを開けず、インターホン越しに対応する"},
+ {id:"R4",c:"robbery",w:3,ap:ALL,t:"寝室など逃げ込める部屋に内鍵があり、スマホを持ち込んでいる"},
+ {id:"R5",c:"robbery",w:1,ap:ALL,t:"家族で「強盗に遭ったら抵抗せず逃げて110番する」と決めている",free:"家族で「抵抗しない・逃げる・110番」と逃げ場所を決めておく"},
+ {id:"C1",c:"car",w:2,ap:ALL,car:1,t:"ハンドルロックなど、外から見える盗難対策をしている"},
+ {id:"C2",c:"car",w:2,ap:ALL,car:1,t:"スマートキーは電波を遮断するポーチや缶に入れている（リレーアタック対策）"},
+ {id:"C3",c:"car",w:2,ap:LOW,car:1,t:"駐車場にセンサーライトか防犯カメラがある"}
+];
+/* ===== 対策と相場（税込の目安：DIY=商品代のみ / 業者=商品＋施工） ===== */
+var M=[
+ {id:"auxDoor",q:["L2"],n:"玄関の補助錠を追加（1ドア2ロック）",u:"箇所",qty:function(h){return 1},diy:[3000,8000],pro:[25000,50000],tip:"侵入に時間がかかる家は狙われにくくなります。"},
+ {id:"dimple",q:["L3"],n:"玄関錠をディンプルキーに交換",u:"箇所",qty:function(h){return 1},diy:[10000,20000],pro:[20000,45000],tip:"防犯性能の高い建物部品（CPマーク）付きが目安です。"},
+ {id:"thumb",q:["L4"],n:"サムターンカバー",u:"箇所",qty:function(h){return 1+h.back},diy:[2000,5000],pro:[8000,15000],tip:"ドアの穴やすき間から内側のつまみを回す手口を防ぎます。"},
+ {id:"auxBack",q:["L5"],n:"勝手口の補助錠",u:"箇所",qty:function(h){return Math.max(1,h.back)},diy:[3000,8000],pro:[20000,40000],tip:"勝手口は人目につきにくく、狙われやすい場所です。"},
+ {id:"smart",q:["L1"],n:"スマートロック（オートロック機能付き）",u:"台",qty:function(h){return 1},diy:[15000,35000],pro:[30000,50000],tip:"閉めると自動で施錠され、かけ忘れを防げます。",opt:1},
+ {id:"auxWin",q:["W2","W1"],n:"窓の補助錠",u:"箇所",qty:function(h){return h.win},diy:[1000,3000],pro:[4000,8000],tip:"クレセント錠だけの窓は、ガラスを小さく割るだけで開けられます。"},
+ {id:"film",q:["W3"],n:"防犯フィルム（CPマーク相当・全面貼り）",u:"枚",qty:function(h){return h.win},diy:[8000,20000],pro:[30000,60000],tip:"網入り・複層ガラスは熱割れに注意。業者施工のCP品が確実です。"},
+ {id:"sensor",q:["W4"],n:"窓の開閉・振動センサー（アラーム）",u:"個",qty:function(h){return h.win+h.small},diy:[1500,4000],pro:[5000,10000],tip:"割る前の「叩く・こじる」段階で音が鳴り、あきらめさせます。"},
+ {id:"grille",q:["W5"],n:"面格子（外から外れにくい固定）",u:"箇所",qty:function(h){return Math.max(1,h.small)},diy:null,pro:[20000,50000],tip:"避難に使う窓には付けないでください。"},
+ {id:"foothold",q:["W6"],n:"足場になる物の移動・撤去",u:"式",qty:function(h){return 1},diy:[0,10000],pro:[10000,50000],tip:"物置や室外機の位置を変えるだけでも効果があります。"},
+ {id:"light",q:["O1","C3"],n:"人感センサーライト",u:"台",qty:function(h){return 2+h.back},diy:[3000,10000],pro:[15000,35000],tip:"コンセントの増設など100Vの配線は電気工事士の工事が必要です。"},
+ {id:"speaker",q:["O1"],n:"録音機能付きセンサースピーカー",u:"台",qty:function(h){return 1},diy:[3000,6000],pro:[8000,15000],tip:"「録画中・通報した」と知らせる文言がおすすめです。",opt:1},
+ {id:"camera",q:["O2","C3"],n:"防犯カメラ（録画・スマホ通知）",u:"台",qty:function(h){return h.type==="hi"?1:2},diy:[8000,30000],pro:[40000,80000],tip:"電源工事が必要な場合は電気工事士が施工します。"},
+ {id:"prune",q:["O3"],n:"生垣の剪定・見通しの改善",u:"式",qty:function(h){return 1},diy:[0,5000],pro:[15000,50000],tip:"道路から玄関や窓が見えると、侵入者は人目を嫌います。"},
+ {id:"gravel",q:["O4"],n:"防犯砂利",u:"㎡",qty:function(h){return 10},diy:[600,1500],pro:[2000,4000],tip:"窓の下や裏手など、人目につかない通路に敷きます。"},
+ {id:"safe",q:["R1"],n:"床に固定できる防盗金庫",u:"台",qty:function(h){return 1},diy:[20000,60000],pro:[40000,100000],tip:"持ち運べる金庫は金庫ごと持ち去られます。"},
+ {id:"phone",q:["R2"],n:"迷惑電話防止機能付き電話機",u:"台",qty:function(h){return 1},diy:[8000,20000],pro:null,tip:"着信時に「録音します」と流し、アポ電を防ぎます。"},
+ {id:"intercom",q:["R3"],n:"録画機能付きカメラインターホンに交換",u:"台",qty:function(h){return 1},diy:[15000,40000],pro:[40000,80000],tip:"電源直結タイプの交換は電気工事士が行います。"},
+ {id:"inner",q:["R4"],n:"寝室の内鍵（後付け補助錠）",u:"箇所",qty:function(h){return 1},diy:[2000,6000],pro:[10000,25000],tip:"強盗に入られたとき、逃げ込んで110番する時間を稼ぎます。"},
+ {id:"handle",q:["C1"],n:"ハンドルロック",u:"本",qty:function(h){return h.cars},diy:[5000,15000],pro:null,tip:"見た目で「盗みにくい車」と伝えるのが最大の効果です。"},
+ {id:"pouch",q:["C2"],n:"電波遮断ポーチ（リレーアタック対策）",u:"個",qty:function(h){return h.cars*2},diy:[1000,3000],pro:null,tip:"スペアキーも一緒に入れてください。"}
+];
+var TYPE={h:"一戸建て",lo:"マンション・アパート（1〜3階）",hi:"マンション（4階以上）",s:"店舗兼住宅"};
+
+/* ===== 状態（端末内のメモリのみ。保存しない） ===== */
+var S={step:1,house:{type:"h",back:1,win:4,small:2,cars:0,old:false,away:false},ans:{},est:{}};
+function applies(q){var h=S.house;if(q.ap.split(" ").indexOf(h.type)<0)return false;if(q.car&&!h.cars)return false;return true}
+function weight(q){var w=q.w;if(S.house.old&&q.c==="robbery")w*=1.5;if(S.house.away&&q.c==="habit")w*=1.5;return w}
+
+/* ===== ステップ切替 ===== */
+var STEPS=["住まいの情報","チェックリスト","診断結果","対策と見積もり"];
+function go(n){
+  S.step=n;
+  STEPS.forEach(function(_,i){var p=$("panel"+(i+1));p.hidden=(i+1)!==n;var b=$("st"+(i+1));
+    if((i+1)===n)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+    b.classList.toggle("done",(i+1)<n)});
+  if(n===2)renderQ();if(n===3)renderResult();if(n===4)renderEst();
+  var h=$("panel"+n).querySelector("h2");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});
+  $("panel"+n).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  $("live").textContent="ステップ"+n+"："+STEPS[n-1];
+}
+
+/* ===== Step1 ===== */
+function readHouse(){var h=S.house;
+  h.type=document.querySelector('input[name="htype"]:checked').value;
+  h.back=Math.max(0,parseInt($("hBack").value,10)||0);h.win=Math.max(0,parseInt($("hWin").value,10)||0);
+  h.small=Math.max(0,parseInt($("hSmall").value,10)||0);h.cars=Math.max(0,parseInt($("hCars").value,10)||0);
+  h.old=$("hOld").checked;h.away=$("hAway").checked}
+function syncHouseUI(){var t=document.querySelector('input[name="htype"]:checked').value;
+  $("rowBack").hidden=!(t==="h"||t==="s");$("rowSmall").hidden=(t==="hi");
+  $("winHelp").textContent=t==="hi"?"ベランダ側・共用廊下側の窓の数":t==="lo"?"ベランダ側・共用廊下側など、外から近づける窓の数":"1階の窓と、2階でもベランダや屋根から近づける窓の数"}
+
+/* ===== Step2 ===== */
+function renderQ(){
+  var html="";
+  CATS.forEach(function(c){
+    var qs=Q.filter(function(q){return q.c===c.id&&applies(q)});if(!qs.length)return;
+    var done=qs.filter(function(q){return S.ans[q.id]}).length;
+    html+='<details class="card qcat" open><summary><span class="ci" aria-hidden="true">'+c.icon+'</span><span class="cn">'+esc(c.name)+'</span><span class="cc" id="cc-'+c.id+'">'+done+' / '+qs.length+'</span></summary><p class="why">'+esc(c.why)+'</p>';
+    qs.forEach(function(q,i){
+      var v=S.ans[q.id]||"";
+      html+='<fieldset class="q"><legend><span class="qn">'+q.id+'</span>'+esc(q.t)+'</legend><div class="seg">'+
+        [["yes","はい"],["no","いいえ"],["unk","わからない"]].map(function(o){var id=q.id+"-"+o[0];
+          return '<input type="radio" id="'+id+'" name="'+q.id+'" value="'+o[0]+'"'+(v===o[0]?" checked":"")+'><label for="'+id+'" class="'+o[0]+'">'+o[1]+'</label>'}).join("")+
+        '</div></fieldset>'});
+    html+='</details>'});
+  $("qlist").innerHTML=html;updateProgress();
+}
+function qApplicable(){return Q.filter(applies)}
+function updateProgress(){
+  var qs=qApplicable(),n=qs.filter(function(q){return S.ans[q.id]}).length;
+  $("qprog").value=n;$("qprog").max=qs.length;$("qprogT").textContent=n+" / "+qs.length+" 問 回答済み";
+  CATS.forEach(function(c){var el=$("cc-"+c.id);if(!el)return;var cq=qs.filter(function(q){return q.c===c.id});el.textContent=cq.filter(function(q){return S.ans[q.id]}).length+" / "+cq.length});
+}
+
+/* ===== Step3 ===== */
+function scores(){
+  var qs=qApplicable(),res={},tw=0,tg=0;
+  CATS.forEach(function(c){var cq=qs.filter(function(q){return q.c===c.id});if(!cq.length)return;
+    var w=0,g=0;cq.forEach(function(q){var x=weight(q);w+=x;if(S.ans[q.id]==="yes")g+=x});
+    res[c.id]={pct:Math.round(g/w*100),n:cq.length,ok:cq.filter(function(q){return S.ans[q.id]==="yes"}).length};tw+=w;tg+=g});
+  return {cat:res,total:tw?Math.round(tg/tw*100):0};
+}
+function grade(p){return p>=85?["A","とても良い","対策はかなり進んでいます。残りの弱点をふさいで万全にしましょう。"]:p>=70?["B","良い","基本はできています。下の弱点から優先して対策しましょう。"]:p>=50?["C","注意","狙われやすい弱点がいくつかあります。上位の項目から対策を。"]:p>=30?["D","危険","侵入されやすい状態です。今日からできる対策と、鍵・窓の対策を急ぎましょう。"]:["E","とても危険","すぐに対策が必要です。まず施錠の習慣と、鍵・窓の補強から始めてください。"]}
+function weak(){return qApplicable().filter(function(q){return S.ans[q.id]!=="yes"}).sort(function(a,b){return weight(b)-weight(a)})}
+function renderResult(){
+  var s=scores(),g=grade(s.total),wk=weak(),unk=qApplicable().filter(function(q){return S.ans[q.id]==="unk"||!S.ans[q.id]}).length;
+  var col=s.total>=70?"var(--st-done)":s.total>=50?"var(--st-part)":"var(--st-open)";
+  var r=54,C=2*Math.PI*r,off=C*(1-s.total/100);
+  $("scoreBox").innerHTML='<div class="gauge"><svg viewBox="0 0 140 140" role="img" aria-label="防犯スコア '+s.total+'点、ランク'+g[0]+'（'+g[1]+'）"><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="var(--surface2)" stroke-width="14"/><circle cx="70" cy="70" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 70 70)"/><text x="70" y="70" text-anchor="middle" style="font-size:34px;font-weight:700;fill:var(--ink)">'+s.total+'</text><text x="70" y="92" text-anchor="middle" style="font-size:12px;fill:var(--ink2)">/ 100点</text></svg></div>'+
+    '<div class="gtext"><p class="rank" style="color:'+col+'">ランク '+g[0]+'：'+g[1]+'</p><p>'+g[2]+'</p><p class="sub">'+TYPE[S.house.type]+'／弱点 '+wk.length+'項目'+(unk?'（うち「わからない」・未回答 '+unk+'項目は弱点として数えています）':'')+'</p></div>';
+  /* カテゴリ別バー */
+  var rows=CATS.filter(function(c){return s.cat[c.id]}),W=520,rh=40,L=150,R=70,H=rows.length*rh+6;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc("分野別のスコア。"+rows.map(function(c){return c.name+s.cat[c.id].pct+"点"}).join("、"))+'">';
+  rows.forEach(function(c,i){var p=s.cat[c.id].pct,y=4+i*rh,w=(W-L-R)*p/100,cl=p>=70?"var(--st-done)":p>=50?"var(--st-part)":"var(--st-open)";
+    svg+='<text x="'+(L-8)+'" y="'+(y+rh/2+5)+'" text-anchor="end" style="font-size:14px;fill:var(--ink)">'+c.icon+' '+esc(c.name)+'</text><rect x="'+L+'" y="'+(y+8)+'" width="'+(W-L-R)+'" height="'+(rh-16)+'" rx="5" style="fill:var(--surface2)"/><rect x="'+L+'" y="'+(y+8)+'" width="'+Math.max(w,2)+'" height="'+(rh-16)+'" rx="5" style="fill:'+cl+'"/><text x="'+(L+(W-L-R)+8)+'" y="'+(y+rh/2+5)+'" style="font-size:14px;font-weight:700;fill:var(--ink)">'+p+'点</text>'});
+  svg+='</svg>';
+  $("catChart").innerHTML=svg+'<details class="tb"><summary>表で見る</summary><table class="dt"><caption class="vh">分野別スコア</caption><thead><tr><th scope="col">分野</th><th scope="col">スコア</th><th scope="col">対策済み</th></tr></thead><tbody>'+rows.map(function(c){return '<tr><th scope="row">'+esc(c.name)+'</th><td>'+s.cat[c.id].pct+'点</td><td>'+s.cat[c.id].ok+' / '+s.cat[c.id].n+'</td></tr>'}).join("")+'</tbody></table></details>';
+  /* 弱点 */
+  $("weakList").innerHTML=wk.length?wk.map(function(q,i){var c=CATS.filter(function(x){return x.id===q.c})[0],lv=weight(q)>=4?["高","hi"]:weight(q)>=3?["中","mid"]:["低","lo"];
+    return '<li><span class="pri '+lv[1]+'">優先度 '+lv[0]+'</span><div><strong>'+esc(q.t.replace(/（.*?）/g,""))+'</strong>'+(S.ans[q.id]==="unk"||!S.ans[q.id]?' <span class="unk">要確認</span>':'')+'<br><small>'+c.icon+' '+esc(c.name)+'｜'+esc(c.why)+'</small></div></li>'}).join(""):'<li>弱点は見つかりませんでした。今の対策を続けてください。</li>';
+  /* 今日からできる無料の対策 */
+  var fr=wk.filter(function(q){return q.free});
+  $("freeList").innerHTML=fr.length?fr.map(function(q){return '<li>'+esc(q.free)+'</li>'}).join(""):'<li>無料でできる対策はすべてできています。</li>';
+}
+
+/* ===== Step4 ===== */
+function measuresFor(){
+  var wk=weak().map(function(q){return q.id});
+  return M.filter(function(m){return m.q.some(function(id){return wk.indexOf(id)>=0&&Q.filter(function(q){return q.id===id})[0]&&applies(Q.filter(function(q){return q.id===id})[0])})});
+}
+function mid(r){return Math.round((r[0]+r[1])/2/100)*100}
+function renderEst(){
+  var ms=measuresFor(),h=S.house;
+  if(!ms.length){$("estBody").innerHTML='<tr><td colspan="7">費用のかかる対策は見つかりませんでした。</td></tr>';calc();return}
+  $("estBody").innerHTML=ms.map(function(m){
+    var e=S.est[m.id];
+    if(!e){var maxW=Math.max.apply(null,m.q.map(function(id){var q=Q.filter(function(x){return x.id===id})[0];return weight(q)}));
+      var how=m.pro?(m.diy&&maxW<3?"diy":"pro"):"diy";var qty=m.qty(h);
+      e=S.est[m.id]={on:!m.opt&&maxW>=3&&qty>0,qty:qty,how:how,price:mid(how==="pro"?m.pro:m.diy)}}
+    var opts=(m.diy?'<option value="diy"'+(e.how==="diy"?" selected":"")+'>自分で（DIY）</option>':'')+(m.pro?'<option value="pro"'+(e.how==="pro"?" selected":"")+'>業者に依頼</option>':'');
+    var r=e.how==="pro"?m.pro:m.diy;
+    return '<tr data-m="'+m.id+'"><td class="ck"><input type="checkbox" id="ck-'+m.id+'"'+(e.on?" checked":"")+' aria-describedby="tip-'+m.id+'"></td>'+
+      '<th scope="row"><label for="ck-'+m.id+'">'+esc(m.n)+'</label><small id="tip-'+m.id+'">'+esc(m.tip)+'</small></th>'+
+      '<td><select aria-label="'+esc(m.n)+'の方法">'+opts+'</select></td>'+
+      '<td><input class="num" type="number" min="0" max="999" inputmode="numeric" value="'+e.qty+'" aria-label="'+esc(m.n)+'の数量（'+m.u+'）"> <span class="u">'+m.u+'</span></td>'+
+      '<td><input class="num pr" type="number" min="0" step="100" inputmode="numeric" value="'+e.price+'" aria-label="'+esc(m.n)+'の単価（円）"><small class="rg">相場 '+yen(r[0])+'〜'+yen(r[1])+'</small></td>'+
+      '<td class="sub" aria-live="off">—</td></tr>'}).join("");
+  calc();
+}
+function calc(){
+  var tot=0,lo=0,hi=0,n=0,needEl=false;
+  document.querySelectorAll("#estBody tr[data-m]").forEach(function(tr){
+    var m=M.filter(function(x){return x.id===tr.dataset.m})[0],e=S.est[m.id],r=e.how==="pro"?m.pro:m.diy,sub=e.on?e.price*e.qty:0;
+    tr.querySelector(".sub").textContent=e.on?yen(sub):"—";tr.classList.toggle("off",!e.on);
+    if(e.on){tot+=sub;lo+=r[0]*e.qty;hi+=r[1]*e.qty;n++;if(e.how==="pro"&&/電気工事士/.test(m.tip))needEl=true}});
+  $("estTotal").textContent=yen(tot);$("estRange").textContent=n?"相場の幅："+yen(lo)+"〜"+yen(hi)+"（"+n+"項目）":"対策が選ばれていません";
+  $("estNote").hidden=!needEl;
+}
+function onEstEvent(ev){
+  var tr=ev.target.closest("tr[data-m]");if(!tr)return;var m=M.filter(function(x){return x.id===tr.dataset.m})[0],e=S.est[m.id];
+  if(ev.target.type==="checkbox")e.on=ev.target.checked;
+  else if(ev.target.tagName==="SELECT"){e.how=ev.target.value;var r=e.how==="pro"?m.pro:m.diy;e.price=mid(r);tr.querySelector(".pr").value=e.price;tr.querySelector(".rg").textContent="相場 "+yen(r[0])+"〜"+yen(r[1])}
+  else if(ev.target.classList.contains("pr"))e.price=Math.max(0,parseInt(ev.target.value,10)||0);
+  else if(ev.target.classList.contains("num"))e.qty=Math.max(0,parseInt(ev.target.value,10)||0);
+  calc();
+}
+function summaryText(){
+  var s=scores(),g=grade(s.total),wk=weak(),lines=[];
+  lines.push("【防犯診断の結果】"+($("cName").value?"（"+$("cName").value+" 様）":""));
+  lines.push("診断日："+($("cDate").value||"")+"　住まい："+TYPE[S.house.type]);
+  lines.push("防犯スコア："+s.total+"点（ランク"+g[0]+"："+g[1]+"）");
+  CATS.forEach(function(c){if(s.cat[c.id])lines.push("・"+c.name+"："+s.cat[c.id].pct+"点")});
+  lines.push("","【弱点（優先度順）】");wk.slice(0,10).forEach(function(q,i){lines.push((i+1)+". "+q.t.replace(/（.*?）/g,""))});
+  var fr=wk.filter(function(q){return q.free});if(fr.length){lines.push("","【今日からできる無料の対策】");fr.forEach(function(q){lines.push("・"+q.free)})}
+  var est=[];document.querySelectorAll("#estBody tr[data-m]").forEach(function(tr){var m=M.filter(function(x){return x.id===tr.dataset.m})[0],e=S.est[m.id];if(e&&e.on)est.push("・"+m.n+"（"+(e.how==="pro"?"業者":"DIY")+"）"+e.qty+m.u+" × "+yen(e.price)+" = "+yen(e.price*e.qty))});
+  if(est.length){lines.push("","【対策と概算費用（税込の目安）】");lines=lines.concat(est);lines.push("合計："+$("estTotal").textContent)}
+  lines.push("","※ 金額は一般的な相場の目安です。現地調査で変わります。電源工事は電気工事士が行います。");
+  return lines.join("\n");
+}
+
+/* ===== イベント ===== */
+document.querySelectorAll('input[name="htype"]').forEach(function(r){r.addEventListener("change",syncHouseUI)});
+$("toStep2").onclick=function(){readHouse();go(2)};
+$("qlist").addEventListener("change",function(ev){if(ev.target.type==="radio"){S.ans[ev.target.name]=ev.target.value;updateProgress()}});
+$("allYes").onclick=function(){qApplicable().forEach(function(q){if(!S.ans[q.id])S.ans[q.id]="unk"});renderQ();toast("未回答を「わからない」にしました")};
+$("toStep3").onclick=function(){var qs=qApplicable(),un=qs.filter(function(q){return !S.ans[q.id]}).length;
+  if(un&&!$("toStep3").dataset.ok){$("qwarn").hidden=false;$("qwarn").textContent="未回答が"+un+"問あります。未回答は「弱点」として計算されます。このまま進む場合は、もう一度ボタンを押してください。";$("toStep3").dataset.ok="1";$("qwarn").focus();return}
+  delete $("toStep3").dataset.ok;$("qwarn").hidden=true;go(3)};
+$("toStep4").onclick=function(){go(4)};
+["back1","back2","back3"].forEach(function(id,i){$(id).onclick=function(){go(i+1)}});
+document.querySelectorAll(".steps button").forEach(function(b,i){b.onclick=function(){if(i===1||i>0)readHouse();go(i+1)}});
+$("estTable").addEventListener("change",onEstEvent);$("estTable").addEventListener("input",function(ev){if(ev.target.type==="number")onEstEvent(ev)});
+$("btnPrint").onclick=function(){renderResult();var sc=scores(),g=grade(sc.total);$("printHead").innerHTML="<h2 style=\"margin-top:0\">防犯診断・お見積もり（概算）</h2><p>"+($("cName").value?esc($("cName").value)+"　":"")+"診断日："+esc($("cDate").value)+"　担当："+esc($("cBy").value)+"<br>住まい："+TYPE[S.house.type]+"　防犯スコア："+sc.total+"点（ランク"+g[0]+"："+g[1]+"）</p>";document.body.classList.add("printing");window.print();setTimeout(function(){document.body.classList.remove("printing")},500)};
+$("btnCopy").onclick=function(){var t=summaryText();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("診断結果と見積もりをコピーしました")},function(){toast("コピーできませんでした")});else toast("コピーできませんでした")};
+$("btnReset").onclick=function(){S.ans={};S.est={};$("cName").value="";go(1);toast("入力内容を消去しました")};
+var d=new Date();$("cDate").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+syncHouseUI();
+
+/* ===== ヘッダー共通 ===== */
+var th=gs("diag-theme");if(th)root.setAttribute("data-theme",th);
+function isDark(){var t=root.getAttribute("data-theme");return t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)}
+function thLabel(){var dk=isDark();$("thI").textContent=dk?"☀️":"🌙";$("thT").textContent=dk?"ライト":"ダーク";$("abTheme").setAttribute("aria-pressed",dk?"true":"false");$("abTheme").setAttribute("aria-label",dk?"ライト表示に切り替え":"ダーク表示に切り替え")}
+thLabel();
+$("abTheme").onclick=function(){var n=isDark()?"light":"dark";root.setAttribute("data-theme",n);ps("diag-theme",n);thLabel();if(S.step===3)renderResult();toast(n==="dark"?"ダーク表示にしました":"ライト表示にしました")};
+var Z={s:.88,m:1,l:1.18};
+function setZ(z){root.style.setProperty("--fs",Z[z]);document.querySelectorAll(".tb-sz button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.z===z?"true":"false")});ps("diag-fs",z)}
+setZ(gs("diag-fs")||"m");
+document.querySelectorAll(".tb-sz button").forEach(function(b){b.onclick=function(){setZ(b.dataset.z);toast("文字の大きさ："+b.textContent)}});
+function setC(on){if(on)root.setAttribute("data-contrast","high");else root.removeAttribute("data-contrast");$("mContrast").setAttribute("aria-pressed",on?"true":"false");ps("diag-ct",on?"1":"0")}
+setC(gs("diag-ct")==="1");
+$("mContrast").onclick=function(){var on=root.getAttribute("data-contrast")!=="high";setC(on);toast(on?"ハイコントラストをオンにしました":"ハイコントラストをオフにしました")};
+$("abReload").onclick=function(){location.reload()};
+$("abLink").onclick=function(){var u=location.href.split("#")[0];if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("ページのURLをコピーしました")},function(){toast("コピーできませんでした")})};
+$("abShare").onclick=function(){var dd={title:document.title,url:location.href.split("#")[0]};if(navigator.share)navigator.share(dd).catch(function(){});else $("abLink").onclick()};
+var dr=$("drawer"),sc=$("scrim"),mb=$("abMenu"),last;
+function openD(){last=document.activeElement;dr.hidden=false;requestAnimationFrame(function(){dr.classList.add("on");sc.classList.add("on")});mb.setAttribute("aria-expanded","true");setTimeout(function(){$("mnuX").focus()},50)}
+function closeD(){dr.classList.remove("on");sc.classList.remove("on");mb.setAttribute("aria-expanded","false");setTimeout(function(){dr.hidden=true},250);if(last)last.focus()}
+mb.onclick=openD;$("mnuX").onclick=closeD;sc.onclick=closeD;
+dr.addEventListener("keydown",function(e){if(e.key==="Escape"){closeD();return}if(e.key==="Tab"){var f=dr.querySelectorAll("a[href],button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+dr.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){closeD();var n=+b.dataset.go;if(n>1)readHouse();setTimeout(function(){go(n)},260)})});
+dr.querySelectorAll("a.mi").forEach(function(a){a.addEventListener("click",closeD)});
+$("totop").onclick=function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+})();
+
+</script>
+</body>
+</html>
