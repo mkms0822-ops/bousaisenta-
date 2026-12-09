@@ -1350,6 +1350,17 @@ main > .main-col { grid-column:1; }
 main > .sidebar  { grid-column:2; }
 .google-auto-placed, ins.adsbygoogle:not([data-anchor-status]):not([data-vignette-loaded]) { grid-column:1/-1 !important; max-width:100%; box-sizing:border-box; }
 main > .google-auto-placed, main > ins.adsbygoogle { margin:0 !important; }
+/* ===== AdSense（自動広告）対策・追加（2026-12-09） =====
+   12/9の動画で確認された崩れ：(1)災害情報タブを開いたとき、下のPRカードや自動広告が
+   タブ列に重なる (2)「主なツール」の前に未表示の広告枠が大きな空白を作る。
+   原因：自動広告は <main> の外（タブ周辺・ツールタブ内）にも差し込まれるが、前回の
+   対策は <main> 直下だけが対象だった。→ 自動広告は常に全幅の独立した行として扱い、
+   未表示（unfilled）の枠は表示しない。ツールタブ内の広告も全幅に広げる。 */
+.google-auto-placed, ins.adsbygoogle { display:block !important; clear:both !important; margin:16px auto !important; max-width:100% !important; box-sizing:border-box; }
+ins.adsbygoogle[data-ad-status="unfilled"] { display:none !important; }
+.tool-tabs-in > .google-auto-placed, .tool-tabs-in > ins.adsbygoogle { grid-column:1/-1 !important; }
+/* 開いたタブ列は不透明にして、下のカードに透けない・負けないようにする */
+#topbar .disaster-tabs.acc-open, .disaster-tabs.acc-open { background:var(--bg); position:relative; z-index:201; }
 @media (max-width:960px) { main > .sidebar { grid-column:1; } }
 /* 横並びペア：2つのブロックを左右に並べる行コンテナ（全幅を2分割）。
    minmax(0,1fr) にすることで、中身が広いブロックがあっても必ず均等2分割になり、
@@ -17481,6 +17492,12 @@ function toggleDtabs(){
   btn.classList.toggle('open', open);
   _setDtabsState(open);
   if(window.syncTopbarHeight) window.syncTopbarHeight();
+  /* タブ開閉で topbar の高さが変わる。表示が落ち着いた後にも測り直し、
+     body の押し下げ（--topbar-h）が実際の高さとずれて下の内容と重ならないようにする */
+  if(window.syncTopbarHeight){
+    requestAnimationFrame(function(){ window.syncTopbarHeight(); });
+    setTimeout(function(){ window.syncTopbarHeight(); }, 120);
+  }
 }
 function collapseDtabs(){
   const tabs = document.querySelector('.disaster-tabs');
@@ -18421,6 +18438,20 @@ document.addEventListener('keydown', function(e){
     // 画像・フォント・遅延描画後の再計測
     setTimeout(syncTopbarHeight, 300);
     setTimeout(syncTopbarHeight, 1000);
+    /* 追加（2026-12-09）：AdSense自動広告は読み込みが遅く、表示後にレイアウトが
+       変わる。topbar の高さが変わったら即測り直し、遅れて来る広告にも備えて
+       読み込み完了後にも測り直す。測り直しがないと body の押し下げが足りず、
+       固定バー下の内容とタブ列が重なる。 */
+    try{
+      if('ResizeObserver' in window){
+        var _ro = new ResizeObserver(function(){ syncTopbarHeight(); });
+        _ro.observe(document.getElementById('topbar'));
+      }
+    }catch(e){}
+    window.addEventListener('load', function(){
+      setTimeout(syncTopbarHeight, 2000);
+      setTimeout(syncTopbarHeight, 4000);
+    });
   }
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', init);
