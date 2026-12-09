@@ -757,7 +757,7 @@ body { padding-top: var(--topbar-h, 0px); }
 }
 
 /* MAIN LAYOUT */
-main { position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:28px 24px; display:grid; grid-template-columns:1fr 300px; gap:22px; align-items:start; }
+main { position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:28px 24px; display:grid; grid-template-columns:minmax(0,1fr) 300px; grid-auto-flow:row dense; gap:22px; align-items:start; }
 
 /* STATS */
 .stats-row { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
@@ -1341,6 +1341,16 @@ html.light .icon-opt.selected { border-color:var(--blue); background:rgba(0,100,
 /* ===== レイアウト並び替え ===== */
 .reorder-block { position:relative; }
 .reorder-fullwidth { grid-column:1/-1; }
+/* ===== AdSense（自動広告）対策 =====
+   自動広告は <main> などのグリッドの直下に広告枠を差し込むことがある。
+   差し込まれた枠が左カラム（1fr）を1マス占領すると、main-col が右の300px列へ押し出され、
+   コラムのカードが極端に狭くなり文字が縦1列になる（レイアウト崩れ）。
+   → 広告枠は常に全幅の1行として扱い、main-col / sidebar の列は固定する。 */
+main > .main-col { grid-column:1; }
+main > .sidebar  { grid-column:2; }
+.google-auto-placed, ins.adsbygoogle:not([data-anchor-status]):not([data-vignette-loaded]) { grid-column:1/-1 !important; max-width:100%; box-sizing:border-box; }
+main > .google-auto-placed, main > ins.adsbygoogle { margin:0 !important; }
+@media (max-width:960px) { main > .sidebar { grid-column:1; } }
 /* 横並びペア：2つのブロックを左右に並べる行コンテナ（全幅を2分割）。
    minmax(0,1fr) にすることで、中身が広いブロックがあっても必ず均等2分割になり、
    片方のカラムが極端に狭く潰れて文字が縦1列になるのを防ぐ。 */
