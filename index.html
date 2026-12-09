@@ -661,6 +661,10 @@ html.split-open .hp-header { height:60px; }
 /* ===== 固定トップバー（header+ticker+tabs を一体で画面上端に固定） ===== */
 #topbar { position:fixed; top:0; left:0; right:0; z-index:200; }
 body { padding-top: var(--topbar-h, 0px); }
+/* AdSenseのアンカー広告は body に style="padding:0 0 XXpx" を直接書き込み、
+   固定ヘッダー分の padding-top を0に上書きしてしまう（本文がヘッダーの裏に隠れる）。
+   padding-top だけは常にこちらを優先させる（下側の余白は広告の指定をそのまま使う）。 */
+html body { padding-top: var(--topbar-h, 0px) !important; }
 #alertFlash { display:none; background:#fff3c4; border-bottom:1px solid #e8d488; padding:10px 16px; position:relative; z-index:10; gap:10px; }
 #alertFlash.active { display:flex; flex-wrap:wrap; }
 .flash-strip { flex:1 1 240px; min-width:0; border-radius:8px; padding:10px 14px; font-family:'Orbitron',monospace; font-size:15px; font-weight:700; letter-spacing:0.1em; text-align:center; cursor:pointer; transition:transform 0.12s ease; }
@@ -1356,7 +1360,9 @@ main > .google-auto-placed, main > ins.adsbygoogle { margin:0 !important; }
    原因：自動広告は <main> の外（タブ周辺・ツールタブ内）にも差し込まれるが、前回の
    対策は <main> 直下だけが対象だった。→ 自動広告は常に全幅の独立した行として扱い、
    未表示（unfilled）の枠は表示しない。ツールタブ内の広告も全幅に広げる。 */
-.google-auto-placed, ins.adsbygoogle { display:block !important; clear:both !important; margin:16px auto !important; max-width:100% !important; box-sizing:border-box; }
+/* 画面下のアンカー広告・全画面広告（position:fixed）は対象外にして、位置をずらさない */
+.google-auto-placed, ins.adsbygoogle:not([data-anchor-status]):not([data-vignette-loaded]):not(body > ins) { display:block !important; clear:both !important; margin:16px auto !important; max-width:100% !important; box-sizing:border-box; }
+.google-auto-placed > ins.adsbygoogle { max-width:100% !important; }
 ins.adsbygoogle[data-ad-status="unfilled"] { display:none !important; }
 .tool-tabs-in > .google-auto-placed, .tool-tabs-in > ins.adsbygoogle { grid-column:1/-1 !important; }
 /* 開いたタブ列は不透明にして、下のカードに透けない・負けないようにする */
