@@ -4150,7 +4150,7 @@
   // 機能ごとの専用アプリ：追加用のアドレスと手順を表示する（アドレスをChrome/Safariで開いて追加するのが確実）
   var APPN = { night: '夜道モード', mimamori: '見守りモード', sec: '防犯モード', quake: '地震検知', fall: '転倒検知', phone: '電話対応ガイダンス', chikan: '痴漢撃退', beacon: 'SOSビーコン（単独鳴動）', hub: '機能別アプリの一覧' };
   window.sosAppAdd = function (k) {
-    var hub = k === 'hub', url = 'https://bousai0111.net/app/' + (hub ? '' : k + '/?add=1'), ua = navigator.userAgent || '', sa = false;
+    var hub = k === 'hub', url = 'https://bousai0111.net/' + (hub ? '' : k + '/?add=1'), ua = navigator.userAgent || '', sa = false;
     var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
     try { sa = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) {}
     var open = and ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : url;
