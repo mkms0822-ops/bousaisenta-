@@ -19575,7 +19575,7 @@ document.addEventListener('keydown', function(e){
       <button class="sos-close" type="button" onclick="sosClosePanel()">閉じる ✕</button>
     </div>
     <div class="sos-tools">
-      <a class="sos-tool sos-app" href="sos/?install=1" onclick="return sosGoInstallApp(this)" title="SOSビーコンだけをアプリとしてインストール（電波が無くても起動可）" style="text-decoration:none">📲 アプリとして入れる</a>
+      <a class="sos-tool sos-app" href="https://bousai0111.net/sos-beacon.html?install=1" onclick="return sosGoInstallApp(this)" title="SOSビーコンだけをアプリとしてインストール（電波が無くても起動可）" style="text-decoration:none">📲 アプリとして入れる</a>
       <button class="sos-tool" type="button" onclick="sosCopyLink()" title="このSOSビーコンのリンクをコピー">🔗 リンクコピー</button>
     <button class="sos-tool" type="button" id="sosShareBtn" onclick="sosShareApp()" title="LINEなどで共有">📤 共有</button>
       <button class="sos-tool" type="button" id="sosThemeBtn" onclick="sosToggleTheme()" title="ライト／ダーク切替">☀️ ライト</button>
@@ -19806,8 +19806,7 @@ document.addEventListener('keydown', function(e){
 
   // ---------- リンクコピー ----------
   function shareUrl() {
-    var u = location.href.split('#')[0].split('?')[0];
-    return u + '?sos=1';
+    return 'https://bousai0111.net/sos-beacon.html';
   }
   window.sosCopyLink = function () {
     var url = shareUrl(), msg = document.getElementById('sosCopyMsg');
@@ -19845,7 +19844,7 @@ document.addEventListener('keydown', function(e){
     if (standalone && isAndroid) {
       url += '&via=browser';
       var u = new URL(url);
-      location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
       // 開けなかったときは、手順を案内するページへ進む
       setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 2000);
     } else if (standalone && isIOS) {
@@ -25232,7 +25231,7 @@ document.addEventListener('keydown',function(e){
     ov = document.createElement('div'); ov.id = 'sosAppOverlay';
     fr = document.createElement('iframe'); fr.id = 'sosAppFrame'; fr.title = '緊急SOSビーコン';
     fr.setAttribute('allow', ALLOW); fr.setAttribute('allowfullscreen', '');
-    fr.src = 'sos/?embed=1';
+    fr.src = 'https://bousai0111.net/sos-beacon.html?embed=1';
     ov.appendChild(fr); document.body.appendChild(ov);
   }
   window.sosOpenLegacyPanel = window.sosOpenPanel;
@@ -25245,8 +25244,9 @@ document.addEventListener('keydown',function(e){
   // 防犯ツールタブから：SOSアプリの防犯モード画面を直接開く
   window.openSosSecurity = function () {
     window.sosOpenPanel();
-    var go = function () { try { fr.contentWindow.sosGo('sec'); return true; } catch (e) { return false; } };
-    if (!go()) fr.addEventListener('load', go, { once: true });
+    // SOSアプリは別ドメイン（bousai0111.net）のため、ハッシュで防犯モード画面を指定して開く
+    var target = 'https://bousai0111.net/sos-beacon.html?embed=1#/sec';
+    if (fr.src !== target) fr.src = target;
   };
   window.sosClosePanel = function () {
     if (ov) ov.classList.remove('open');
