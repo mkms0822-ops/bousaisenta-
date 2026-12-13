@@ -19843,6 +19843,9 @@ document.addEventListener('keydown', function(e){
     var url = SOS_APP_INSTALL_URL;
     if (standalone && isAndroid) {
       url += '&via=browser';
+      var w = null;
+      try { w = window.open(url, '_blank'); } catch (e) {}
+      if (w) return false;
       var u = new URL(url);
       location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
       // 開けなかったときは、手順を案内するページへ進む
