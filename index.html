@@ -19846,7 +19846,7 @@ document.addEventListener('keydown', function(e){
       var u = new URL(url);
       location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
       // 開けなかったときは、手順を案内するページへ進む
-      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 2000);
+      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 1500);
     } else if (standalone && isIOS) {
       location.href = 'x-safari-' + url;   // iOS 17以降はSafariで開く。開けない場合は遷移先で案内を表示
       setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 1200);
