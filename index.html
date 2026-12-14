@@ -5943,7 +5943,7 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
       </div>
 
       <div class="ham-acc" id="hamCatPrep">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span>備える</span><span class="ha-cnt">3</span><span class="ha-arw">▶</span></button>
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span>備える</span><span class="ha-cnt">4</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
             <a class="hamburger-link" href="Manual.html" onclick="closeHamburger();return openEmgManual(event)"><span class="h-link-icon">📕</span><span>緊急対応マニュアル<br><span style="font-size:11px;opacity:.75;">地震・火災・救急・台風・防犯の手順</span></span></a>
             <a class="hamburger-link" href="goods.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);">
@@ -5952,6 +5952,7 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
             <button class="hamburger-link" data-tour="battery-shindan" onclick="openBatteryModal();closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,140,40,0.3);background:rgba(255,140,40,0.07);width:100%;text-align:left;cursor:pointer;">
         <span class="h-link-icon">🔋</span><span>モバイルバッテリー<br>発火リスク診断計</span>
       </button>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openPetGuide();"><span class="h-link-icon">🐾</span><span>ペットと一緒に避難する<br><span style="font-size:11px;opacity:.75;">同行避難のルールと持ち物チェック</span></span></button>
         </div>
       </div>
 
@@ -8035,7 +8036,7 @@ function submitSponsor(){
   </div>
 </div>
 
-<footer>
+<footer class="udf">
   <button type="button" class="spo-fbanner" onclick="openSponsorModal()" aria-label="協賛企業募集を開く">
     <span class="fb-icon">🤝</span>
     <span class="fb-text">
@@ -8044,33 +8045,68 @@ function submitSponsor(){
     </span>
     <span class="fb-arrow">→</span>
   </button>
-  <div class="footer-links">
-    <button type="button" class="footer-linkbtn" onclick="window.scrollTo({top:0,behavior:'smooth'});">▲ トップへ戻る</button>
-    <a href="#section-quake" onclick="smoothScroll('section-quake')">地震速報</a>
-    <a href="#section-column" onclick="smoothScroll('section-column')">防災コラム</a>
-    <a href="#section-map" onclick="smoothScroll('section-map')">避難所マップ</a>
-    <a href="#section-review" onclick="smoothScroll('section-review')">口コミ</a>
-    <a href="#section-chat" onclick="smoothScroll('section-chat')">災害用伝言板</a>
-    <a href="#section-share" onclick="smoothScroll('section-share')">友達に共有</a>
-    <a href="#section-privacy">プライバシーポリシー</a>
-    <button type="button" class="footer-linkbtn" onclick="openSponsorModal();">協賛企業募集</button>
-  </div>
-  <p style="font-size:12px;color:var(--muted);">© 2026 防災情報センター. All rights reserved.</p>
-  <p class="footer-note">
-    地震データは P2P地震情報API（気象庁データ準拠）を使用。10秒ごとに自動更新されます。<br>
-    正確な情報は必ず気象庁公式サイトをご確認ください。
-  </p>
-  <p class="footer-note" id="footerVersion" style="margin-top:10px; opacity:0.8;"></p>
-  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;">
-    <button type="button" id="versionBtn" onclick="openVersionModal()" style="display:none;position:relative;background:rgba(0,180,255,0.1);border:1px solid rgba(0,180,255,0.35);color:var(--blue);font-size:12px;padding:8px 18px;border-radius:8px;cursor:pointer;letter-spacing:0.05em;">
-      🆕 更新履歴・新機能を見る
-      <span id="versionBadge" style="display:none;position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;line-height:16px;padding:0 4px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;border-radius:8px;text-align:center;">●</span>
-    </button>
-    <button type="button" id="reloadBtn" onclick="reloadToLatest()" style="background:rgba(0,180,255,0.1);border:1px solid rgba(0,180,255,0.35);color:var(--blue);font-size:12px;padding:8px 18px;border-radius:8px;cursor:pointer;letter-spacing:0.05em;">
-      🔄 更新
-    </button>
+  <div class="udf-in">
+    <nav class="udf-grid" aria-label="サイト内リンク">
+      <div class="udf-col"><p class="udf-h">災害情報</p><ul>
+        <li><a href="#section-quake" onclick="smoothScroll('section-quake')">地震速報・地震リスト</a></li>
+        <li><a href="#section-map" onclick="smoothScroll('section-map')">避難所マップ</a></li>
+        <li><button type="button" class="udf-l" onclick="openNear()">近くの避難所を探す</button></li>
+        <li><a href="#section-chat" onclick="smoothScroll('section-chat')">災害用伝言板</a></li>
+      </ul></div>
+      <div class="udf-col"><p class="udf-h">読む・参加する</p><ul>
+        <li><a href="#section-column" onclick="smoothScroll('section-column')">防災コラム</a></li>
+        <li><button type="button" class="udf-l" onclick="openArchiveModal()">記事アーカイブ</button></li>
+        <li><a href="#section-review" onclick="smoothScroll('section-review')">口コミ</a></li>
+        <li><a href="#section-share" onclick="smoothScroll('section-share')">友達に共有</a></li>
+      </ul></div>
+      <div class="udf-col"><p class="udf-h">このサイトについて</p><ul>
+        <li><button type="button" class="udf-l" onclick="openUsageGuide()">ご利用ガイド</button></li>
+        <li><button type="button" class="udf-l" onclick="openOrgModal()">団体案内</button></li>
+        <li><button type="button" class="udf-l" onclick="openSponsorModal()">協賛企業募集</button></li>
+        <li><button type="button" class="udf-l" onclick="openSupport()">ツール開発費のご支援</button></li>
+      </ul></div>
+      <div class="udf-col"><p class="udf-h">お問い合わせ・公式</p><ul>
+        <li><button type="button" class="udf-l" onclick="openPageSection('section-contact')">お問い合わせ</button></li>
+        <li><a href="#section-privacy">プライバシーポリシー</a></li>
+        <li><a href="https://x.com/DWAbousai0111" target="_blank" rel="noopener">公式X</a>・<a href="https://lin.ee/swjPxzv" target="_blank" rel="noopener">公式LINE</a>・<button type="button" class="udf-l udf-inline" onclick="openInstaQr()">Instagram</button></li>
+      </ul></div>
+    </nav>
+    <div class="udf-bottom">
+      <p class="footer-note udf-note">地震データは P2P地震情報API（気象庁データ準拠）を使用し、10秒ごとに自動更新しています。<br>正式な情報は、必ず気象庁の発表をご確認ください。</p>
+      <p class="footer-note udf-ver" id="footerVersion"></p>
+      <div class="udf-btns">
+        <button type="button" class="udf-b" onclick="window.scrollTo({top:0,behavior:'smooth'});">ページの先頭へ</button>
+        <button type="button" class="udf-b" id="versionBtn" onclick="openVersionModal()" style="display:none;position:relative;">更新履歴・新機能<span id="versionBadge" class="udf-badge" style="display:none;">●</span></button>
+        <button type="button" class="udf-b" id="reloadBtn" onclick="reloadToLatest()">最新の状態に更新</button>
+      </div>
+      <p class="udf-copy">© 2026 防災情報センター（DWA）</p>
+    </div>
   </div>
 </footer>
+<style id="ud-footer-style">
+/* ===== 2026-12 改修：フッター（紺の帯・分野別リンク） ===== */
+footer.udf{ background:#0A2240; color:#FFFFFF; border-top:0; padding:0 0 24px; text-align:left; font-family:var(--user-font); }
+footer.udf .spo-fbanner{ margin:0 auto; border-radius:0; max-width:none; width:100%; }
+footer.udf .udf-in{ max-width:1280px; margin:0 auto; padding:36px 24px 0; box-sizing:border-box; }
+footer.udf .udf-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+footer.udf .udf-h{ margin:0 0 10px; font-size:16px; font-weight:700; color:#FFFFFF; }
+footer.udf ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+footer.udf li{ font-size:15px; line-height:1.5; color:#C7D3E3; }
+footer.udf a, footer.udf .udf-l{ display:inline-flex; align-items:center; min-height:36px; color:#FFFFFF; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.45); background:none; border:0; padding:0; font:inherit; cursor:pointer; text-align:left; }
+footer.udf .udf-inline{ display:inline; min-height:0; }
+footer.udf a:hover, footer.udf .udf-l:hover{ text-decoration-color:#FFFFFF; }
+footer.udf a:focus-visible, footer.udf button:focus-visible{ outline:3px solid #FFD600; outline-offset:2px; }
+footer.udf .udf-bottom{ margin-top:28px; padding-top:20px; border-top:1px solid #23466E; display:flex; flex-direction:column; gap:10px; }
+footer.udf .footer-note{ font-family:var(--user-font); font-size:13px; line-height:1.7; color:#C7D3E3; opacity:1; margin:0; }
+footer.udf .udf-ver:empty{ display:none; }
+footer.udf .udf-btns{ display:flex; gap:10px; flex-wrap:wrap; }
+footer.udf .udf-b{ min-height:44px; padding:0 16px; border:1px solid #5B7699; border-radius:6px; background:transparent; color:#FFFFFF; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+footer.udf .udf-b:hover{ background:rgba(255,255,255,.1); }
+footer.udf .udf-badge{ position:absolute; top:-6px; right:-6px; min-width:16px; height:16px; line-height:16px; padding:0 4px; background:#C8102E; color:#FFFFFF; font-size:10px; font-weight:700; border-radius:8px; text-align:center; }
+footer.udf .udf-copy{ margin:6px 0 0; font-size:13px; color:#C7D3E3; }
+@media (max-width:960px){ footer.udf .udf-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:420px){ footer.udf .udf-in{ padding:28px 16px 0; } footer.udf .udf-grid{ gap:20px 14px; } footer.udf li{ font-size:14px; } footer.udf .udf-b{ flex:1 1 auto; } }
+</style>
 
 
 
