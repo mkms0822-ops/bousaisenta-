@@ -5595,7 +5595,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
   var SH = {'1':1,'2':1,'3':1,'4':1,'5弱':1,'5強':1,'6弱':1,'6強':1,'7':1,'--':1};
   function mark(){
     try{
-      var els = document.querySelectorAll('.qshindo-val, #bigShindo, #bigTShindo');
+      var els = document.querySelectorAll('.qshindo-val, #bigShindo, #bigTShindo, #eewShindo');
       for(var i=0;i<els.length;i++){
         var v = (els[i].textContent||'').trim();
         var k = SH[v] ? v : '--';
@@ -5606,6 +5606,89 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', mark); else mark();
   setInterval(mark, 2000);
 })();
+</script>
+<style id="ud-mobile-style">
+/* ===== 2026-12 改修：緊急地震速報の画面（点滅なし・黒地に黄色） ===== */
+#eewOverlay{ background:#0C000C; animation:none; padding:0 0 calc(24px + env(safe-area-inset-bottom)); justify-content:flex-start; align-items:stretch; text-align:left; color:#FFFFFF; font-family:var(--user-font); }
+#eewOverlay .eew-stripe{ flex:none; height:14px; background:repeating-linear-gradient(-45deg,#FFD600 0 16px,#0C000C 16px 32px); }
+#eewOverlay .eew-box{ width:100%; max-width:640px; margin:0 auto; padding:20px 18px 8px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px; }
+#eewOverlay .eew-label{ font-family:var(--user-font); font-size:17px; font-weight:700; letter-spacing:.02em; color:#FFFFFF; opacity:1; margin:0; animation:none; display:flex; align-items:center; gap:10px; }
+#eewOverlay .eew-tag{ background:#FFD600; color:#14171C; padding:3px 10px; border-radius:3px; font-size:15px; }
+#eewOverlay .eew-title{ font-family:var(--user-font); font-size:clamp(32px,9vw,52px); font-weight:700; line-height:1.2; letter-spacing:.02em; color:#FFD600; text-shadow:none; animation:none; margin:0; }
+#eewOverlay .eew-info{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; background:#1E1A1E; border:1px solid #4A444A; border-radius:6px; padding:14px 16px; }
+#eewOverlay .eew-cell{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+#eewOverlay .eew-cell-wide{ grid-column:1 / -1; }
+#eewOverlay .eew-cap{ font-family:var(--user-font); font-size:13px; color:#D0D0D0; letter-spacing:0; }
+#eewOverlay .eew-sub{ font-family:var(--user-font); font-size:20px; font-weight:700; color:#FFFFFF; margin:0; line-height:1.4; animation:none; text-shadow:none; }
+#eewOverlay .eew-mag{ font-family:var(--user-font); font-size:30px; font-weight:700; color:#FFFFFF; line-height:1.15; text-shadow:none; animation:none; }
+#eewOverlay .eew-shindo{ margin:0; display:flex; align-items:flex-start; justify-content:flex-start; gap:2px; }
+#eewOverlay .eew-shindo-val{ font-family:var(--user-font); font-size:30px; font-weight:700; line-height:1.15; color:#FFFFFF; text-shadow:none; animation:none; display:inline-flex; align-items:center; justify-content:center; min-width:1.8em; padding:0 .25em; border-radius:4px; align-self:flex-start; }
+#eewOverlay .eew-shindo-val[data-sh="1"]{ background:#F2F2FF; color:#14171C; }
+#eewOverlay .eew-shindo-val[data-sh="2"]{ background:#00AAFF; color:#14171C; }
+#eewOverlay .eew-shindo-val[data-sh="3"]{ background:#0041FF; color:#FFFFFF; }
+#eewOverlay .eew-shindo-val[data-sh="4"]{ background:#FAE696; color:#14171C; }
+#eewOverlay .eew-shindo-val[data-sh="5弱"]{ background:#FFE600; color:#14171C; }
+#eewOverlay .eew-shindo-val[data-sh="5強"]{ background:#FF9900; color:#14171C; }
+#eewOverlay .eew-shindo-val[data-sh="6弱"]{ background:#FF2800; color:#14171C; }
+#eewOverlay .eew-shindo-val[data-sh="6強"]{ background:#A50021; color:#FFFFFF; box-shadow:inset 0 0 0 2px #FFFFFF; }
+#eewOverlay .eew-shindo-val[data-sh="7"]{ background:#B40068; color:#FFFFFF; box-shadow:inset 0 0 0 2px #FFFFFF; }
+#eewOverlay .eew-h{ margin:4px 0 0; font-size:19px; font-weight:700; color:#FFFFFF; }
+#eewOverlay .eew-acts{ list-style:none; margin:0; padding:0; counter-reset:eew; }
+#eewOverlay .eew-acts li{ counter-increment:eew; display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid #3A3A3A; font-size:19px; font-weight:700; line-height:1.4; }
+#eewOverlay .eew-acts li:last-child{ border-bottom:0; }
+#eewOverlay .eew-acts li::before{ content:counter(eew); flex:none; width:36px; height:36px; border-radius:50%; background:#FFD600; color:#14171C; display:flex; align-items:center; justify-content:center; font-size:18px; }
+#eewOverlay .eew-links{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#eewOverlay .eew-link{ display:flex; align-items:center; justify-content:center; min-height:56px; padding:0 10px; border:0; border-radius:6px; background:#FFFFFF; color:#14171C; font:inherit; font-size:16px; font-weight:700; text-decoration:none; text-align:center; cursor:pointer; }
+#eewOverlay .eew-btns{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#eewOverlay .eew-close-btn{ font-family:var(--user-font); font-size:15px; letter-spacing:0; white-space:normal; min-height:48px; padding:8px 10px; background:transparent; border:1px solid #8A8A8A; border-radius:6px; color:#FFFFFF; }
+#eewOverlay .eew-close-btn:hover{ background:rgba(255,255,255,.12); }
+#eewOverlay .eew-close-mute{ color:#D0D0D0; }
+#eewOverlay button:focus-visible, #eewOverlay a:focus-visible{ outline:3px solid #FFD600; outline-offset:2px; }
+@media (min-width:769px){ #eewOverlay .eew-box{ padding-top:40px; } #eewOverlay .eew-info{ grid-template-columns:repeat(3,minmax(0,1fr)); } #eewOverlay .eew-cell-wide{ grid-column:auto; } }
+
+/* ===== 2026-12 改修：スマホの下部メニュー ===== */
+#udBottomNav{ display:none; }
+@media (max-width:768px){
+  html:not(.mode-chat):not(.mode-quake):not(.mode-kiosk):not(.mode-emg) #udBottomNav{ display:flex; position:fixed; left:0; right:0; bottom:0; z-index:350; background:#FFFFFF; border-top:1px solid #C9CED6; padding-bottom:env(safe-area-inset-bottom); font-family:var(--user-font); }
+  html:not(.mode-chat):not(.mode-quake):not(.mode-kiosk):not(.mode-emg) body{ padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
+  html:not(.mode-chat):not(.mode-quake):not(.mode-kiosk):not(.mode-emg) #stampFab{ bottom:calc(76px + env(safe-area-inset-bottom)); }
+  html:not(.mode-chat):not(.mode-quake):not(.mode-kiosk):not(.mode-emg) .stamp-toast{ bottom:calc(144px + env(safe-area-inset-bottom)); }
+  #udBottomNav .udb{ flex:1 1 0; min-width:0; min-height:64px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; margin:0; background:none; border:0; border-top:3px solid transparent; color:#4B5361; font:inherit; font-size:12px; font-weight:700; line-height:1.2; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  #udBottomNav .udb svg{ width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  #udBottomNav .udb:active{ background:#EEF3F9; }
+  #udBottomNav .udb[aria-current="true"]{ color:#0E2E50; border-top-color:#0E2E50; }
+  #udBottomNav .udb:focus-visible{ outline:3px solid #0A5BB5; outline-offset:-3px; }
+  html.scale-lg #udBottomNav .udb{ font-size:11px; }
+}
+@media print{ #udBottomNav{ display:none !important; } }
+</style>
+<nav id="udBottomNav" aria-label="よく使う機能">
+  <button type="button" class="udb" aria-current="true" onclick="udbGo('latest', this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>いま</button>
+  <button type="button" class="udb" onclick="udbGo('quake', this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg>地震</button>
+  <button type="button" class="udb" onclick="openNear()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>避難所</button>
+  <button type="button" class="udb" onclick="udhOpenCat('hamCatPrep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>備える</button>
+  <button type="button" class="udb" onclick="openHamburger()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>メニュー</button>
+</nav>
+<script>
+/* 下部メニュー：ページ内の該当ブロックへ移動するだけ（データ取得には触れない） */
+function udbTarget(block){
+  var el = document.querySelector('.reorder-block[data-block="'+block+'"]');
+  if(!el || el.offsetParent === null) return 0;
+  var bar = document.getElementById('topbar');
+  var off = bar ? bar.getBoundingClientRect().height : 0;
+  var top = el.getBoundingClientRect().top + window.pageYOffset - off - 8;
+  if(block === 'latest' && top < 400) top = 0;
+  return Math.max(0, top);
+}
+function udbGo(block, btn){
+  try{
+    window.scrollTo({ top: udbTarget(block), behavior: 'smooth' });
+    /* 読み込み中に上の欄が伸びて位置がずれたら合わせ直す */
+    [900, 2200].forEach(function(ms){ setTimeout(function(){ var t = udbTarget(block); if(Math.abs(t - window.pageYOffset) > 40) window.scrollTo({ top: t, behavior: 'smooth' }); }, ms); });
+    var bs = document.querySelectorAll('#udBottomNav .udb');
+    for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-current', bs[i] === btn ? 'true' : 'false');
+  }catch(e){}
+}
 </script>
 <button type="button" class="header-reopen-btn" onclick="openHeaderBar()" title="ヘッダーを開く" aria-label="ヘッダーを開く"><span aria-hidden="true">▼</span><span>ヘッダーを開く</span></button>
 <script>
@@ -6543,18 +6626,30 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
 </div>
 
 <!-- ===== EEW EMERGENCY OVERLAY ===== -->
-<div id="eewOverlay">
-  <div class="eew-label">⚠ 緊急地震速報 ⚠</div>
-  <div class="eew-title">大地震発生</div>
-  <div class="eew-mag" id="eewMag">M--</div>
-  <div class="eew-sub" id="eewName">震源地: --</div>
-  <div class="eew-shindo">
-    <span class="eew-shindo-label">最大震度</span>
-    <span class="eew-shindo-val" id="eewShindo">--</span>
-  </div>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
-    <button class="eew-close-btn" onclick="closeEEW()">✕ 今回だけ閉じる</button>
-    <button class="eew-close-btn" onclick="dismissEEW()" style="background:rgba(60,60,60,0.7);border-color:rgba(200,200,200,0.3);color:#bbb;">🔕 この地震は今後表示しない</button>
+<div id="eewOverlay" role="alertdialog" aria-modal="true" aria-labelledby="eewTitleTx">
+  <div class="eew-stripe" aria-hidden="true"></div>
+  <div class="eew-box">
+    <div class="eew-label"><span class="eew-tag">緊急</span>緊急地震速報</div>
+    <div class="eew-title" id="eewTitleTx">強い揺れに<br>警戒してください</div>
+    <div class="eew-info">
+      <div class="eew-cell eew-cell-wide"><b class="eew-sub" id="eewName">震源地: --</b></div>
+      <div class="eew-cell"><span class="eew-cap">規模</span><b class="eew-mag" id="eewMag">M--</b></div>
+      <div class="eew-cell eew-shindo"><span class="eew-cap eew-shindo-label">最大震度</span><b class="eew-shindo-val" id="eewShindo">--</b></div>
+    </div>
+    <h2 class="eew-h">いますぐ、身を守る</h2>
+    <ol class="eew-acts">
+      <li>頭を守り、丈夫な机の下へ</li>
+      <li>揺れが収まるまで動かない</li>
+      <li>あわてて外に飛び出さない</li>
+    </ol>
+    <div class="eew-links">
+      <button type="button" class="eew-link" onclick="closeEEW();openNear();">避難所を探す</button>
+      <a class="eew-link" href="https://www.jma.go.jp/bosai/map.html#contents=tsunami" target="_blank" rel="noopener">津波情報（気象庁）</a>
+    </div>
+    <div class="eew-btns">
+      <button type="button" class="eew-close-btn" onclick="closeEEW()">今回だけ閉じる</button>
+      <button type="button" class="eew-close-btn eew-close-mute" onclick="dismissEEW()">この地震は今後表示しない</button>
+    </div>
   </div>
 </div>
 
