@@ -24,10 +24,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Sans+JP:wght@300&family=Orbitron:wght@400;700;900&family=Bebas+Neue&family=Share+Tech+Mono&family=M+PLUS+Rounded+1c:wght@400;700;900&family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Decol&family=Rampart+One&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Sans+JP:wght@300&family=Orbitron:wght@400;700;900&family=Bebas+Neue&family=Share+Tech+Mono&family=M+PLUS+Rounded+1c:wght@400;700;900&family=BIZ+UDPGothic:wght@400;700&family=Kaisei+Decol&family=Rampart+One&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --user-font: 'Noto Sans JP', sans-serif;
+  --user-font: 'BIZ UDPGothic', 'Noto Sans JP', sans-serif;
   --num-font: 'Orbitron', monospace;
   --num-weight: 900;
   --bg: #04080f;
@@ -327,27 +327,30 @@ html.light .sdm-inner *{ color-scheme:dark; }
 /* ===== END 地震診断ハブ ===== */
 
 html.light {
-  --bg: #f0f4f8;
+  /* 2026-12 改修：ユニバーサルデザイン配色（文字は白地でコントラスト比4.5以上） */
+  --bg: #F3F4F6;
   --surface: #ffffff;
-  --surface2: #e8eef5;
-  --surface3: #dde6f0;
-  --accent: #cc1111;
-  --accent2: #d46000;
-  --safe: #007a40;
-  --blue: #0070cc;
-  --cyan: #007a99;
-  --yellow: #b08000;
-  --purple: #880088;
-  --text: #111827;
-  --muted: #4a6070;
-  --border: rgba(0,100,180,0.18);
-  --border-red: rgba(200,20,20,0.22);
+  --surface2: #EEF1F5;
+  --surface3: #E1E6EE;
+  --accent: #C8102E;
+  --accent2: #B4410A;
+  --safe: #1A6B33;
+  --blue: #0A5BB5;
+  --cyan: #0E5A73;
+  --yellow: #7A5600;
+  --purple: #8A1F8A;
+  --text: #14171C;
+  --muted: #4B5361;
+  --border: rgba(20,23,28,0.16);
+  --border-red: rgba(200,16,46,0.28);
   --glow-blue: none;
   --glow-red: none;
-  --header-bg: rgba(240,244,248,0.97);
-  --tab-bg: rgba(240,244,248,0.98);
-  --grid-color: rgba(0,100,180,0.04);
+  --header-bg: rgba(243,244,246,0.97);
+  --tab-bg: rgba(243,244,246,0.98);
+  --grid-color: rgba(0,0,0,0);
   --scanline-color: rgba(0,0,0,0);
+  --navy: #0E2E50;
+  --navy-deep: #0A2240;
 }
 
 /* ===== パステルテーマ（ライト系ベース） ===== */
@@ -4957,6 +4960,11 @@ html.light #volModal, html.pastel-pink #volModal, html.pastel-sky #volModal,
 html.pastel-yellow #volModal, html.pastel-green #volModal, html.pastel-purple #volModal{ background:rgba(216,210,196,.96); }
 </style>
 
+<style id="ud-base-style">
+/* 2026-12 改修：数字の桁をそろえて読みやすく（ライト系テーマ） */
+html.light body{ font-variant-numeric: tabular-nums; }
+</style>
+
 <style id="rank-style">
 /* ===================== 称号（ランク） ===================== */
 :root{
@@ -6362,8 +6370,8 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
     <div class="settings-section" data-stour="font">
       <div class="settings-section-label">// フォント</div>
       <div class="settings-btn-group">
-        <button class="settings-opt-btn" id="fontThinBtn" onclick="setFont('thin')">細い字</button>
-        <button class="settings-opt-btn" id="fontBoldBtn" onclick="setFont('bold')">太い字</button>
+        <button class="settings-opt-btn" id="fontThinBtn" onclick="setFont('thin')">標準（UDフォント）</button>
+        <button class="settings-opt-btn" id="fontBoldBtn" onclick="setFont('bold')">太字（UDフォント）</button>
         <button class="settings-opt-btn" id="fontGyoshoBtn" onclick="setFont('gyosho')">行書体</button>
         <button class="settings-opt-btn" id="fontNikumaruBtn" onclick="setFont('nikumaru')">にくまる</button>
       </div>
@@ -6373,9 +6381,9 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
     <div class="settings-section" data-stour="numfont">
       <div class="settings-section-label">// 数字フォント（震度・マグニチュード）</div>
       <div class="settings-btn-group">
-        <button class="settings-opt-btn" id="numFontDigitalBtn" onclick="setNumFont('digital')">デジタル（標準）</button>
-        <button class="settings-opt-btn" id="numFontThinBtn" onclick="setNumFont('thin')">細い字</button>
-        <button class="settings-opt-btn" id="numFontBoldBtn" onclick="setNumFont('bold')">太い字</button>
+        <button class="settings-opt-btn" id="numFontDigitalBtn" onclick="setNumFont('digital')">デジタル</button>
+        <button class="settings-opt-btn" id="numFontThinBtn" onclick="setNumFont('thin')">標準（UDフォント）</button>
+        <button class="settings-opt-btn" id="numFontBoldBtn" onclick="setNumFont('bold')">太字（UDフォント・標準）</button>
         <button class="settings-opt-btn" id="numFontGyoshoBtn" onclick="setNumFont('gyosho')">行書体</button>
         <button class="settings-opt-btn" id="numFontNikumaruBtn" onclick="setNumFont('nikumaru')">にくまる</button>
       </div>
@@ -11897,7 +11905,7 @@ function applyThemeClasses(t){
     const meta = document.querySelector('meta[name="theme-color"]');
     if(meta){
       // ダークは濃紺、ライト/パステルは明るい背景色に合わせる
-      meta.setAttribute('content', (t === 'dark' || !t) ? '#04080f' : '#f0f4f8');
+      meta.setAttribute('content', (t === 'dark' || !t) ? '#04080f' : '#0E2E50');
     }
   } catch(e){}
 }
@@ -11919,14 +11927,14 @@ function setTheme(t){
 // ===================== INIT =====================
 // ===================== FONT =====================
 const FONTS = {
-  thin:     "'Noto Sans JP', sans-serif",
-  bold:     "'Noto Sans JP', sans-serif",
+  thin:     "'BIZ UDPGothic', 'Noto Sans JP', sans-serif",
+  bold:     "'BIZ UDPGothic', 'Noto Sans JP', sans-serif",
   gyosho:   "'Kaisei Decol', serif",
   nikumaru: "'Rampart One', cursive"
 };
 const FONT_WEIGHTS = {
-  thin:     300,
-  bold:     900,
+  thin:     400,
+  bold:     700,
   gyosho:   400,
   nikumaru: 400
 };
@@ -11947,8 +11955,8 @@ document.body.style.fontWeight = FONT_WEIGHTS[_selectedFont] || 400;
 
 // ==================== 数字フォント（震度・マグニチュード専用） ====================
 const NUM_FONTS = Object.assign({ digital: "'Orbitron', monospace" }, FONTS);
-const NUM_WEIGHTS = { digital: 900, thin: 300, bold: 900, gyosho: 400, nikumaru: 400 };
-let _selectedNumFont = localStorage.getItem('num_font') || 'digital';
+const NUM_WEIGHTS = { digital: 900, thin: 400, bold: 700, gyosho: 400, nikumaru: 400 };
+let _selectedNumFont = localStorage.getItem('num_font') || 'bold';
 function setNumFont(f){
   _selectedNumFont = f;
   localStorage.setItem('num_font', f);
