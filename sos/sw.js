@@ -1,7 +1,7 @@
 /* SOSビーコン専用 Service Worker（対象は sos/ フォルダ内だけ。サイト本体の sw.js とは別物）
    電波が無くてもアプリを起動できるよう、必要なファイルを端末に保存しておく。
    index.html などを更新したら CACHE_NAME の日付を変えると、利用者の端末も新しい版に入れ替わる。 */
-var CACHE_NAME = 'dwa-sos-2026-12-14d';
+var CACHE_NAME = 'dwa-sos-2026-12-14e';
 var FILES = [
   './',
   './index.html',
@@ -93,7 +93,8 @@ self.addEventListener('fetch', function (e) {
         (entry ? caches.match(entry).then(function (r) { return r || caches.match('./index.html'); }) : caches.match('./index.html').then(function (r) { return r || caches.match('./'); })).then(function (r) { resolve(r); });
       }
       var timer = setTimeout(fromCache, 3000);
-      fetch(req).then(function (res) {
+      // ブラウザのキャッシュ（最大10分）に古い版が残っていても、必ずサーバーに確認する
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE_NAME).then(function (c) { c.put(entry || './index.html', copy); });
