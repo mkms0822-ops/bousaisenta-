@@ -5575,6 +5575,13 @@ html:not(.light) .ud-q svg{ stroke:var(--text); }
 html:not(.light) .ud-q-s{ color:var(--muted); }
 /* スマホで注目の地震カードの地名が縦に潰れないように */
 @media (max-width:520px){ .big-dual .big-mag{ font-size:42px; } .big-dual .big-info{ flex:1 1 8.5em; } }
+/* スマホで横幅がはみ出さないように（防災小説の一覧が長い題名に合わせて広がっていたのを修正） */
+.novel-grid{ grid-template-columns:minmax(0,1fr); }
+.novel-card{ min-width:0; }
+@media (max-width:768px){
+  html{ overflow-x:clip; }
+  main, main > .main-col, main > .sidebar, main .reorder-block, .reorder-pair{ min-width:0; max-width:100%; }
+}
 /* 震度の色（気象庁の震度分布図と同じ系統）。数字は必ず併記 */
 html.light .qshindo-val[data-sh]{ display:inline-flex; align-items:center; justify-content:center; min-width:1.9em; padding:.08em .22em; border-radius:4px; line-height:1.15; background:#E1E6EE; color:#14171C !important; -webkit-text-fill-color:currentColor; text-shadow:none; }
 html.light .shindo-val[data-sh]{ display:inline-flex; align-items:center; justify-content:center; min-width:1.6em; padding:.06em .2em; border-radius:6px; line-height:1.1; background:#E1E6EE; color:#14171C !important; -webkit-text-fill-color:currentColor; text-shadow:none; }
