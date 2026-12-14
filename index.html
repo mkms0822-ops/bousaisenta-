@@ -5346,7 +5346,7 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
 <header id="section-top" class="udh">
   <div class="udh-bar">
     <div class="udh-brand">
-      <svg class="udh-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="6" fill="#FFFFFF"/><path d="M10 26 L24 13 L38 26" fill="none" stroke="#0E2E50" stroke-width="4.5" stroke-linejoin="round"/><rect x="10" y="32" width="28" height="4.5" fill="#B4410A"/></svg>
+      <img class="udh-mark" src="dwa-logo-mark.png" alt="" width="52" height="52" decoding="async">
       <span class="udh-name"><span class="udh-ja">防災情報センター</span><span class="udh-en" lang="en">DWA DISASTER PREVENTION CENTER</span></span>
     </div>
     <div class="udh-status" aria-label="いまの状況">
@@ -5375,6 +5375,7 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
     <a class="udh-chip" data-tour="emg-plate" href="Manual.html" onclick="return openEmgManual(event)" title="緊急対応マニュアル"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>緊急対応<span class="udh-w">マニュアル</span></span></a>
     <button type="button" class="udh-chip" data-tour="diag-plate" onclick="openShindanModal();" title="被害想定診断ツール"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg><span>被害想定<span class="udh-w">診断</span></span></button>
     <button type="button" class="udh-chip" id="tempMapHeaderBtn" data-tour="tempmap" onclick="openTempMapModal()" title="全国最高気温予測マップ" aria-label="最高気温予測"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg><span>最高気温<span class="udh-w">予測</span></span></button>
+    <a class="udh-chip udh-news" href="https://bousai0111.online/" target="_blank" rel="noopener" title="DWAニュースデスク（別のページで開きます）"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg><span><span class="udh-w2">DWA</span>ニュース<span class="udh-w2">デスク</span></span></a>
     <button type="button" class="header-close-btn udh-chip" onclick="closeHeaderBar()" title="ヘッダーを閉じる" aria-label="ヘッダーを閉じる"><span aria-hidden="true">✕</span><span class="hc-l"><span class="hc-w">ヘッダーを</span>閉じる</span></button>
   </div>
   <nav class="udh-nav" aria-label="分野から探す">
@@ -5392,7 +5393,7 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
 html.split-open #section-top.udh{ height:auto; padding:0; }
 #section-top .udh-bar{ max-width:1280px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:20px; }
 #section-top .udh-brand{ order:1; display:flex; align-items:center; gap:12px; flex:none; min-width:0; }
-#section-top .udh-mark{ width:44px; height:44px; flex:none; }
+#section-top .udh-mark{ width:52px; height:52px; flex:none; object-fit:contain; display:block; }
 #section-top .udh-name{ display:flex; flex-direction:column; line-height:1.25; }
 #section-top .udh-ja{ font-size:23px; font-weight:700; letter-spacing:.04em; white-space:nowrap; }
 #section-top .udh-en{ font-size:10.5px; color:#C7D3E3; letter-spacing:.12em; white-space:nowrap; }
@@ -5465,7 +5466,7 @@ html.split-open #section-top.udh{ height:auto; padding:0; }
 }
 @media (max-width:768px){
   #section-top .udh-bar{ padding:8px 10px; gap:8px 6px; }
-  #section-top .udh-mark{ width:34px; height:34px; }
+  #section-top .udh-mark{ width:40px; height:40px; }
   #section-top .udh-brand{ gap:8px; }
   #section-top .udh-ja{ font-size:17px; letter-spacing:.02em; }
   #section-top .hp-clock{ font-size:15px; }
@@ -5481,7 +5482,8 @@ html.split-open #section-top.udh{ height:auto; padding:0; }
   #section-top .udh-sh[data-sh$="弱"], #section-top .udh-sh[data-sh$="強"]{ font-size:13px; }
   #section-top .udh-cap{ font-size:11px; }
   #section-top .udh-tx b{ font-size:13px; }
-  #section-top .udh-sub{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; padding:6px 10px; }
+  #section-top .udh-sub{ display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:5px; padding:6px 8px; }
+  #section-top .udh-w2{ display:none; }
   #section-top .udh-chip{ justify-content:center; padding:0 4px; font-size:13px; gap:4px; min-height:40px; }
   #section-top .udh-chip .udh-ic{ width:16px; height:16px; }
   #section-top .header-close-btn{ margin-left:0; }
@@ -5492,8 +5494,9 @@ html.split-open #section-top.udh{ height:auto; padding:0; }
   #section-top .udh-chip .udh-ic{ display:none; }
 }
 @media (max-width:359px){
+  #section-top .udh-chip{ font-size:11.5px; padding:0 2px; }
   #section-top .udh-live{ display:none; }
-  #section-top .udh-mark{ width:30px; height:30px; }
+  #section-top .udh-mark{ width:36px; height:36px; }
   #section-top .udh-cap{ font-size:10.5px; }
 }
 @media (prefers-reduced-motion:reduce){ #section-top #siteRefreshBtn.spinning .udh-ref-ic{ animation:none; } }
@@ -6018,8 +6021,9 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
       </div>
 
       <div class="ham-acc" id="hamCatSite">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>このサイト・公式アカウント</span><span class="ha-cnt">8</span><span class="ha-arw">▶</span></button>
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>このサイト・公式アカウント</span><span class="ha-cnt">9</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
+            <a class="hamburger-link" href="https://bousai0111.online/" target="_blank" rel="noopener"><span class="h-link-icon">📰</span><span>DWAニュースデスク<br><span style="font-size:11px;opacity:.75;">防災のニュースをまとめて読む</span></span></a>
             <a class="hamburger-link" href="https://x.com/DWAbousai0111" target="_blank" rel="noopener">
         <span class="h-link-icon">𝕏</span>公式X（旧Twitter）
       </a>
@@ -8054,6 +8058,7 @@ function submitSponsor(){
         <li><a href="#section-chat" onclick="smoothScroll('section-chat')">災害用伝言板</a></li>
       </ul></div>
       <div class="udf-col"><p class="udf-h">読む・参加する</p><ul>
+        <li><a href="https://bousai0111.online/" target="_blank" rel="noopener">DWAニュースデスク</a></li>
         <li><a href="#section-column" onclick="smoothScroll('section-column')">防災コラム</a></li>
         <li><button type="button" class="udf-l" onclick="openArchiveModal()">記事アーカイブ</button></li>
         <li><a href="#section-review" onclick="smoothScroll('section-review')">口コミ</a></li>
