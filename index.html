@@ -5812,6 +5812,14 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
     <button type="button" class="udh-chip" id="tempMapHeaderBtn" data-tour="tempmap" onclick="openTempMapModal()" title="全国最高気温予測マップ" aria-label="最高気温予測"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg><span>最高気温<span class="udh-w">予測</span></span></button>
     <button type="button" class="header-close-btn udh-chip" onclick="closeHeaderBar()" title="ヘッダーを閉じる" aria-label="ヘッダーを閉じる"><span aria-hidden="true">✕</span><span class="hc-l"><span class="hc-w">ヘッダーを</span>閉じる</span></button>
   </div>
+  <nav class="udh-nav" aria-label="分野から探す">
+    <button type="button" class="udh-navi" onclick="udhOpenCat('hamCatQuake')"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg>地震・津波</button>
+    <button type="button" class="udh-navi" onclick="udhOpenCat('hamCatWx')"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg>気象・警報</button>
+    <button type="button" class="udh-navi" onclick="udhOpenCat('hamCatLife')"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>避難・生活支援</button>
+    <button type="button" class="udh-navi" onclick="udhOpenCat('hamCatPrep')"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>備える</button>
+    <button type="button" class="udh-navi" onclick="udhOpenCat('hamCatCrime')"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>防犯・サイバー</button>
+    <button type="button" class="udh-navi" onclick="udhOpenCat('hamCatLearn')"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>学ぶ・診断</button>
+  </nav>
 </header>
 <style id="ud-header-style">
 /* ===== 2026-12 改修：新ヘッダー（紺の帯・状況表示・時刻・SOS） ===== */
@@ -5924,8 +5932,40 @@ html.split-open #section-top.udh{ height:auto; padding:0; }
   #section-top .udh-cap{ font-size:10.5px; }
 }
 @media (prefers-reduced-motion:reduce){ #section-top #siteRefreshBtn.spinning .udh-ref-ic{ animation:none; } }
+
+/* ===== 2026-12 改修：分野ボタン（ヘッダー）とメニューの見た目 ===== */
+#section-top .udh-nav{ display:flex; background:#FFFFFF; border-bottom:1px solid #C9CED6; padding:0 max(12px, calc((100% - 1280px)/2 + 12px)); }
+@media (min-width:1500px){ #section-top .udh-nav{ padding:0 max(12px, calc((100% - 1440px)/2 + 12px)); } }
+#section-top .udh-navi{ flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 8px; margin:0; background:none; border:0; border-bottom:4px solid transparent; color:#14171C; font:inherit; font-size:16px; font-weight:700; cursor:pointer; white-space:nowrap; }
+#section-top .udh-navi:hover{ background:#F3F4F6; color:#0E2E50; border-bottom-color:#0E2E50; }
+#section-top .udh-navi .udh-ic{ color:#0E2E50; }
+@media (max-width:960px){ #section-top .udh-navi{ font-size:14px; gap:5px; padding:0 4px; } #section-top .udh-navi .udh-ic{ width:18px; height:18px; } }
+@media (max-width:768px){ #section-top .udh-nav{ display:none; } }
+#hamburgerPanel{ width:min(360px, 92vw); box-sizing:border-box; background:#F3F4F6; font-family:var(--user-font); }
+#hamburgerPanel .ham-title{ font-size:18px; font-weight:700; letter-spacing:.04em; color:#0E2E50 !important; }
+#hamburgerPanel .hamburger-header button{ font-size:22px !important; width:44px; height:44px; }
+#hamburgerPanel .ham-acc{ background:#FFFFFF; border:1px solid #C9CED6; border-radius:6px; }
+#hamburgerPanel .ham-acc-head{ min-height:52px; font-size:16px; color:#14171C; }
+#hamburgerPanel .ham-acc.open .ham-acc-head{ background:#EEF3F9; border-bottom-color:#C9CED6; }
+#hamburgerPanel .ha-svg svg{ width:22px; height:22px; fill:none; stroke:#0E2E50; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; display:block; }
+#hamburgerPanel .ham-acc-head .ha-cnt{ font-family:var(--user-font); font-size:12px; color:#4B5361; }
+#hamburgerPanel .ham-allbtn{ font-family:var(--user-font); font-size:14px; color:#0E2E50; min-height:44px; background:#FFFFFF; border-color:#C9CED6; }
+#hamburgerPanel .hamburger-link{ min-height:48px; box-sizing:border-box; width:100%; text-align:left; font-size:15px; line-height:1.45; }
+#hamburgerPanel .ham-acc.ham-focus{ border-color:#0E2E50; box-shadow:0 0 0 2px #0E2E50; }
 </style>
 <script>
+/* 分野ボタン：メニューを開き、その分野だけを開いて表示する（既存のメニュー開閉の仕組みを利用） */
+function udhOpenCat(id){
+  try{
+    openHamburger();
+    var els = document.querySelectorAll('.ham-acc:not(.pinned)');
+    for(var i=0;i<els.length;i++){ els[i].classList.toggle('open', els[i].id === id); els[i].classList.toggle('ham-focus', els[i].id === id); }
+    try{ syncHamAllBtn(); }catch(e){}
+    var box = document.getElementById(id);
+    if(box){ setTimeout(function(){ try{ box.scrollIntoView({block:'start'}); var h = box.querySelector('.ham-acc-head'); if(h) h.focus({preventScroll:true}); }catch(e){} }, 60);
+      setTimeout(function(){ box.classList.remove('ham-focus'); }, 1600); }
+  }catch(e){}
+}
 /* ===== 新ヘッダーの状況表示：既存の地震カード・津波帯の表示内容を読み取って写すだけ（API・GASには触れない） ===== */
 (function(){
   function txt(id){ var e=document.getElementById(id); return e ? (e.textContent||'').trim() : ''; }
@@ -6111,7 +6151,7 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
 <div class="hamburger-overlay" id="hamburgerOverlay" onclick="if(event.target===this)closeHamburger()">
   <div class="hamburger-panel" id="hamburgerPanel">
     <div class="hamburger-header">
-      <span style="font-family:'Orbitron',monospace;font-size:12px;letter-spacing:0.18em;color:var(--blue);">// MENU</span>
+      <span class="ham-title">メニュー</span>
       <button onclick="closeHamburger()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;">✕</button>
     </div>
     <nav class="hamburger-nav">
@@ -6120,204 +6160,234 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
         <div class="ham-pin-label"><span class="ha-ico">🔴</span>令和8年 熊本地震</div>
         <div class="ham-acc-body">
       <button class="hamburger-link" onclick="closeHamburger();openQuakeHub();" style="color:#ff6b6b;border-color:rgba(255,80,80,0.35);background:rgba(255,80,80,0.07);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🔴</span>熊本地震 情報センター<br><span style="font-size:11px;opacity:.75;">相談窓口・支援制度・生活情報</span>
+        <span class="h-link-icon">🔴</span><span>熊本地震 情報センター<br><span style="font-size:11px;opacity:.75;">相談窓口・支援制度・生活情報</span></span>
       </button>
       <button class="hamburger-link" onclick="closeHamburger();openKyusui();" style="color:#00c8ff;border-color:rgba(0,200,255,0.3);background:rgba(0,200,255,0.06);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">💧</span>熊本 給水・断水情報<br><span style="font-size:11px;opacity:.75;">各自治体の公式ページへ</span>
+        <span class="h-link-icon">💧</span><span>熊本 給水・断水情報<br><span style="font-size:11px;opacity:.75;">各自治体の公式ページへ</span></span>
       </button></div>
       </div>
 
       <button type="button" class="ham-allbtn" id="hamAllBtn" onclick="toggleAllHamAcc()">すべて開く</button>
 
-      <div class="ham-acc" id="hamAcc0">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">⚙️</span><span>設定</span><span class="ha-cnt">2</span><span class="ha-arw">▶</span></button>
+      <div class="ham-acc" id="hamCatQuake">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg></span><span>地震・津波</span><span class="ha-cnt">6</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
-      <button type="button" class="hamburger-link" onclick="closeHamburger();openSettings();">
+            <a class="hamburger-link" data-tour="quake-map" href="earthquake-map.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;text-decoration:none;display:flex;align-items:center;">
+        <span class="h-link-icon">🌍</span><span>グローバル地震マップ<br><span style="font-size:11px;opacity:.75;">1902〜2026年 世界737件・活断層・宇宙天気</span></span>
+      </a>
+            <button class="hamburger-link" onclick="openOverseasModal();closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:none;width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🌏</span>海外地震履歴
+      </button>
+            <button class="hamburger-link" onclick="openShindanModal();closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:none;width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🗾</span><span>地震リスク・被害想定<br>診断ツール</span>
+      </button>
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/nankaitorafutunamisinndann/" target="_blank">
+        <span class="h-link-icon">🌊</span>南海トラフ 津波避難診断
+      </a>
+            <button class="hamburger-link" onclick="shareQuakeMap();" style="color:#7ee0c0;border-color:rgba(126,224,192,0.3);background:rgba(126,224,192,0.06);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">📤</span>地震マップを共有する
+      </button>
+            <a class="hamburger-link" href="https://www.jma.go.jp/bosai/map.html#contents=tsunami" target="_blank">
+        <span class="h-link-icon">🌊</span>気象庁 津波情報
+      </a>
+        </div>
+      </div>
+
+      <div class="ham-acc" id="hamCatWx">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></span><span>気象・警報</span><span class="ha-cnt">9</span><span class="ha-arw">▶</span></button>
+        <div class="ham-acc-body">
+            <a class="hamburger-link" href="https://www.jma.go.jp/bosai/warning/" target="_blank">
+        <span class="h-link-icon">⚠️</span>警報・注意報
+      </a>
+            <a class="hamburger-link" href="https://www.jma.go.jp/bosai/nowc/" target="_blank">
+        <span class="h-link-icon">🌧️</span>雨雲レーダー
+      </a>
+            <a class="hamburger-link" href="https://www.jma.go.jp/bosai/risk/" target="_blank">
+        <span class="h-link-icon">🚨</span>大雨危険度
+      </a>
+            <a class="hamburger-link" href="https://www.jma.go.jp/bosai/typhoon/" target="_blank">
+        <span class="h-link-icon">🌀</span>台風情報
+      </a>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openTempMapModal();"><span class="h-link-icon">🌡️</span>全国 最高気温予測マップ</button>
+            <a class="hamburger-link" href="https://www.wbgt.env.go.jp/" target="_blank" rel="noopener"><span class="h-link-icon">🥵</span><span>熱中症（暑さ指数）<br><span style="font-size:11px;opacity:.75;">環境省 熱中症予防情報サイト</span></span></a>
+            <a class="hamburger-link" data-tour="volcano-map" href="https://mkms0822-ops.github.io/Volcano-flood-map/" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;text-decoration:none;display:flex;align-items:center;">
+        <span class="h-link-icon">🌋</span><span>火山噴火・河川氾濫・台風・土石流マップ<br><span style="font-size:11px;opacity:.75;">過去100年の死者が出た災害＋海外の歴史的大噴火</span></span>
+      </a>
+            <a class="hamburger-link" href="https://swc.nict.go.jp/" target="_blank" rel="noopener">
+        <span class="h-link-icon">🛰️</span>NICT 宇宙天気予報
+      </a>
+            <a class="hamburger-link" href="https://earth.nullschool.net/jp/" target="_blank" rel="noopener">
+        <span class="h-link-icon">🌍</span>earth ー地球の風ー
+      </a>
+        </div>
+      </div>
+
+      <div class="ham-acc" id="hamCatLife">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><span>避難・生活支援</span><span class="ha-cnt">7</span><span class="ha-arw">▶</span></button>
+        <div class="ham-acc-body">
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openNear();"><span class="h-link-icon">📍</span>近くの避難所・施設を探す</button>
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/saigaidengonban/" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:rgba(0,180,255,0.05);width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;text-decoration:none;">
+        <span class="h-link-icon">📨</span>災害用伝言板
+      </a>
+            <a class="hamburger-link" href="saiken-guide.html" style="color:#00b4ff;border-color:rgba(0,180,255,0.35);background:rgba(0,180,255,0.07);">
+        <span class="h-link-icon">🏠</span><span>生活再建ガイド<br><span style="font-size:11px;opacity:.75;">困りごとを選ぶだけで支援制度・相談先がわかります</span></span>
+      </a>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openVol();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🛠️</span><span>ボランティア後方支援ツール<br><span style="font-size:11px;opacity:.75;">行く前の準備・持ち物・現地での注意</span></span>
+      </button>
+            <button class="hamburger-link" data-tour="ecs-timer" onclick="closeHamburger();openEcs();" style="color:#00ffe0;border-color:rgba(0,255,224,0.3);background:rgba(0,255,224,0.07);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🦵</span><span>エコノミークラス症候群 予防<br><span style="font-size:11px;opacity:.75;">足うごかしタイマー</span></span>
+      </button>
+            <a class="hamburger-link" href="kokoro.html" target="_blank" rel="noopener" style="color:#7ee0c0;border-color:rgba(0,192,96,0.3);background:rgba(0,192,96,0.07);">
+        <span class="h-link-icon">🌿</span><span>こころのチェック<br><span style="font-size:11px;opacity:.75;">災害のあとの心の自己チェック</span></span>
+      </a>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openT25();" style="background:none;width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🌀</span><span>台風25号 災害後方支援<br><span style="font-size:11px;opacity:.75;">災害アーカイブ（対応終了）</span></span>
+      </button>
+        </div>
+      </div>
+
+      <div class="ham-acc" id="hamCatPrep">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span>備える</span><span class="ha-cnt">3</span><span class="ha-arw">▶</span></button>
+        <div class="ham-acc-body">
+            <a class="hamburger-link" href="Manual.html" onclick="closeHamburger();return openEmgManual(event)"><span class="h-link-icon">📕</span><span>緊急対応マニュアル<br><span style="font-size:11px;opacity:.75;">地震・火災・救急・台風・防犯の手順</span></span></a>
+            <a class="hamburger-link" href="goods.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);">
+        <span class="h-link-icon">🛒</span><span>おすすめ防災グッズ<span class="pr-badge" style="margin-left:6px;">PR</span><br><span style="font-size:11px;opacity:.75;">防災グッズをカテゴリ別・五十音順・検索で探せます(広告を含みます)</span></span>
+      </a>
+            <button class="hamburger-link" data-tour="battery-shindan" onclick="openBatteryModal();closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,140,40,0.3);background:rgba(255,140,40,0.07);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🔋</span><span>モバイルバッテリー<br>発火リスク診断計</span>
+      </button>
+        </div>
+      </div>
+
+      <div class="ham-acc" id="hamCatCrime">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span>防犯・サイバー</span><span class="ha-cnt">8</span><span class="ha-arw">▶</span></button>
+        <div class="ham-acc-body">
+            <a class="hamburger-link" href="Manual.html#guard" onclick="closeHamburger();return openGuardManual()"><span class="h-link-icon">🚨</span><span>防犯の緊急対応<br><span style="font-size:11px;opacity:.75;">侵入・つきまとい・詐欺などの対処</span></span></a>
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/Crime-risk-app/" target="_blank" rel="noopener"><span class="h-link-icon">🕒</span><span>いまの犯罪リスク<br><span style="font-size:11px;opacity:.75;">時間帯・場所ごとの犯罪の多さと対策</span></span></a>
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/kyoakuhanzai-toukei/" target="_blank" rel="noopener"><span class="h-link-icon">🗺️</span>重大犯罪・トクリュウ事件マップ</a>
+            <a class="hamburger-link" href="bouhan-shindan.html" target="_blank" rel="noopener"><span class="h-link-icon">📋</span>住まいの防犯診断・見積もり</a>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openSosSecurity();"><span class="h-link-icon">🔐</span><span>SOSビーコン 防犯モード<br><span style="font-size:11px;opacity:.75;">スマホで侵入・ガラス破壊を検知</span></span></button>
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/tokuryu-simulator2/" target="_blank" rel="noopener"><span class="h-link-icon">🎮</span>トクリュウ防犯シミュレーター</a>
+            <button class="hamburger-link" data-tour="leak-guide" onclick="closeHamburger();openLeakGuide();" style="color:#ff8a80;border-color:rgba(255,138,128,0.35);background:rgba(255,138,128,0.07);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🔐</span><span>個人情報が漏れたら<br><span style="font-size:11px;opacity:.75;">サイバー攻撃・情報漏洩の対処ガイド／漏洩企業一覧</span></span>
+      </button>
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/PHPLIVE/" target="_blank" rel="noopener"><span class="h-link-icon">💻</span>サイバー攻撃・脆弱性状況ボード</a>
+        </div>
+      </div>
+
+      <div class="ham-acc" id="hamCatLearn">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg></span><span>学ぶ・診断</span><span class="ha-cnt">4</span><span class="ha-arw">▶</span></button>
+        <div class="ham-acc-body">
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/bousai-quiz/" target="_blank">
+        <span class="h-link-icon">🛡️</span>防災診断・防災クイズ
+      </a>
+            <a class="hamburger-link" data-tour="bousai-shindan" href="https://mkms0822-ops.github.io/anatano-bousai-shindan/" target="_blank" rel="noopener" style="color:#00ffe0;border-color:rgba(0,255,224,0.3);background:rgba(0,255,224,0.07);">
+        <span class="h-link-icon">🧭</span>あなたの防災意識診断
+      </a>
+            <button class="hamburger-link" onclick="closeHamburger();openArchiveModal();" style="background:none;width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">📂</span>記事アーカイブ<span class="arch-badge" id="archiveBadge"></span>
+      </button>
+            <a class="hamburger-link" href="https://bousai0111.info/post.html" target="_blank" rel="noopener">
+        <span class="h-link-icon">📝</span>記事を投稿
+      </a>
+        </div>
+      </div>
+
+      <div class="ham-acc" id="hamCatSet">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span>設定・表示</span><span class="ha-cnt">7</span><span class="ha-arw">▶</span></button>
+        <div class="ham-acc-body">
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openSettings();">
         <span class="h-link-icon">⚙️</span>設定
       </button>
-      <button type="button" class="hamburger-link" onclick="closeHamburger();openStampCard();">
-        <span class="h-link-icon">🎁</span>スタンプカード
-      </button></div>
-      </div>
-
-      <div class="ham-acc" id="hamAcc1">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">📖</span><span>サイトご利用ガイド</span><span class="ha-cnt">2</span><span class="ha-arw">▶</span></button>
-        <div class="ham-acc-body">
-      <button class="hamburger-link" data-tour="usage-guide" onclick="openUsageGuide();closeHamburger();" style="color:#ffd54f;border-color:rgba(255,213,79,0.35);background:rgba(255,213,79,0.07);width:100%;text-align:left;cursor:pointer;">
+            <button class="hamburger-link" data-tour="lang" onclick="openTranslateModal();closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:none;width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🌐</span>English / 言語
+      </button>
+            <button class="hamburger-link" data-tour="usage-guide" onclick="openUsageGuide();closeHamburger();" style="color:#ffd54f;border-color:rgba(255,213,79,0.35);background:rgba(255,213,79,0.07);width:100%;text-align:left;cursor:pointer;">
         <span class="h-link-icon">📖</span>取扱説明書（ご利用ガイド）
       </button>
-      <button class="hamburger-link" data-tour="lang" onclick="openTranslateModal();closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:none;width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🌐</span>English / 言語
-      </button></div>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openStampCard();">
+        <span class="h-link-icon">🎁</span>スタンプカード
+      </button>
+            <button class="hamburger-link" id="navEmergency" onclick="enterEmergency('manual');closeHamburger();" style="color:#ff6b6b;border-color:rgba(255,45,45,0.35);background:rgba(255,45,45,0.08);width:100%;text-align:left;cursor:pointer;display:none;">
+        <span class="h-link-icon">🚨</span>緊急モード
+      </button>
+            <button class="hamburger-link" onclick="enterMode('quake');closeHamburger();" style="color:#00ffe0;border-color:rgba(0,255,224,0.25);background:rgba(0,255,224,0.06);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🖥️</span>地震監視モード
+      </button>
+            <button class="hamburger-link" onclick="enterMode('kiosk');closeHamburger();" style="color:#ffc24d;border-color:rgba(255,180,60,0.3);background:rgba(255,180,60,0.07);width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">📺</span>キオスクモード
+      </button>
+        </div>
       </div>
 
-      <div class="ham-acc" id="hamAcc2">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">📱</span><span>公式アカウント</span><span class="ha-cnt">4</span><span class="ha-arw">▶</span></button>
+      <div class="ham-acc" id="hamCatSite">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>このサイト・公式アカウント</span><span class="ha-cnt">8</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
-      <a class="hamburger-link" href="https://x.com/DWAbousai0111" target="_blank" rel="noopener">
+            <a class="hamburger-link" href="https://x.com/DWAbousai0111" target="_blank" rel="noopener">
         <span class="h-link-icon">𝕏</span>公式X（旧Twitter）
       </a>
-      <a class="hamburger-link" href="https://lin.ee/swjPxzv" target="_blank" rel="noopener" style="gap:10px;">
+            <a class="hamburger-link" href="https://lin.ee/swjPxzv" target="_blank" rel="noopener" style="gap:10px;">
         <span class="h-link-icon">💬</span>公式LINE
         <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" height="28" style="margin-left:auto;height:28px;border:0;">
       </a>
-      <button class="hamburger-link" data-tour="line-stamp" onclick="openLineStampQr()" style="color:#06c755;border-color:rgba(6,199,85,0.3);background:rgba(6,199,85,0.06);width:100%;text-align:left;cursor:pointer;">
+            <button class="hamburger-link" data-tour="line-stamp" onclick="openLineStampQr()" style="color:#06c755;border-color:rgba(6,199,85,0.3);background:rgba(6,199,85,0.06);width:100%;text-align:left;cursor:pointer;">
         <span class="h-link-icon">🎟️</span>LINEスタンプ
       </button>
-      <button class="hamburger-link" onclick="openInstaQr()" style="background:none;width:100%;text-align:left;cursor:pointer;">
+            <button class="hamburger-link" onclick="openInstaQr()" style="background:none;width:100%;text-align:left;cursor:pointer;">
         <span class="h-link-icon">📸</span>公式Instagram
-      </button></div>
-      </div>
-
-      <div class="ham-acc" id="hamAcc7">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">🏢</span><span>団体案内</span><span class="ha-cnt">4</span><span class="ha-arw">▶</span></button>
-        <div class="ham-acc-body">
-      <a class="hamburger-link" href="https://mkms0822-ops.github.io/nagaokakyoushi_bousai_site/" target="_blank" rel="noopener" style="color:#1864ab;border-color:rgba(24,100,171,0.35);background:rgba(24,100,171,0.06);">
-        <span class="h-link-icon">🏘️</span><span>DWA防災情報センター 長岡京市版<br><span style="font-size:11px;opacity:.75;">防災マップ・SOSビーコン・緊急対応マニュアルなど</span></span>
-      </a>
-      <button type="button" class="hamburger-link" onclick="closeHamburger();openOrgModal();" style="width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🏢</span><span>組織概要・沿革<br><span style="font-size:11px;opacity:.75;">団体の概要・歩み・活動目標</span></span>
       </button>
-      <a class="hamburger-link" href="activity.html" data-org="activity.html" target="_blank" rel="noopener">
-        <span class="h-link-icon">🎯</span><span>活動と目標<br><span style="font-size:11px;opacity:.75;">メッセージ・ビジョン・2030年に向けて</span></span>
-      </a>
-      <a class="hamburger-link" href="staff.html" data-org="staff.html" target="_blank" rel="noopener">
-        <span class="h-link-icon">👤</span><span>スタッフ紹介・アクセス・問い合わせ<br><span style="font-size:11px;opacity:.75;">経歴・事務局の所在地と地図・電話とメール</span></span>
-      </a></div>
-      </div>
-
-      <div class="ham-acc" id="hamAcc3">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">📄</span><span>サイト関連</span><span class="ha-cnt">7</span><span class="ha-arw">▶</span></button>
-        <div class="ham-acc-body">
-      <button class="hamburger-link" onclick="closeHamburger();openArchiveModal();" style="background:none;width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">📂</span>記事アーカイブ<span class="arch-badge" id="archiveBadge"></span>
-      </button>
-      <button type="button" class="hamburger-link" onclick="closeHamburger();openT25();" style="background:none;width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🌀</span><span>台風25号 災害後方支援<br><span style="font-size:11px;opacity:.75;">災害アーカイブ（対応終了）</span></span>
-      </button>
-      <a class="hamburger-link" href="https://bousai0111.info/post.html" target="_blank" rel="noopener">
-        <span class="h-link-icon">📝</span>記事を投稿
-      </a>
-      <button type="button" class="hamburger-link" id="navContact">
+            <button type="button" class="hamburger-link" id="navContact">
         <span class="h-link-icon">📬</span>お問い合わせ
       </button>
-      <button type="button" class="hamburger-link" id="navSponsor" onclick="closeHamburger();openSponsorModal();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:rgba(0,180,255,0.05);">
+            <button type="button" class="hamburger-link" id="navSponsor" onclick="closeHamburger();openSponsorModal();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:rgba(0,180,255,0.05);">
         <span class="h-link-icon">🤝</span>協賛企業募集
       </button>
-      <button type="button" class="hamburger-link" onclick="closeHamburger();openSupport();" style="color:#c99a1e;border-color:rgba(201,154,30,0.4);background:rgba(201,154,30,0.07);width:100%;text-align:left;cursor:pointer;">
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openSupport();" style="color:#c99a1e;border-color:rgba(201,154,30,0.4);background:rgba(201,154,30,0.07);width:100%;text-align:left;cursor:pointer;">
         <span class="h-link-icon">🤲</span>ツール開発費のご支援
       </button>
-      <button type="button" class="hamburger-link" id="navPrivacy">
+            <button type="button" class="hamburger-link" id="navPrivacy">
         <span class="h-link-icon">🔒</span>プライバシーポリシー
-      </button></div>
+      </button>
+        </div>
       </div>
 
-      <div class="ham-acc" id="hamAcc4">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">🖥️</span><span>画面モード</span><span class="ha-cnt">3</span><span class="ha-arw">▶</span></button>
+      <div class="ham-acc" id="hamCatOrg">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h10v16M14 9h6v12M8 9h2M8 13h2M8 17h2"/></svg></span><span>団体案内</span><span class="ha-cnt">4</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
-      <button class="hamburger-link" id="navEmergency" onclick="enterEmergency('manual');closeHamburger();" style="color:#ff6b6b;border-color:rgba(255,45,45,0.35);background:rgba(255,45,45,0.08);width:100%;text-align:left;cursor:pointer;display:none;">
-        <span class="h-link-icon">🚨</span>緊急モード
+            <a class="hamburger-link" href="https://mkms0822-ops.github.io/nagaokakyoushi_bousai_site/" target="_blank" rel="noopener" style="color:#1864ab;border-color:rgba(24,100,171,0.35);background:rgba(24,100,171,0.06);">
+        <span class="h-link-icon">🏘️</span><span>DWA防災情報センター 長岡京市版<br><span style="font-size:11px;opacity:.75;">防災マップ・SOSビーコン・緊急対応マニュアルなど</span></span>
+      </a>
+            <button type="button" class="hamburger-link" onclick="closeHamburger();openOrgModal();" style="width:100%;text-align:left;cursor:pointer;">
+        <span class="h-link-icon">🏢</span><span>組織概要・沿革<br><span style="font-size:11px;opacity:.75;">団体の概要・歩み・活動目標</span></span>
       </button>
-      <button class="hamburger-link" onclick="enterMode('quake');closeHamburger();" style="color:#00ffe0;border-color:rgba(0,255,224,0.25);background:rgba(0,255,224,0.06);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🖥️</span>地震監視モード
-      </button>
-      <button class="hamburger-link" onclick="enterMode('kiosk');closeHamburger();" style="color:#ffc24d;border-color:rgba(255,180,60,0.3);background:rgba(255,180,60,0.07);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">📺</span>キオスクモード
-      </button></div>
+            <a class="hamburger-link" href="activity.html" data-org="activity.html" target="_blank" rel="noopener">
+        <span class="h-link-icon">🎯</span><span>活動と目標<br><span style="font-size:11px;opacity:.75;">メッセージ・ビジョン・2030年に向けて</span></span>
+      </a>
+            <a class="hamburger-link" href="staff.html" data-org="staff.html" target="_blank" rel="noopener">
+        <span class="h-link-icon">👤</span><span>スタッフ紹介・アクセス・問い合わせ<br><span style="font-size:11px;opacity:.75;">経歴・事務局の所在地と地図・電話とメール</span></span>
+      </a>
+        </div>
       </div>
 
-      <div class="ham-acc" id="hamAcc5">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">🔗</span><span>外部リンク</span><span class="ha-cnt">11</span><span class="ha-arw">▶</span></button>
+      <div class="ham-acc" id="hamCatExt">
+        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></span><span>公式の情報源（外部）</span><span class="ha-cnt">4</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
-      <a class="hamburger-link" href="https://www.jma.go.jp/bosai/map.html#contents=tsunami" target="_blank">
-        <span class="h-link-icon">🌊</span>気象庁 津波情報
-      </a>
-      <a class="hamburger-link" href="https://www.jma.go.jp/bosai/typhoon/" target="_blank">
-        <span class="h-link-icon">🌀</span>台風情報
-      </a>
-      <a class="hamburger-link" href="https://www.jma.go.jp/bosai/warning/" target="_blank">
-        <span class="h-link-icon">⚠️</span>警報・注意報
-      </a>
-      <a class="hamburger-link" href="https://www.jma.go.jp/bosai/nowc/" target="_blank">
-        <span class="h-link-icon">🌧️</span>雨雲レーダー
-      </a>
-      <a class="hamburger-link" href="https://www.jma.go.jp/bosai/risk/" target="_blank">
-        <span class="h-link-icon">🚨</span>大雨危険度
-      </a>
-      <a class="hamburger-link" href="https://www.jma.go.jp/" target="_blank">
+            <a class="hamburger-link" href="https://www.jma.go.jp/" target="_blank">
         <span class="h-link-icon">🏛️</span>気象庁トップ
       </a>
-      <a class="hamburger-link" href="https://www.bousai.go.jp/" target="_blank">
+            <a class="hamburger-link" href="https://www.bousai.go.jp/" target="_blank">
         <span class="h-link-icon">🗾</span>内閣府防災
       </a>
-      <a class="hamburger-link" href="https://www.nhk.or.jp/kishou-saigai/" target="_blank">
+            <a class="hamburger-link" href="https://www.nhk.or.jp/kishou-saigai/" target="_blank">
         <span class="h-link-icon">📺</span>NHK 気象・災害
       </a>
-      <a class="hamburger-link" href="https://earth.nullschool.net/jp/" target="_blank" rel="noopener">
-        <span class="h-link-icon">🌍</span>earth ー地球の風ー
-      </a>
-      <a class="hamburger-link" href="https://swc.nict.go.jp/" target="_blank" rel="noopener">
-        <span class="h-link-icon">🛰️</span>NICT 宇宙天気予報
-      </a>
-      <a class="hamburger-link" href="https://radiko.jp/" target="_blank" rel="noopener">
+            <a class="hamburger-link" href="https://radiko.jp/" target="_blank" rel="noopener">
         <span class="h-link-icon">📻</span>radiko（ラジオ）
-      </a></div>
+      </a>
+        </div>
       </div>
 
-      <div class="ham-acc" id="hamAcc6">
-        <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico">🧰</span><span>各種ツール</span><span class="ha-cnt">16</span><span class="ha-arw">▶</span></button>
-        <div class="ham-acc-body">
-      <a class="hamburger-link" href="goods.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);">
-        <span class="h-link-icon">🛒</span><span>おすすめ防災グッズ<span class="pr-badge" style="margin-left:6px;">PR</span><br><span style="font-size:11px;opacity:.75;">防災グッズをカテゴリ別・五十音順・検索で探せます(広告を含みます)</span></span>
-      </a>
-      <a class="hamburger-link" href="saiken-guide.html" style="color:#00b4ff;border-color:rgba(0,180,255,0.35);background:rgba(0,180,255,0.07);">
-        <span class="h-link-icon">🏠</span><span>生活再建ガイド<br><span style="font-size:11px;opacity:.75;">困りごとを選ぶだけで支援制度・相談先がわかります</span></span>
-      </a>
-      <button type="button" class="hamburger-link" onclick="closeHamburger();openVol();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🛠️</span><span>ボランティア後方支援ツール<br><span style="font-size:11px;opacity:.75;">行く前の準備・持ち物・現地での注意</span></span>
-      </button>
-      <a class="hamburger-link" data-tour="quake-map" href="earthquake-map.html" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;text-decoration:none;display:flex;align-items:center;">
-        <span class="h-link-icon">🌍</span>グローバル地震マップ<br><span style="font-size:11px;opacity:.75;">1902〜2026年 世界737件・活断層・宇宙天気</span>
-      </a>
-      <a class="hamburger-link" data-tour="volcano-map" href="https://mkms0822-ops.github.io/Volcano-flood-map/" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,157,60,0.35);background:rgba(255,157,60,0.08);width:100%;text-align:left;text-decoration:none;display:flex;align-items:center;">
-        <span class="h-link-icon">🌋</span>火山噴火・河川氾濫・台風・土石流マップ<br><span style="font-size:11px;opacity:.75;">過去100年の死者が出た災害＋海外の歴史的大噴火</span>
-      </a>
-      <button class="hamburger-link" onclick="shareQuakeMap();" style="color:#7ee0c0;border-color:rgba(126,224,192,0.3);background:rgba(126,224,192,0.06);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">📤</span>地震マップを共有する
-      </button>
-      <button class="hamburger-link" onclick="openShindanModal();closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:none;width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🗾</span>地震リスク・被害想定<br>診断ツール
-      </button>
-      <a class="hamburger-link" href="https://mkms0822-ops.github.io/nankaitorafutunamisinndann/" target="_blank">
-        <span class="h-link-icon">🌊</span>南海トラフ 津波避難診断
-      </a>
-      <button class="hamburger-link" onclick="openOverseasModal();closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:none;width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🌏</span>海外地震履歴
-      </button>
-      <a class="hamburger-link" data-tour="bousai-shindan" href="https://mkms0822-ops.github.io/anatano-bousai-shindan/" target="_blank" rel="noopener" style="color:#00ffe0;border-color:rgba(0,255,224,0.3);background:rgba(0,255,224,0.07);">
-        <span class="h-link-icon">🧭</span>あなたの防災意識診断
-      </a>
-      <a class="hamburger-link" href="https://mkms0822-ops.github.io/bousai-quiz/" target="_blank">
-        <span class="h-link-icon">🛡️</span>防災診断・防災クイズ
-      </a>
-      <button class="hamburger-link" data-tour="battery-shindan" onclick="openBatteryModal();closeHamburger();" style="color:#ff9d3c;border-color:rgba(255,140,40,0.3);background:rgba(255,140,40,0.07);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🔋</span>モバイルバッテリー<br>発火リスク診断計
-      </button>
-      <a class="hamburger-link" href="https://mkms0822-ops.github.io/saigaidengonban/" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:rgba(0,180,255,0.05);width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;text-decoration:none;">
-        <span class="h-link-icon">📨</span>災害用伝言板
-      </a>
-      <button class="hamburger-link" data-tour="ecs-timer" onclick="closeHamburger();openEcs();" style="color:#00ffe0;border-color:rgba(0,255,224,0.3);background:rgba(0,255,224,0.07);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🦵</span>エコノミークラス症候群 予防<br><span style="font-size:11px;opacity:.75;">足うごかしタイマー</span>
-      </button>
-      <a class="hamburger-link" href="kokoro.html" target="_blank" rel="noopener" style="color:#7ee0c0;border-color:rgba(0,192,96,0.3);background:rgba(0,192,96,0.07);">
-        <span class="h-link-icon">🌿</span>こころのチェック<br><span style="font-size:11px;opacity:.75;">災害のあとの心の自己チェック</span>
-      </a>
-      <button class="hamburger-link" data-tour="leak-guide" onclick="closeHamburger();openLeakGuide();" style="color:#ff8a80;border-color:rgba(255,138,128,0.35);background:rgba(255,138,128,0.07);width:100%;text-align:left;cursor:pointer;">
-        <span class="h-link-icon">🔐</span>個人情報が漏れたら<br><span style="font-size:11px;opacity:.75;">サイバー攻撃・情報漏洩の対処ガイド／漏洩企業一覧</span>
-      </button>
-
-    </div>
-      </div>
 
     </nav>
   </div>
@@ -12528,7 +12598,7 @@ const tourSteps = [
   { sel:'[data-tour="live"]', title:'🟢 LIVE・現在時刻', text:'ヘッダー右側の時刻表示です。緑の点は最新の情報を自動で取り込んでいる（10秒ごとに更新）ことを表します。' },
   { sel:'#siteRefreshBtn', title:'🔄 最新情報に更新', text:'ヘッダー右側の丸い矢印ボタンです。自動更新を待たずに、いますぐ最新の地震・気象情報を取り込みたいときにタップします。', fallbackToTop:true },
   { sel:'[data-tour="menu"]', title:'☰ メニュー（設定）', text:'ヘッダー右側の三本線のボタンがメニューです。タップで開くメニューの2番目のグループが「設定」です。テーマ・フォント・通知・警告音などはこの設定画面で変更でき、設定内の「ヘルプ」からこのチュートリアルもいつでも見直せます。お問い合わせとプライバシーポリシーは「サイト関連」にあります。テーマ・フォント・通知・警告音などはこの設定画面で変更でき、設定内の「ヘルプ」からこのチュートリアルもいつでも見直せます。' },
-  { sel:'[data-tour="menu"]', title:'☰ メニュー（リンク集）', text:'メニューは大きく8つのグループに畳まれています。見出しをタップすると中身が開きます。上から順に、設定・ご利用ガイド・公式アカウント・団体案内・サイト関連・画面モード・外部リンク・各種ツールです。「団体案内」には、長岡京市版サイトへのリンク、組織概要・沿革、活動と目標、スタッフ紹介・アクセス・問い合わせが入っています。見出しの右の数字は、その中に入っている項目の数です。「すべて開く」で一度に全部を表示することもできます。なお熊本地震の情報だけは、すぐ使えるよう畳まずに一番上へ置いています。', fallbackToTop:true },
+  { sel:'[data-tour="menu"]', title:'☰ メニュー（リンク集）', text:'メニューは分野ごとに畳まれています。上から、地震・津波／気象・警報／避難・生活支援／備える／防犯・サイバー／学ぶ・診断／設定・表示／このサイト・公式アカウント／団体案内／公式の情報源です。見出しをタップすると中身が開き、右の数字はその中の項目数です。パソコンでは、ヘッダーの下に並ぶ分野ボタンから直接開くこともできます。熊本地震の情報だけは、すぐ使えるよう一番上に置いています。', fallbackToTop:true },
   { sel:'[data-tour="usage-guide"]', title:'📖 取扱説明書（ご利用ガイド）', text:'メニューの「サイトご利用ガイド」にある「取扱説明書」です。このサイトの全機能の使い方を、ひとつずつ丁寧に解説したガイドブックがサイト内でそのまま開きます。SOSビーコンの使い方、引き継ぎコードの説明、よくある質問まで揃っているので、使い方に迷ったらまずここを開いてください。', onShow:openHamburgerForTour, fallbackToTop:true },
   { sel:'[data-tour="quake-map"]', title:'🌍 グローバル地震マップ', text:'メニューの「各種ツール（地震・被害想定）」にある「グローバル地震マップ」です。1902年から2026年までの世界の地震737件を地図上で確認できます。震度や年代で絞り込めるほか、日本周辺の<b>活断層687本</b>、世界のプレート境界、南海トラフ・千島海溝の<b>想定震源域</b>も重ねて表示できます。お住まいの地域の地下に断層があるか、過去にどんな地震が起きたかを調べてみてください。', onShow:openHamburgerForTour, fallbackToTop:true },
   { sel:'[data-tour="ecs-timer"]', title:'🦵 エコノミークラス症候群 予防タイマー', text:'メニューの「各種ツール（避難生活・支援）」にあります。車中泊や避難所での生活が続くと、足に血のかたまりができて命に関わることがあります。このタイマーは、一定時間ごとに足を動かす合図を出してくれます。避難生活が長引きそうなときに使ってください。', onShow:openHamburgerForTour, fallbackToTop:true },
