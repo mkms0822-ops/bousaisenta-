@@ -5991,6 +5991,57 @@ function udhOpenCat(id){
   setInterval(sync, 2000);
 })();
 </script>
+<style id="ud-home-style">
+/* ===== 2026-12 改修：トップページ（すぐに使う・震度の色） ===== */
+.ud-quick{ background:#FFFFFF; border:1px solid #C9CED6; border-radius:6px; padding:18px 20px 20px; margin:0 0 4px; font-family:var(--user-font); }
+.ud-quick-title{ margin:0 0 12px; font-size:19px; font-weight:700; color:#14171C; letter-spacing:.02em; }
+.ud-quick-grid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+.ud-q{ display:grid; grid-template-columns:28px minmax(0,1fr); grid-template-rows:auto auto; column-gap:10px; align-items:center; min-height:72px; padding:14px 16px; box-sizing:border-box; background:#FFFFFF; border:1px solid #C9CED6; border-radius:6px; color:#14171C; text-decoration:none; font:inherit; text-align:left; cursor:pointer; }
+.ud-q:hover{ background:#EEF3F9; border-color:#0E2E50; }
+.ud-q:focus-visible{ outline:3px solid #0A5BB5; outline-offset:2px; }
+.ud-q svg{ grid-row:1 / span 2; width:26px; height:26px; fill:none; stroke:#0E2E50; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.ud-q-t{ font-size:17px; font-weight:700; color:#0E2E50; line-height:1.35; }
+.ud-q-s{ font-size:13px; color:#4B5361; line-height:1.45; }
+@media (max-width:960px){ .ud-quick-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:420px){ .ud-quick{ padding:14px 12px 14px; } .ud-quick-grid{ gap:8px; } .ud-q{ padding:12px 10px; grid-template-columns:22px minmax(0,1fr); column-gap:8px; min-height:64px; } .ud-q svg{ width:22px; height:22px; } .ud-q-t{ font-size:15px; } .ud-q-s{ font-size:12px; } }
+html:not(.light) .ud-quick, html:not(.light) .ud-q{ background:var(--surface); border-color:var(--border); }
+html:not(.light) .ud-quick-title, html:not(.light) .ud-q-t{ color:var(--text); }
+html:not(.light) .ud-q svg{ stroke:var(--text); }
+html:not(.light) .ud-q-s{ color:var(--muted); }
+/* スマホで注目の地震カードの地名が縦に潰れないように */
+@media (max-width:520px){ .big-dual .big-mag{ font-size:42px; } .big-dual .big-info{ flex:1 1 8.5em; } }
+/* 震度の色（気象庁の震度分布図と同じ系統）。数字は必ず併記 */
+html.light .qshindo-val[data-sh]{ display:inline-flex; align-items:center; justify-content:center; min-width:1.9em; padding:.08em .22em; border-radius:4px; line-height:1.15; background:#E1E6EE; color:#14171C !important; -webkit-text-fill-color:currentColor; text-shadow:none; }
+html.light .shindo-val[data-sh]{ display:inline-flex; align-items:center; justify-content:center; min-width:1.6em; padding:.06em .2em; border-radius:6px; line-height:1.1; background:#E1E6EE; color:#14171C !important; -webkit-text-fill-color:currentColor; text-shadow:none; }
+html.light [data-sh][data-sh="1"]{ background:#F2F2FF !important; color:#14171C !important; box-shadow:inset 0 0 0 1px #8A93A3; }
+html.light [data-sh][data-sh="2"]{ background:#00AAFF !important; color:#14171C !important; }
+html.light [data-sh][data-sh="3"]{ background:#0041FF !important; color:#FFFFFF !important; }
+html.light [data-sh][data-sh="4"]{ background:#FAE696 !important; color:#14171C !important; }
+html.light [data-sh][data-sh="5弱"]{ background:#FFE600 !important; color:#14171C !important; }
+html.light [data-sh][data-sh="5強"]{ background:#FF9900 !important; color:#14171C !important; }
+html.light [data-sh][data-sh="6弱"]{ background:#FF2800 !important; color:#14171C !important; }
+html.light [data-sh][data-sh="6強"]{ background:#A50021 !important; color:#FFFFFF !important; }
+html.light [data-sh][data-sh="7"]{ background:#B40068 !important; color:#FFFFFF !important; }
+html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ background:transparent !important; box-shadow:none; color:#4B5361 !important; }
+</style>
+<script>
+/* 震度の表示に色の目印（data-sh）を付けるだけ。表示内容・データ取得には触れない */
+(function(){
+  var SH = {'1':1,'2':1,'3':1,'4':1,'5弱':1,'5強':1,'6弱':1,'6強':1,'7':1,'--':1};
+  function mark(){
+    try{
+      var els = document.querySelectorAll('.qshindo-val, #bigShindo, #bigTShindo');
+      for(var i=0;i<els.length;i++){
+        var v = (els[i].textContent||'').trim();
+        var k = SH[v] ? v : '--';
+        if(els[i].getAttribute('data-sh') !== k) els[i].setAttribute('data-sh', k);
+      }
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+  setInterval(mark, 2000);
+})();
+</script>
 <button type="button" class="header-reopen-btn" onclick="openHeaderBar()" title="ヘッダーを開く" aria-label="ヘッダーを開く"><span aria-hidden="true">▼</span><span>ヘッダーを開く</span></button>
 <script>
 function closeHeaderBar(){ document.documentElement.classList.add('header-closed'); try{localStorage.setItem('headerClosed','1');}catch(e){} if(window.syncTopbarHeight){ setTimeout(window.syncTopbarHeight,30); setTimeout(window.syncTopbarHeight,360); } }
@@ -7152,6 +7203,96 @@ function toggleBouhan(){
 <!-- ===== MAIN ===== -->
 <main>
 
+  <!-- TSUNAMI BANNER -->
+  <div class="reorder-block reorder-fullwidth" data-block="tsunami" data-zone="top">
+  <div id="tsunamiBanner">
+    <div class="tsunami-header">
+      <div class="tsunami-icon">🌊</div>
+      <div class="tsunami-title-wrap">
+        <div class="tsunami-label">⚠ TSUNAMI WARNING / 津波情報</div>
+        <div class="tsunami-title" id="tsunamiTitle">津波警報発令中</div>
+      </div>
+      <div class="tsunami-level-badge" id="tsunamiLevelBadge">警報</div>
+    </div>
+    <div class="tsunami-body">
+      <div id="tsunamiDesc">沿岸部・低地の方はただちに高台や高い建物の上に避難してください。</div>
+      <div class="tsunami-action" id="tsunamiAction">▶ 今すぐ高台へ避難してください</div>
+      <button class="tsunami-link" type="button" onclick="window.open('https://www.jma.go.jp/bosai/map.html#contents=tsunami','_blank','noopener,noreferrer')">気象庁 津波情報（公式） →</button>
+    </div>
+  </div>
+  </div>
+
+  <!-- 気象警報バナー（気象庁・全国／警報レベル3相当以上で表示） -->
+  <div class="reorder-block reorder-fullwidth" data-block="jmawarn" data-zone="top">
+  <div id="jmaWarningBanner">
+    <!-- レベル別バナー（注意報/警報/危険警報/特別警報）をJSで生成して縦に並べる -->
+  </div>
+  </div>
+
+  <div class="reorder-block reorder-fullwidth" data-block="latest" data-zone="top">
+    <div class="reorder-bar">
+      <span class="reorder-handle" title="ドラッグで移動">⠿ 並び替え（注目地震・今日の最大震度）</span>
+      <span class="reorder-arrows">
+        <button type="button" class="reorder-up" onclick="moveBlock(this,-1)" aria-label="上へ">▲</button>
+        <button type="button" class="reorder-down" onclick="moveBlock(this,1)" aria-label="下へ">▼</button>
+      </span>
+    </div>
+    <div id="latestBig">
+      <div class="big-label"><span class="live-dot"></span>&nbsp; 注目の地震・今日の最大震度</div>
+      <div class="big-dual">
+        <div class="big-card big-card-jp" id="bigCardJp" onclick="openBigDetail('jp')" role="button" tabindex="0">
+          <div class="big-card-region">⚠️ 注目の地震（震度5弱以上）</div>
+          <div class="big-content">
+            <div class="big-mag" id="bigMag">--</div>
+            <div class="big-info">
+              <h2 id="bigName">--</h2>
+              <div class="big-meta">
+                <span id="bigTime">--</span>
+                <span id="bigDepth">--</span>
+              </div>
+            </div>
+            <div class="big-shindo">
+              <div class="shindo-label">最大震度</div>
+              <div class="shindo-val" id="bigShindo">--</div>
+            </div>
+          </div>
+          <div class="big-card-tap">▶ タップで詳細</div>
+        </div>
+        <div class="big-card big-card-today" id="bigCardToday" onclick="openBigDetail('today')" role="button" tabindex="0">
+          <div class="big-card-region">🗾 今日の最大震度</div>
+          <div class="big-content">
+            <div class="big-mag" id="bigTMag">--</div>
+            <div class="big-info">
+              <h2 id="bigTName">--</h2>
+              <div class="big-meta">
+                <span id="bigTTime">--</span>
+                <span id="bigTDepth">--</span>
+              </div>
+            </div>
+            <div class="big-shindo">
+              <div class="shindo-label">最大震度</div>
+              <div class="shindo-val" id="bigTShindo">--</div>
+            </div>
+          </div>
+          <div class="big-card-tap">▶ タップで詳細</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- すぐに使う（2026-12 改修で追加。既存の機能を呼び出すだけ） -->
+  <div class="reorder-block reorder-fullwidth" data-block="quick" data-zone="top">
+  <section class="ud-quick" aria-labelledby="udQuickTitle">
+    <h2 class="ud-quick-title" id="udQuickTitle">すぐに使う</h2>
+    <div class="ud-quick-grid">
+      <button type="button" class="ud-q" onclick="openNear()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="ud-q-t">避難所を探す</span><span class="ud-q-s">近くの避難所・施設を地図で</span></button>
+      <a class="ud-q" href="https://mkms0822-ops.github.io/saigaidengonban/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="ud-q-t">災害用伝言板</span><span class="ud-q-s">安否を登録・確認する</span></a>
+      <a class="ud-q" href="Manual.html" onclick="return openEmgManual(event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span class="ud-q-t">緊急対応マニュアル</span><span class="ud-q-s">地震・火災・救急の手順</span></a>
+      <button type="button" class="ud-q" onclick="openKyusui()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span class="ud-q-t">給水・断水情報</span><span class="ud-q-s">熊本の各自治体の案内</span></button>
+    </div>
+  </section>
+  </div>
+
   <div class="reorder-block reorder-fullwidth" data-block="stats" data-zone="top">
   <div class="stats-row" id="statsRow" data-tour="stats">
     <div class="stat-box b1 anim-ready anim-up anim-delay-1">
@@ -7206,8 +7347,29 @@ function toggleBouhan(){
     </div>
   </div>
 
+  <!-- MAIN COLUMN -->
+  <div class="main-col">
+
+    <div class="reorder-block" data-block="quake" data-zone="main">
+      <div class="reorder-bar">
+        <span class="reorder-handle" title="ドラッグで移動">⠿ 並び替え</span>
+        <span class="reorder-arrows">
+          <button type="button" class="reorder-up" onclick="moveBlock(this,-1)" aria-label="上へ">▲</button>
+          <button type="button" class="reorder-down" onclick="moveBlock(this,1)" aria-label="下へ">▼</button>
+        </span>
+      </div>
+      <div id="section-quake" class="section-head anim-ready anim-left">// 最新地震リスト（本日の有感地震すべて＋直近分で最低20件・自動更新）</div>
+      <div id="quakeList" class="quake-list anim-ready anim-up">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <div>気象庁データを取得中...</div>
+          <div style="font-size:11px;margin-top:8px;color:var(--muted);">接続に時間がかかる場合は自動で再試行します</div>
+        </div>
+      </div>
+    </div>
+
   <!-- HEAT INDEX (熱中症 暑さ指数 WBGT) -->
-  <div class="reorder-block reorder-fullwidth" data-block="heat" data-zone="top">
+  <div class="reorder-block reorder-fullwidth" data-block="heat" data-zone="main">
     <div class="reorder-bar">
       <span class="reorder-handle" title="ドラッグで移動">⠿ 並び替え（暑さ指数）</span>
       <span class="reorder-arrows">
@@ -7272,7 +7434,7 @@ function toggleBouhan(){
   </div>
 
   <!-- SPACE WEATHER (宇宙天気) -->
-  <div class="reorder-block reorder-fullwidth" data-block="spaceweather" data-zone="top">
+  <div class="reorder-block reorder-fullwidth" data-block="spaceweather" data-zone="main">
     <div class="reorder-bar">
       <span class="reorder-handle" title="ドラッグで移動">⠿ 並び替え（宇宙天気）</span>
       <span class="reorder-arrows">
@@ -7308,104 +7470,6 @@ function toggleBouhan(){
       </a>
     </div>
   </div>
-
-  <div class="reorder-block reorder-fullwidth" data-block="latest" data-zone="top">
-    <div class="reorder-bar">
-      <span class="reorder-handle" title="ドラッグで移動">⠿ 並び替え（注目地震・今日の最大震度）</span>
-      <span class="reorder-arrows">
-        <button type="button" class="reorder-up" onclick="moveBlock(this,-1)" aria-label="上へ">▲</button>
-        <button type="button" class="reorder-down" onclick="moveBlock(this,1)" aria-label="下へ">▼</button>
-      </span>
-    </div>
-    <div id="latestBig">
-      <div class="big-label"><span class="live-dot"></span>&nbsp; 注目の地震・今日の最大震度</div>
-      <div class="big-dual">
-        <div class="big-card big-card-jp" id="bigCardJp" onclick="openBigDetail('jp')" role="button" tabindex="0">
-          <div class="big-card-region">⚠️ 注目の地震（震度5弱以上）</div>
-          <div class="big-content">
-            <div class="big-mag" id="bigMag">--</div>
-            <div class="big-info">
-              <h2 id="bigName">--</h2>
-              <div class="big-meta">
-                <span id="bigTime">--</span>
-                <span id="bigDepth">--</span>
-              </div>
-            </div>
-            <div class="big-shindo">
-              <div class="shindo-label">最大震度</div>
-              <div class="shindo-val" id="bigShindo">--</div>
-            </div>
-          </div>
-          <div class="big-card-tap">▶ タップで詳細</div>
-        </div>
-        <div class="big-card big-card-today" id="bigCardToday" onclick="openBigDetail('today')" role="button" tabindex="0">
-          <div class="big-card-region">🗾 今日の最大震度</div>
-          <div class="big-content">
-            <div class="big-mag" id="bigTMag">--</div>
-            <div class="big-info">
-              <h2 id="bigTName">--</h2>
-              <div class="big-meta">
-                <span id="bigTTime">--</span>
-                <span id="bigTDepth">--</span>
-              </div>
-            </div>
-            <div class="big-shindo">
-              <div class="shindo-label">最大震度</div>
-              <div class="shindo-val" id="bigTShindo">--</div>
-            </div>
-          </div>
-          <div class="big-card-tap">▶ タップで詳細</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TSUNAMI BANNER -->
-  <div class="reorder-block reorder-fullwidth" data-block="tsunami" data-zone="top">
-  <div id="tsunamiBanner">
-    <div class="tsunami-header">
-      <div class="tsunami-icon">🌊</div>
-      <div class="tsunami-title-wrap">
-        <div class="tsunami-label">⚠ TSUNAMI WARNING / 津波情報</div>
-        <div class="tsunami-title" id="tsunamiTitle">津波警報発令中</div>
-      </div>
-      <div class="tsunami-level-badge" id="tsunamiLevelBadge">警報</div>
-    </div>
-    <div class="tsunami-body">
-      <div id="tsunamiDesc">沿岸部・低地の方はただちに高台や高い建物の上に避難してください。</div>
-      <div class="tsunami-action" id="tsunamiAction">▶ 今すぐ高台へ避難してください</div>
-      <button class="tsunami-link" type="button" onclick="window.open('https://www.jma.go.jp/bosai/map.html#contents=tsunami','_blank','noopener,noreferrer')">気象庁 津波情報（公式） →</button>
-    </div>
-  </div>
-  </div>
-
-  <!-- 気象警報バナー（気象庁・全国／警報レベル3相当以上で表示） -->
-  <div class="reorder-block reorder-fullwidth" data-block="jmawarn" data-zone="top">
-  <div id="jmaWarningBanner">
-    <!-- レベル別バナー（注意報/警報/危険警報/特別警報）をJSで生成して縦に並べる -->
-  </div>
-  </div>
-
-  <!-- MAIN COLUMN -->
-  <div class="main-col">
-
-    <div class="reorder-block" data-block="quake" data-zone="main">
-      <div class="reorder-bar">
-        <span class="reorder-handle" title="ドラッグで移動">⠿ 並び替え</span>
-        <span class="reorder-arrows">
-          <button type="button" class="reorder-up" onclick="moveBlock(this,-1)" aria-label="上へ">▲</button>
-          <button type="button" class="reorder-down" onclick="moveBlock(this,1)" aria-label="下へ">▼</button>
-        </span>
-      </div>
-      <div id="section-quake" class="section-head anim-ready anim-left">// 最新地震リスト（本日の有感地震すべて＋直近分で最低20件・自動更新）</div>
-      <div id="quakeList" class="quake-list anim-ready anim-up">
-        <div class="loading">
-          <div class="loading-spinner"></div>
-          <div>気象庁データを取得中...</div>
-          <div style="font-size:11px;margin-top:8px;color:var(--muted);">接続に時間がかかる場合は自動で再試行します</div>
-        </div>
-      </div>
-    </div>
 
     <div class="reorder-block" data-block="novel" data-zone="main">
       <div class="reorder-bar">
@@ -18698,6 +18762,7 @@ document.addEventListener('keydown', function(e){
     heat:    { emoji:'🌡️', name:'熱中症 暑さ指数', sub:'WBGT・都道府県別（夏期）' },
     spaceweather: { emoji:'🛰️', name:'宇宙天気',  sub:'NICT 太陽フレア・地磁気など' },
     latest:  { emoji:'🎯', name:'注目の地震',     sub:'最新の注目地震' },
+    quick:   { emoji:'⚡', name:'すぐに使う',     sub:'避難所・伝言板・マニュアル・給水' },
     tsunami: { emoji:'🌊', name:'津波バナー',     sub:'発令時のみ表示' },
     jmawarn: { emoji:'⚠️', name:'気象警報バナー', sub:'発令時のみ表示' },
     quake:   { emoji:'📋', name:'地震リスト',     sub:'最新地震一覧' },
