@@ -5778,49 +5778,179 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
 </div>
 
 <!-- ===== HEADER ===== -->
-<header id="section-top">
-  <button type="button" class="header-close-btn" onclick="closeHeaderBar()" title="ヘッダーを閉じる" aria-label="ヘッダーを閉じる"><span aria-hidden="true">✕</span><span class="hc-l"><span class="hc-w">ヘッダーを</span>閉じる</span></button>
-  <div class="plate-nav" data-tour="logo">
-    <div class="plate-item">
-    <a class="dwa-plate dwa-plate-emg" data-tour="emg-plate" href="Manual.html" onclick="return openEmgManual(event)" title="緊急対応マニュアル">
-      <img class="dwa-plate-img" src="dwa-plate-manual-v2.webp" alt="緊急対応" />
-      <span class="dwa-light dwa-light-red"></span>
-      <span class="dwa-light dwa-light-amber"></span>
-      <span class="dwa-light dwa-light-green"></span>
-      <span class="dwa-plate-label">緊急対応</span>
-    </a>
-      <div class="plate-desc">
-        <div class="pd-title">緊急対応マニュアル<span class="pd-tag emg">EMERGENCY</span></div>
-        <div class="pd-sub">地震・火災・救急・台風・防犯<br>― いざという時の手順をタップで確認</div>
+<header id="section-top" class="udh">
+  <div class="udh-bar">
+    <div class="udh-brand">
+      <svg class="udh-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="6" fill="#FFFFFF"/><path d="M10 26 L24 13 L38 26" fill="none" stroke="#0E2E50" stroke-width="4.5" stroke-linejoin="round"/><rect x="10" y="32" width="28" height="4.5" fill="#B4410A"/></svg>
+      <span class="udh-name"><span class="udh-ja">防災情報センター</span><span class="udh-en" lang="en">DWA DISASTER PREVENTION CENTER</span></span>
+    </div>
+    <div class="udh-status" aria-label="いまの状況">
+      <button type="button" class="udh-cell" onclick="openBigDetail('today')" title="今日の最大震度の詳細">
+        <span class="udh-sh" id="udhTodaySh" data-sh="--">--</span>
+        <span class="udh-tx"><span class="udh-cap">今日の最大震度</span><b id="udhTodayName">--</b></span>
+      </button>
+      <button type="button" class="udh-cell" onclick="openBigDetail('jp')" title="注目の地震（震度5弱以上）の詳細">
+        <span class="udh-sh" id="udhJpSh" data-sh="--">--</span>
+        <span class="udh-tx"><span class="udh-cap">注目の地震<span class="udh-w">（震度5弱以上）</span></span><b id="udhJpName">--</b></span>
+      </button>
+      <div class="udh-cell udh-cell-ts">
+        <span class="udh-tx"><span class="udh-cap">津波</span><b id="udhTsunami">発表なし</b></span>
       </div>
     </div>
-    <div class="plate-item plate-item-map">
-    <button type="button" class="dwa-plate dwa-plate-map" data-tour="diag-plate" onclick="openShindanModal();" title="被害想定診断ツール">
-      <img class="dwa-plate-img" src="dwa-plate-diagnosis-v2.webp" alt="被害想定診断ツール" />
-      <span class="dwa-plate-label">被害想定</span>
-    </button>
-      <div class="plate-desc">
-        <div class="pd-title">DWA 地震リスク・被害想定 診断ツール<span class="pd-tag dia">DIAGNOSIS</span></div>
-        <div class="pd-sub">都道府県を選ぶだけ<br>― 活断層マップ・発生確率・死者数・経済損失を即表示</div>
-      </div>
-    </div>
-    <div class="header-btn-stack">
+    <div class="header-btn-stack udh-sos">
       <button type="button" id="sosHeaderBtn" data-tour="sos" onclick="sosOpenPanel()" title="緊急SOSビーコン" aria-label="緊急SOSビーコン"><span class="sos-btn-main">SOS</span><span class="sos-btn-sub">ビーコン</span></button>
-      <button type="button" id="tempMapHeaderBtn" data-tour="tempmap" onclick="openTempMapModal()" title="全国最高気温予測マップ" aria-label="最高気温予測"><span class="tmap-btn-main">🌡️</span><span class="tmap-btn-sub">最高気温</span></button>
+    </div>
+    <div class="hp-header udh-tools" aria-label="現在時刻・更新・メニュー">
+      <span class="udh-live"><span class="hp-dot" aria-hidden="true"></span><span class="hp-clock" id="clock" data-tour="live">--:--:--</span></span>
+      <button type="button" class="udh-ibtn" id="siteRefreshBtn" onclick="refreshAllData()" title="最新情報に更新" aria-label="最新情報に更新"><svg class="udh-ic udh-ref-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+      <button type="button" class="udh-ibtn udh-menu hp-ham" data-tour="menu" onclick="openHamburger()" title="メニュー" aria-label="メニュー"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="udh-ml">メニュー</span></button>
     </div>
   </div>
-  <div class="header-status hp-wrap">
-    <div class="hp-header" aria-label="DWAヘッダー">
-      <img class="hp-bg" src="dwa-header-panel-v2.webp" alt="">
-      <div class="hp-dot"></div>
-      <div class="hp-clock" id="clock" data-tour="live">--:--:--</div>
-      <div class="hp-refresh" id="siteRefreshBtn" onclick="refreshAllData()" role="button" tabindex="0" title="最新情報に更新" aria-label="最新情報に更新">
-        <img class="hp-refresh-spin" src="reload-icon.png" alt="" aria-hidden="true">
-      </div>
-      <div class="hp-ham" data-tour="menu" onclick="openHamburger()" role="button" tabindex="0" title="メニュー" aria-label="メニュー"></div>
-    </div>
+  <div class="udh-sub" data-tour="logo">
+    <a class="udh-chip" data-tour="emg-plate" href="Manual.html" onclick="return openEmgManual(event)" title="緊急対応マニュアル"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg><span>緊急対応<span class="udh-w">マニュアル</span></span></a>
+    <button type="button" class="udh-chip" data-tour="diag-plate" onclick="openShindanModal();" title="被害想定診断ツール"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg><span>被害想定<span class="udh-w">診断</span></span></button>
+    <button type="button" class="udh-chip" id="tempMapHeaderBtn" data-tour="tempmap" onclick="openTempMapModal()" title="全国最高気温予測マップ" aria-label="最高気温予測"><svg class="udh-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></svg><span>最高気温<span class="udh-w">予測</span></span></button>
+    <button type="button" class="header-close-btn udh-chip" onclick="closeHeaderBar()" title="ヘッダーを閉じる" aria-label="ヘッダーを閉じる"><span aria-hidden="true">✕</span><span class="hc-l"><span class="hc-w">ヘッダーを</span>閉じる</span></button>
   </div>
 </header>
+<style id="ud-header-style">
+/* ===== 2026-12 改修：新ヘッダー（紺の帯・状況表示・時刻・SOS） ===== */
+#section-top.udh{ display:block; padding:0; min-height:0; height:auto; background:#0E2E50; color:#FFFFFF; border-bottom:0; backdrop-filter:none; font-family:var(--user-font); font-weight:400; }
+html.split-open #section-top.udh{ height:auto; padding:0; }
+#section-top .udh-bar{ max-width:1280px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:20px; }
+#section-top .udh-brand{ order:1; display:flex; align-items:center; gap:12px; flex:none; min-width:0; }
+#section-top .udh-mark{ width:44px; height:44px; flex:none; }
+#section-top .udh-name{ display:flex; flex-direction:column; line-height:1.25; }
+#section-top .udh-ja{ font-size:23px; font-weight:700; letter-spacing:.04em; white-space:nowrap; }
+#section-top .udh-en{ font-size:10.5px; color:#C7D3E3; letter-spacing:.12em; white-space:nowrap; }
+#section-top .udh-status{ order:2; flex:1 1 auto; min-width:0; display:flex; border-left:1px solid #3A5677; }
+#section-top .udh-cell{ display:flex; align-items:center; gap:10px; min-width:0; padding:4px 16px; margin:0; background:none; border:0; border-right:1px solid #3A5677; color:#FFFFFF; font:inherit; text-align:left; cursor:pointer; min-height:48px; }
+#section-top .udh-cell:hover{ background:rgba(255,255,255,.08); }
+#section-top .udh-cell-ts{ cursor:default; border-right:0; }
+#section-top .udh-cell-ts:hover{ background:none; }
+#section-top .udh-tx{ display:flex; flex-direction:column; min-width:0; line-height:1.35; overflow:hidden; }
+#section-top .udh-cap{ overflow:hidden; text-overflow:ellipsis; }
+#section-top .udh-en, #section-top .udh-cap .udh-w{ display:none; }
+@media (min-width:1500px){ #section-top .udh-bar{ max-width:1440px; } #section-top .udh-sub{ padding-left:max(24px, calc((100% - 1440px)/2 + 24px)); padding-right:max(24px, calc((100% - 1440px)/2 + 24px)); } }
+@media (max-width:1599px){ #section-top .udh-w{ display:none; } #section-top .hp-clock{ font-size:20px; } #section-top #sosHeaderBtn .sos-btn-sub{ display:none; } #section-top .udh-bar{ gap:16px; } #section-top .udh-cell{ padding:4px 12px; } #section-top .udh-ja{ font-size:21px; } }
+@media (max-width:768px){ html.scale-lg #section-top .udh-live{ display:none; } }
+#section-top .udh-cap{ font-size:12px; color:#C7D3E3; white-space:nowrap; }
+#section-top .udh-tx b{ font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px; }
+#section-top .udh-sh{ flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:40px; height:40px; padding:0 4px; box-sizing:border-box; border-radius:4px; font-weight:700; font-size:18px; line-height:1; background:#3A5677; color:#FFFFFF; font-family:var(--user-font); }
+#section-top .udh-sh[data-sh="1"]{ background:#F2F2FF; color:#14171C; }
+#section-top .udh-sh[data-sh="2"]{ background:#00AAFF; color:#14171C; }
+#section-top .udh-sh[data-sh="3"]{ background:#0041FF; color:#FFFFFF; box-shadow:inset 0 0 0 2px #FFFFFF; }
+#section-top .udh-sh[data-sh="4"]{ background:#FAE696; color:#14171C; }
+#section-top .udh-sh[data-sh="5弱"]{ background:#FFE600; color:#14171C; font-size:15px; }
+#section-top .udh-sh[data-sh="5強"]{ background:#FF9900; color:#14171C; font-size:15px; }
+#section-top .udh-sh[data-sh="6弱"]{ background:#FF2800; color:#14171C; font-size:15px; }
+#section-top .udh-sh[data-sh="6強"]{ background:#A50021; color:#FFFFFF; font-size:15px; box-shadow:inset 0 0 0 2px #FFFFFF; }
+#section-top .udh-sh[data-sh="7"]{ background:#B40068; color:#FFFFFF; box-shadow:inset 0 0 0 2px #FFFFFF; }
+#section-top .udh-ts-on{ background:#FF2800; color:#14171C; padding:0 8px; border-radius:3px; }
+#section-top .udh-ts-major{ background:#AA00AA; color:#FFFFFF; padding:0 8px; border-radius:3px; }
+#section-top .udh-tools{ order:3; position:static; height:auto; width:auto; min-width:0; aspect-ratio:auto; flex:none; display:flex; align-items:center; gap:6px; }
+#section-top .udh-live{ display:flex; align-items:center; gap:8px; margin-right:4px; }
+#section-top .hp-dot{ position:static; width:10px; height:10px; border-radius:50%; background:#3FD07A; box-shadow:none; animation:none; transform:none; flex:none; }
+#section-top .hp-clock{ position:static; transform:none; font-family:var(--user-font); font-weight:700; font-size:26px; color:#FFFFFF; text-shadow:none; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+#section-top .udh-ibtn{ position:static; width:auto; height:48px; min-width:48px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:transparent; border:1px solid #5B7699; border-radius:6px; color:#FFFFFF; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+#section-top .udh-ibtn:hover{ background:rgba(255,255,255,.1); }
+#section-top .udh-ic{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+#section-top #siteRefreshBtn.spinning .udh-ref-ic{ animation:hpRefreshSpin .8s linear infinite; }
+#section-top .udh-sos{ order:4; display:flex; flex-direction:row; margin:0; gap:0; flex:none; }
+#section-top #sosHeaderBtn{ margin:0; width:auto; min-width:0; height:48px; padding:0 16px; flex-direction:row; gap:6px; border-radius:6px; border:2px solid #FFFFFF; background:#C8102E; color:#FFFFFF; box-shadow:none; animation:none; line-height:1; }
+#section-top #sosHeaderBtn .sos-btn-main{ font-size:18px; font-weight:700; letter-spacing:.06em; }
+#section-top #sosHeaderBtn .sos-btn-sub{ font-size:12px; letter-spacing:0; opacity:1; font-weight:400; }
+#section-top #sosHeaderBtn:hover{ background:#A50D25; }
+#section-top .udh-sub{ background:#0A2240; border-top:1px solid #23466E; }
+#section-top .udh-sub{ display:flex; align-items:center; gap:8px; padding:6px max(24px, calc((100% - 1280px)/2 + 24px)); flex-wrap:wrap; }
+#section-top .udh-chip{ display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; margin:0; background:transparent; border:1px solid #5B7699; border-radius:4px; color:#FFFFFF; font:inherit; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; position:static; height:auto; width:auto; box-shadow:none; animation:none; flex-direction:row; }
+#section-top .udh-chip:hover{ background:rgba(255,255,255,.1); }
+#section-top .udh-chip .udh-ic{ width:18px; height:18px; }
+#section-top #tempMapHeaderBtn{ width:auto; height:auto; min-height:36px; padding:0 12px; border:1px solid #5B7699; border-radius:4px; background:transparent; box-shadow:none; animation:none; }
+#section-top .header-close-btn{ position:relative; top:auto; right:auto; margin-left:auto; background:transparent; border:1px solid #5B7699; color:#FFFFFF; box-shadow:none; font-size:14px; height:auto; min-height:36px; border-radius:4px; }
+#section-top .header-close-btn:hover{ background:rgba(255,255,255,.1); }
+#section-top button:focus-visible, #section-top a:focus-visible{ outline:3px solid #FFD600; outline-offset:2px; }
+#section-top .udh-cell{ flex:1 1 0; }
+#section-top .udh-cell-ts{ flex:none; }
+@media (max-width:1399px){ #section-top .udh-ml{ display:none; } }
+@media (max-width:1180px){
+  #section-top .udh-en{ display:none; }
+  #section-top .udh-cell-ts{ display:none; }
+  #section-top .udh-cell:nth-child(2){ border-right:0; }
+}
+@media (max-width:960px){
+  #section-top .udh-bar{ flex-wrap:wrap; gap:10px 12px; padding:10px 16px; }
+  #section-top .udh-brand{ flex:1 1 auto; }
+  #section-top .udh-status{ order:5; flex:1 1 100%; border-left:0; border-top:1px solid #3A5677; padding-top:8px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); }
+  #section-top .udh-cell-ts{ display:flex; }
+  #section-top .udh-cell:nth-child(2){ border-right:1px solid #3A5677; }
+  #section-top .udh-cell{ padding:2px 10px; gap:8px; min-height:44px; }
+  #section-top .udh-cell:first-child{ padding-left:0; }
+  #section-top .udh-tx b{ max-width:none; }
+  #section-top .udh-w{ display:none; }
+  #section-top .udh-sub{ padding:6px 16px; }
+}
+@media (max-width:768px){
+  #section-top .udh-bar{ padding:8px 10px; gap:8px 6px; }
+  #section-top .udh-mark{ width:34px; height:34px; }
+  #section-top .udh-brand{ gap:8px; }
+  #section-top .udh-ja{ font-size:17px; letter-spacing:.02em; }
+  #section-top .hp-clock{ font-size:15px; }
+  #section-top .udh-live{ gap:5px; margin-right:0; }
+  #section-top .hp-dot{ width:8px; height:8px; }
+  #section-top .udh-ibtn{ height:44px; min-width:40px; padding:0 8px; }
+  #section-top .udh-tools{ order:3; gap:4px; }
+  #section-top .udh-sos{ order:2; }
+  #section-top #sosHeaderBtn{ height:44px; padding:0 10px; }
+  #section-top #sosHeaderBtn .sos-btn-sub{ display:none; }
+  #section-top .udh-cell{ padding:2px 6px; gap:6px; }
+  #section-top .udh-sh{ min-width:32px; height:32px; font-size:16px; }
+  #section-top .udh-sh[data-sh$="弱"], #section-top .udh-sh[data-sh$="強"]{ font-size:13px; }
+  #section-top .udh-cap{ font-size:11px; }
+  #section-top .udh-tx b{ font-size:13px; }
+  #section-top .udh-sub{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; padding:6px 10px; }
+  #section-top .udh-chip{ justify-content:center; padding:0 4px; font-size:13px; gap:4px; min-height:40px; }
+  #section-top .udh-chip .udh-ic{ width:16px; height:16px; }
+  #section-top .header-close-btn{ margin-left:0; }
+  #section-top .header-close-btn .hc-w{ display:none; }
+}
+@media (max-width:480px){
+  #section-top .udh-ja{ white-space:normal; width:4.05em; font-size:15px; line-height:1.15; letter-spacing:0; }
+  #section-top .udh-chip .udh-ic{ display:none; }
+}
+@media (max-width:359px){
+  #section-top .udh-live{ display:none; }
+  #section-top .udh-mark{ width:30px; height:30px; }
+  #section-top .udh-cap{ font-size:10.5px; }
+}
+@media (prefers-reduced-motion:reduce){ #section-top #siteRefreshBtn.spinning .udh-ref-ic{ animation:none; } }
+</style>
+<script>
+/* ===== 新ヘッダーの状況表示：既存の地震カード・津波帯の表示内容を読み取って写すだけ（API・GASには触れない） ===== */
+(function(){
+  function txt(id){ var e=document.getElementById(id); return e ? (e.textContent||'').trim() : ''; }
+  function setSh(id, v){ var e=document.getElementById(id); if(!e) return; v = v && v !== '--' ? v : '--'; if(e.textContent!==v){ e.textContent=v; e.setAttribute('data-sh', v); e.setAttribute('aria-label', v==='--' ? '震度の情報なし' : '震度'+v); } }
+  function setTx(id, v){ var e=document.getElementById(id); if(e && e.textContent!==v) e.textContent=v; }
+  function sync(){
+    try{
+      setSh('udhTodaySh', txt('bigTShindo'));
+      var tn = txt('bigTName'); setTx('udhTodayName', (tn && tn!=='--') ? (tn.indexOf('ありません')>=0 ? '有感地震なし' : tn) : '取得中');
+      setSh('udhJpSh', txt('bigShindo'));
+      var jn = txt('bigName'); setTx('udhJpName', (jn && jn!=='--' && jn.indexOf('ありません')<0) ? jn : 'なし');
+      var tb = document.getElementById('tsunamiBanner'), te = document.getElementById('udhTsunami');
+      if(te){
+        var on = tb && tb.classList.contains('active');
+        var label = on ? (txt('tsunamiLevelBadge') || '発表中') : '発表なし';
+        var cls = on ? (tb.classList.contains('warn-major') ? 'udh-ts-major' : 'udh-ts-on') : '';
+        if(te.textContent!==label) te.textContent = label;
+        if(te.className!==cls) te.className = cls;
+      }
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+  setInterval(sync, 2000);
+})();
+</script>
 <button type="button" class="header-reopen-btn" onclick="openHeaderBar()" title="ヘッダーを開く" aria-label="ヘッダーを開く"><span aria-hidden="true">▼</span><span>ヘッダーを開く</span></button>
 <script>
 function closeHeaderBar(){ document.documentElement.classList.add('header-closed'); try{localStorage.setItem('headerClosed','1');}catch(e){} if(window.syncTopbarHeight){ setTimeout(window.syncTopbarHeight,30); setTimeout(window.syncTopbarHeight,360); } }
@@ -12390,14 +12520,14 @@ function markTutorialSeen(){
   } catch(e){}
 }
 const tourSteps = [
-  { sel:'.hp-header', title:'防災情報センターへようこそ', text:'地震速報をリアルタイムで表示する防災情報サイトです。ヘッダー右のこの機器パネルに、LIVE表示・現在時刻・更新ボタン・メニューがまとまっています。主な使い方を簡単にご案内します。' },
-  { sel:'[data-tour="emg-plate"]', title:'🚨 緊急対応マニュアル', text:'ヘッダーの「緊急対応」プレートです。タップすると、サイトを離れずにその場で緊急対応マニュアルが全画面表示されます。地震・火災・救急・台風・防犯など、いざという時の対応手順を状況を選ぶだけで確認でき、「✕ 閉じる」で元の画面にそのまま戻れます。', fallbackToTop:true },
+  { sel:'.hp-header', title:'防災情報センターへようこそ', text:'地震速報をリアルタイムで表示する防災情報サイトです。ヘッダー右側に、現在時刻・更新ボタン・メニューがまとまっています。主な使い方を簡単にご案内します。' },
+  { sel:'[data-tour="emg-plate"]', title:'🚨 緊急対応マニュアル', text:'ヘッダー下段の「緊急対応マニュアル」ボタンです。タップすると、サイトを離れずにその場で緊急対応マニュアルが全画面表示されます。', fallbackToTop:true },
   { sel:'[data-tour="diag-plate"]', title:'🗾 被害想定診断ツール', text:'「被害想定診断ツール」ボタンです。都道府県を選ぶだけで、活断層マップ・地震の発生確率・想定される死者数や経済損失などを即座に確認できます。お住まいの地域のリスクをチェックしてみましょう。', fallbackToTop:true },
   { sel:'#sosHeaderBtn', title:'🆘 緊急SOSビーコン', text:'ヘッダーの赤い「SOS」ボタンです。通信が無くても使える「音・光ビーコン」（画面をSOS信号で点滅させ、大音量アラームで居場所を知らせる）と、救急車式の連続サイレンが使えます。119・110へのワンタップ発信も可能です。パネル上部の「📲 アプリとして入れる」から、SOSビーコンだけをホーム画面にインストールすることもできます。', fallbackToTop:true },
-  { sel:'[data-tour="tempmap"]', title:'🌡️ 全国 最高気温予測マップ', text:'SOSボタンの下にある「最高気温」ボタンです。タップすると全国の最高気温予測マップが開き、今日どこがどれくらい暑くなるかをひと目で確認できます。猛暑日や熱中症警戒アラートが出る日は、外出や運動の計画を立てる前にチェックしてみてください。', fallbackToTop:true },
-  { sel:'[data-tour="live"]', title:'🟢 LIVE・現在時刻', text:'ヘッダー右の機器パネルです。赤いランプが点滅していれば「LIVE（リアルタイム配信中）」を表し、その下の窓に現在時刻が表示されます。地震データは自動で更新され続けます。' },
-  { sel:'#siteRefreshBtn', title:'🔄 最新情報に更新', text:'パネル内の丸い矢印ボタンです。自動更新を待たずに、いますぐ最新の地震・気象情報を取り込みたいときにタップします。表示が古いと感じたらここを押してください。', fallbackToTop:true },
-  { sel:'[data-tour="menu"]', title:'☰ メニュー（設定）', text:'パネル右側の三本線アイコンがメニューボタンです。タップで開くメニューの2番目のグループが「設定」です。テーマ・フォント・通知・警告音などはこの設定画面で変更でき、設定内の「ヘルプ」からこのチュートリアルもいつでも見直せます。お問い合わせとプライバシーポリシーは「サイト関連」にあります。テーマ・フォント・通知・警告音などはこの設定画面で変更でき、設定内の「ヘルプ」からこのチュートリアルもいつでも見直せます。' },
+  { sel:'[data-tour="tempmap"]', title:'🌡️ 全国 最高気温予測マップ', text:'ヘッダー下段の「最高気温」ボタンです。タップすると全国の最高気温予測マップが開き、今日どこがどれくらい暑くなるかを確認できます。', fallbackToTop:true },
+  { sel:'[data-tour="live"]', title:'🟢 LIVE・現在時刻', text:'ヘッダー右側の時刻表示です。緑の点は最新の情報を自動で取り込んでいる（10秒ごとに更新）ことを表します。' },
+  { sel:'#siteRefreshBtn', title:'🔄 最新情報に更新', text:'ヘッダー右側の丸い矢印ボタンです。自動更新を待たずに、いますぐ最新の地震・気象情報を取り込みたいときにタップします。', fallbackToTop:true },
+  { sel:'[data-tour="menu"]', title:'☰ メニュー（設定）', text:'ヘッダー右側の三本線のボタンがメニューです。タップで開くメニューの2番目のグループが「設定」です。テーマ・フォント・通知・警告音などはこの設定画面で変更でき、設定内の「ヘルプ」からこのチュートリアルもいつでも見直せます。お問い合わせとプライバシーポリシーは「サイト関連」にあります。テーマ・フォント・通知・警告音などはこの設定画面で変更でき、設定内の「ヘルプ」からこのチュートリアルもいつでも見直せます。' },
   { sel:'[data-tour="menu"]', title:'☰ メニュー（リンク集）', text:'メニューは大きく8つのグループに畳まれています。見出しをタップすると中身が開きます。上から順に、設定・ご利用ガイド・公式アカウント・団体案内・サイト関連・画面モード・外部リンク・各種ツールです。「団体案内」には、長岡京市版サイトへのリンク、組織概要・沿革、活動と目標、スタッフ紹介・アクセス・問い合わせが入っています。見出しの右の数字は、その中に入っている項目の数です。「すべて開く」で一度に全部を表示することもできます。なお熊本地震の情報だけは、すぐ使えるよう畳まずに一番上へ置いています。', fallbackToTop:true },
   { sel:'[data-tour="usage-guide"]', title:'📖 取扱説明書（ご利用ガイド）', text:'メニューの「サイトご利用ガイド」にある「取扱説明書」です。このサイトの全機能の使い方を、ひとつずつ丁寧に解説したガイドブックがサイト内でそのまま開きます。SOSビーコンの使い方、引き継ぎコードの説明、よくある質問まで揃っているので、使い方に迷ったらまずここを開いてください。', onShow:openHamburgerForTour, fallbackToTop:true },
   { sel:'[data-tour="quake-map"]', title:'🌍 グローバル地震マップ', text:'メニューの「各種ツール（地震・被害想定）」にある「グローバル地震マップ」です。1902年から2026年までの世界の地震737件を地図上で確認できます。震度や年代で絞り込めるほか、日本周辺の<b>活断層687本</b>、世界のプレート境界、南海トラフ・千島海溝の<b>想定震源域</b>も重ねて表示できます。お住まいの地域の地下に断層があるか、過去にどんな地震が起きたかを調べてみてください。', onShow:openHamburgerForTour, fallbackToTop:true },
