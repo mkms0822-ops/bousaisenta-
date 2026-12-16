@@ -1,11 +1,31 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
 <base href="../../">
 <script>window.__sosMode = 'fall';</script>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#004d40">
+<script>
+/* インストール確認（beforeinstallprompt）はページ下部のスクリプトより先に来ることがあるため、最初に受け取る */
+window.__sosBipFired = false;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  window.__sosDeferredPrompt = e;
+  window.__sosBipFired = true;
+});
+window.addEventListener('appinstalled', function () {
+  window.__sosDeferredPrompt = null;
+  window.__sosAppInstalled = true;
+});
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  try {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+      try { var _u = reg.update(); if (_u && _u.catch) _u.catch(function () {}); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+}
+</script>
 <script>
 /* ============================================================
    アドレスの引っ越し（mkms0822-ops.github.io/dwa-sos → bousai0111.net）
@@ -285,7 +305,7 @@
   #sosAvBig{ position:relative; width:min(76vw,320px); flex:1 1 150px !important; min-height:130px; max-height:340px; } #sosAvBig svg{ position:absolute; inset:0; } #sosTalkYou{ min-height:24px; font-size:16px; font-weight:700; color:#4e342e; }
   .tk-host #sosTalk #sosTalkMic{ width:100%; font-size:19px; padding:11px; background:#5d4037; color:#fff; border:0; } .tk-host #sosTalk #sosTalkMic.on{ background:#14561a; }
   .tk-chips{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; } #sosTalk form{ display:flex; gap:6px; width:100%; } #sosTalk input{ flex:1; min-width:0; font-size:16px; padding:8px 10px; border:2px solid #8d6e63; border-radius:12px; background:#fff; color:#33241b; }
-  #sosTalkPets, #sosPetPick{ display:flex; gap:6px; justify-content:center; } .tk-host #sosTalkPets button, #sosPetPick button{ width:50px; height:54px; padding:3px; border:2px solid transparent; border-radius:12px; background:transparent; } #sosPetPick button{ width:60px; height:92px; color:inherit; font:700 12px sans-serif; } #sosPetPick svg{ height:66px; }
+  #sosTalkPets, #sosPetPick{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; } .tk-host #sosTalkPets button, #sosPetPick button{ width:50px; height:54px; padding:3px; border:2px solid transparent; border-radius:12px; background:transparent; } #sosPetPick button{ width:60px; height:92px; color:inherit; font:700 12px sans-serif; } #sosPetPick svg{ height:66px; }
   .tk-host #sosTalkPets .on, #sosPetPick .on{ border-color:#e65100; background:#ffe0b2; color:#33241b; } #sosTalkPets .av-mouth, #sosPetPick .av-mouth{ transform:scaleY(0); } #sosTalkPets svg, #sosPetPick svg{ display:block; width:100%; } #sosTalkPets svg{ height:100%; } #sosTalkPets g, #sosPetPick g{ animation:none !important; transform-box:view-box; }
   #sosTalkAgree{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:60px 18px 18px; box-sizing:border-box; background:rgba(51,36,27,.85); max-width:none !important; } #sosTalkAgree > div{ background:#fff; border-radius:18px; padding:18px; max-width:420px; font-size:17px; line-height:1.6; } #sosTalkAgree button{ display:block; width:100%; margin-top:10px; } #sosTalkAgree p{ text-align:left; margin:8px 0; }
   /* おしゃべりしながら帰る（夜道） */
@@ -721,7 +741,7 @@
       <button class="sos-tile t-teal" type="button" onclick="sosGo('watch')"><span class="ti">⌚</span><b>24時間見守り</b><small>スマートウォッチの転倒検出</small></button>
       <button class="sos-tile t-gray" type="button" onclick="sosGo('settings')"><span class="ti">⚙️</span><b>設定</b><small>音量・文字サイズ・キオスク</small></button>
       <button class="sos-tile wide t-install" type="button" id="sosInstallTile" onclick="sosGo('settings'); sosInstall();"><span class="ti">📲</span><span><b>アプリとしてインストール</b><small>ホーム画面に赤い「SOS」アイコンを追加（電波が無くても起動）</small></span></button>
-      <button class="sos-tile wide t-install" type="button" onclick="sosAppAdd('hub')"><span class="ti">🧩</span><span><b>機能ごとにホーム画面に置く</b><small>夜道・痴漢撃退・SOSビーコンなど、使う機能だけのアイコンを一覧から追加</small></span></button>
+      <button class="sos-tile wide t-install" type="button" onclick="sosOpenHub()"><span class="ti">🧩</span><span><b>機能ごとにホーム画面にショートカットを置く</b><small>夜道・痴漢撃退・SOSビーコンなど、使う機能だけのショートカットを一覧から置く</small></span></button>
     </div>
     <button class="sos-home-share" type="button" onclick="sosShareApp()">📤 このアプリを家族・友人に共有（LINEなど）</button>
     <div class="sos-home-vol">🔊 アラーム音量は最初から最大です。使う前に<b>本体の音量ボタンで「メディア音量」も最大</b>にしてください。</div>
@@ -979,7 +999,7 @@
         <p><b>近くを探す</b>：現在地（GPSは電波がなくても取得できます）の緯度・経度の表示と、災害の種類ごとの避難場所を近い順に、方角と距離で表示します。電波があるうちに「💾 この周辺の避難場所を保存」を押しておくと、電波がないときもその周辺の避難場所を表示できます。交番・病院・AEDなどの施設は、Googleマップなどの地図を開くため、通信が必要です。</p>
         <p><b>対応マニュアル</b>：DWA防災情報センターの「緊急対応マニュアル」から、それぞれの機能に関係する対応（夜道・痴漢撃退は不審者・防犯、地震検知は地震・閉じ込め・火災、転倒検知は急病・けがなど）を入れてあります。一般的な目安なので、119番・110番の指示があればそれに従ってください。</p></details>
       <details><summary>🌙 夜道モード／🚫 痴漢撃退</summary>
-        <p>「🗣 おしゃべりしながら帰る」では、選んだ動物と声でおしゃべりしながら帰れます。おしゃべり中も上の大きな「📢 助けを呼ぶ」を押せ、おしゃべりを終えると「助けを呼ぶ」の大きなボタンだけが出ます。「怖い」「助けて」などの言葉には助けを呼ぶ画面を出し、1分間どのボタンも押さないと家族に通知します。「🏠 着いた」で到着を知らせます。</p><p>「別のスマホに知らせる」がオンなら、「今から夜道を歩くよ」「無事に着いたよ」「助けを呼ぶ」「痴漢です」を押したときと、警報を止めたときに家族へ通知します。「現在地の地図リンクも送る」をオンにすると、「助けを呼ぶ」「痴漢です」と転倒検知のときに、現在地も続けて送ります（最大25秒ほどかかり、屋内・地下ではずれたり取得できないことがあります）。</p>
+        <p>「🗣 おしゃべりしながら帰る」では、選んだ相手（動物5種と、人のハルト・ミサキ）と声でおしゃべりしながら帰れます。おしゃべり中も上の大きな「📢 助けを呼ぶ」を押せ、おしゃべりを終えると「助けを呼ぶ」の大きなボタンだけが出ます。「怖い」「助けて」などの言葉には助けを呼ぶ画面を出し、1分間どのボタンも押さないと家族に通知します。「🏠 着いた」で到着を知らせます。</p><p>「別のスマホに知らせる」がオンなら、「今から夜道を歩くよ」「無事に着いたよ」「助けを呼ぶ」「痴漢です」を押したときと、警報を止めたときに家族へ通知します。「現在地の地図リンクも送る」をオンにすると、「助けを呼ぶ」「痴漢です」と転倒検知のときに、現在地も続けて送ります（最大25秒ほどかかり、屋内・地下ではずれたり取得できないことがあります）。</p>
         <p>ボタンを押すと、音声（「誰か助けてください」「痴漢です。助けてください。」など）とサイレンを、止めるまで繰り返します。サイレンや画面の点滅はオフにもできます。「流す音声」に文章を入力すると、その文章を読み上げます（モードごとに100文字まで・端末の中に保存）。事前に「▶ 試聴」で確かめてください。身の安全を最優先にし、無理に近づかないでください。</p></details>
       <details><summary>📍 現在地を表示／📞 119・110に通報</summary>
         <p>現在地（住所・緯度経度）を大きく表示し、110番や119番で場所を伝えるときに使えます。住所への変換時のみ、地図サービスに緯度・経度を送ります。通報できる状況では、直接電話で通報してください。<b>本アプリは自動で通報しません。</b></p></details>
@@ -987,20 +1007,51 @@
         <p><b>⚠️ スマートフォンでお使いください。</b>転倒検知・地震検知は、スマートフォンの<b>加速度センサー</b>（揺れや傾きを測る部品）を使います。加速度センサーが付いていないノートパソコン・デスクトップパソコンでは検知できません。スマートフォンでネット検索（またはアドレス欄に入力）して <b>https://bousai0111.net</b> を開き、アプリをインストール（ホーム画面に追加）してお使いください。</p>
         <p><b>転倒後のボタン：</b>警報中は、「本人です。大丈夫です」「私は本人ではありません。警報を停止します。」「私は救急隊員です。今から救急搬送します。」が出ます。通行人が警報を止めた後も画面は残り、救急隊員が押せます。「別のスマホに知らせる」がオンなら、検知した時点と、それぞれのボタンを押したときに家族へ通知します。ボタンを押した人が本当に救急隊員かどうかは確認できません。</p>
         <p>スマホを身につけた状態で、転倒のような激しい衝撃を検知すると、カウントダウンのあとサイレンと画面点滅を始めます。誤検知のときはカウントダウン中に「大丈夫」を押します。感度・カウントダウン・音声メッセージを選べます。<b>画面を開いている間だけ動きます。</b>iPhoneは開始時に「動きと方向」の許可が必要です。</p></details>
+      <details><summary>🚶 外出モード（歩数計・休憩のお知らせ・家までの道）</summary>
+        <p>「🛡 転倒検知」の画面の「🚶 外出モード」から開きます。出かけるときに「外出をはじめる」を押すと、スマホの動きのセンサーで<b>歩数</b>を数え、外出時間・歩数・歩いた距離（歩幅から計算）を大きく表示します。</p>
+        <p><b>休憩のお知らせ：</b>決めた時間（15〜60分ごと）か歩数（1,000〜5,000歩ごと）になると、チャイムとバイブと声で「そろそろ休憩しませんか？」「疲れていませんか？」「水分補給しませんか？」を順番に知らせます。「☕ 休憩する」で数え直し、「まだ大丈夫」で10分後にもう一度知らせます。</p>
+        <p><b>家までの道：</b>「🏠 家の場所」で、いまいる場所か住所で家を登録しておくと、「🏠 家までの道」で歩いて帰る道を調べ、国土地理院の地図に線で出します（「Googleマップで家まで」も使えます）。家までのまっすぐの距離と方向も、いつも表示します。</p>
+        <p><b>家族に知らせる：</b>「📲 家族のスマホに知らせる」で、「外出をはじめたとき」「休憩したとき」「家に着いたとき」を選ぶと、そのときに家族のスマホへ通知します（外出時間と歩数、選べば現在地の地図リンクも）。先に「📲 別のスマホに知らせる」をオンにして、家族のスマホを登録しておいてください。</p>
+        <p><b>🎯 目標・ほめる声・スタンプ：</b>「🎯 目標とからだ」で1日の目標と月間目標を決めると、目標の4分の1・半分・4分の3・あと少しのときに、声でほめたり、はげましたりします。目標を達成すると、おめでとうの画面と音楽が流れ、カレンダーに🏅スタンプ（月間目標は🏆）が付きます。年齢と体重を入れると、消費カロリーの目安も出します。</p>
+        <p><b>📅 歩数カレンダー：</b>「📅 歩数カレンダー」で、日ごとの歩数・消費カロリー・🏅を月のカレンダーで、月ごとの合計と🏆（月間目標を達成した月）を年の一覧で、外出の記録（日付・出発・帰宅・外出時間・歩数・消費カロリー）を一覧で見られます。記録はこの端末の中だけに保存し、<b>地図や家の場所、歩いた道は記録しません</b>。運営者には、目標を達成したかどうかだけが届きます（「利用状況の送信」がオンのとき）。</p>
+        <p><b>ご注意：</b>この画面を開いている間だけ数えます（画面は消えないようにします）。歩数は目安です。転倒が心配な方は、転倒検知もいっしょに使ってください。家の場所・歩数は、端末の中にだけ保存します。</p></details>
       <details><summary>🌐 地震検知</summary>
         <p><b>⚠️ スマートフォンでお使いください。</b>転倒検知・地震検知は、スマートフォンの<b>加速度センサー</b>（揺れや傾きを測る部品）を使います。加速度センサーが付いていないノートパソコン・デスクトップパソコンでは検知できません。スマートフォンでネット検索（またはアドレス欄に入力）して <b>https://bousai0111.net</b> を開き、アプリをインストール（ホーム画面に追加）してお使いください。</p>
         <p>棚の上など普段動かない場所に置いて開始します。強い揺れを検知すると、音声と画面で「揺れている間」「おさまったあと」の行動を案内します。<b>緊急地震速報の代わりにはなりません。</b>推定震度は目安です。</p></details>
       <details><summary>🔐 防犯モード</summary>
         <p>窓やドアの近くの、普段動かない場所に置いて開始します。ガラスが割れる音・振動・人や動き（カメラ）を検知すると、警告音声とサイレンで威嚇します。検知方法（音と振動／音だけ／振動だけ／カメラ）、感度、開始までの時間、警報までの時間を選べます。4桁の解除コードを設定すると、停止や警報の停止にコードが必要になります。マイクの音・カメラの映像は端末内で判定するだけで、録音・録画・送信はしません（自動録画をONにした場合は、端末内に録画します）。</p><p><b>📲 別のスマホに知らせる：</b>オンにしてQRコードを受け取る側のスマホで読み取り、無料アプリ「ntfy」に登録すると、作動・警報・停止を通知します。「警報まで」を10秒・30秒にしている場合は、警報が鳴った時点で通知します。すぐに知らせたいときは「即時」を選んでください。使う前に必ず「通知テスト」をしてください。</p></details>
       <details><summary>👪 見守りモード</summary>
-        <p><b>💬 おしゃべり：</b>見守り画面のカメラの上のボタンを押すと、選んだ動物（犬・猫・うさぎ・くま・ペンギン）と話せます。「なぞなぞ」「クイズ」「じゃんけん」「体操」「占い」と言うと遊べます。「おわり」と言うか、話さないまましばらくすると見守り画面に戻ります。人やAIサービスが答えているのではなく、用意した会話データから返事を作っています。音声：VOICEVOX:春日部つむぎ、VOICEVOX:猫使ビィ、VOICEVOX:中国うさぎ、VOICEVOX:白上虎太郎、VOICEVOX:ずんだもん</p>
+        <p><b>💬 おしゃべり：</b>見守り画面のカメラの上のボタンを押すと、選んだ相手（犬・猫・うさぎ・くま・ペンギン、または人のハルト・ミサキ）と話せます。ハルト（男性）とミサキ（女性）は、電話対応ガイダンスの注意の着信音と同じ声です。「なぞなぞ」「クイズ」「じゃんけん」「体操」「占い」と言うと遊べます。「おわり」と言うか、話さないまましばらくすると見守り画面に戻ります。人やAIサービスが答えているのではなく、用意した会話データから返事を作っています。音声：VOICEVOX:春日部つむぎ、VOICEVOX:猫使ビィ、VOICEVOX:中国うさぎ、VOICEVOX:白上虎太郎、VOICEVOX:ずんだもん</p>
         <p>顔を3人まで登録し、選んだ時刻（朝・昼・夜のうち1つ以上）の前後30分に顔を映すと、声をかけて家族のスマホに通知します。5つの体調ボタンはどれを押しても通知し、「悪い」では119番のボタンも出ます。それ以外の時間は赤い緊急ボタンが出ます。1日体調ボタンを押さないときも通知します。見守り中はカメラが常に動きます。時間帯の中で確認できた場合は翌日の同じ時間帯の終わりまで、それ以外は24時間、顔を確認できないと家族に通知します。つらそうに見える表情のときは体調を尋ね、「はい」を押すか2分間返事がないと通知します。<b>表情の判定は目安で、医療機器ではありません。</b>見守り用スマホにSIMが無いと119番はできません。使うには、「📲 別のスマホに知らせる」の設定が必要です。</p></details>
       <details><summary>🎥 自動録画・📂 記録の一覧（⚙️設定）</summary>
         <p>検知した瞬間からカメラで自動録画できます。録画の開始・終了は音・通知・振動でお知らせします（盗撮防止のため、音は消せません）。録画は端末内に保存され、自動で送信されません。写真アプリへの保存・共有・削除は「記録の一覧」から行います。</p></details>
       <details><summary>📵 電話対応ガイダンス</summary>
         <p>詐欺・オレオレ・勧誘の電話に、音声で断る・警告する機能です。通話相手へ直接音を送るものではなく、端末のスピーカーの音を送話口に拾わせて使います。聞こえ方は機種により異なります。迷ったらまず切り、お金や暗証番号の話が出たら家族か警察（#9110）に相談してください。「+」から始まる国際電話の詐欺を防ぐため、固定電話の国際電話を無料で止められる「国際電話不取扱受付センター」への申込みボタン（Web・電話）もあります。</p></details>
-      <details><summary>📲 機能ごとにホーム画面に置く</summary>
-        <p>夜道モード・見守りモード・防犯モード・地震検知・転倒検知・電話対応ガイダンスの画面右上の「📲 ホームに置く」を押すと、その機能だけの専用アプリを追加するためのアドレスと手順が出ます。アドレスを Chrome（iPhoneは Safari）で開いて追加してください。6つとも別々に追加できます。アイコンを押すと、その画面がすぐ開きます。設定（顔の登録・通知など）は本体と共通です。</p></details>
+      <details><summary>☎ 固定電話の見守り（着信音で注意の声）</summary>
+        <p>「📵 電話対応ガイダンス」の画面の「☎ 固定電話の見守り」から開きます。家の電話のそばに置いたスマホやタブレットが、<b>マイクで電話の着信音を聞き取り</b>、「知らない番号です。ご注意ください。」などの注意の声を流します。</p>
+        <p><b>使い方：</b>①流す声を選ぶ（男性の声10種類・女性の声10種類。▶で試し聞きできます）→ ②「🎧 覚える」を押して、携帯電話から家の電話にかけて10秒ほど鳴らす（おすすめ）→ ③「▶ 見守りを始める」を押し、画面を開いたまま充電しながら置く。</p>
+        <p>鳴ると、画面が赤く点滅して声が流れ、今日鳴った時刻が記録されます。声は「3回まで」などの設定に合わせて流れ、電話が鳴りやむと止まります。「🔔 テスト」で、鳴ったときの知らせ方を確かめられます。</p>
+        <p><b>ご注意：</b>かけてきた番号はわからないため、家族からの電話でも声が流れます。テレビの音などをまちがえるときは「うちの電話の音を覚える」を使うか、感度を「低い」にしてください。画面を消したり別のアプリに切り替えたりすると止まることがあります。マイクの音は<b>端末の中だけで</b>聞き分けに使い、録音・送信はしません。</p>
+        <p>スマホの着信音そのものを注意の声にしたいときは、「詐欺電話 注意の着信音」（Android用 mp3・iPhone用 m4r）をお使いください。</p></details>
+      <details><summary>🚗 ドライブモード（ルート上の警報・地震を音声で）</summary>
+        <p>ホームの「🚗 ドライブモード」から開きます。目的地を入れてルートを検索し、「▶ 見張りを始める」を押すと、<b>今いる場所とこの先のルート上</b>の特別警報・危険警報・警報（気象庁）、緊急地震速報・震度・津波警報を見張り、危険なときは<b>警報音と音声</b>で「約○km先の○○市に大雨特別警報」のように知らせます。</p>
+        <p><b>画面に出るもの：</b>今いる場所、速度、制限速度（地図データにある道路のみ）、外気温（近くのアメダス）、路面の危険度（凍結・積雪の目安）、積雪の深さ、いまの雨と3時間の予想雨量、この先の危険の一覧。</p>
+        <p><b>すぐ使えるボタン：</b>110番・119番・#9910（道路の異状）・#7119（救急相談）・#8139（JAFロードサービス）・171（災害用伝言ダイヤル）、道路交通情報（JARTIC・ドラとら・国土交通省）。「📖 運転中の緊急対応マニュアル」では、地震・冠水・故障・高速道路での停止・事故・大雪・車両火災・土砂災害のときの対応を読めます（🔊 音声で聞くこともできます）。</p>
+        <p><b>カーナビと一緒に使う（2画面）：</b>Androidのスマホ・タブレットはほとんどの機種で、iPadはiPadOSの画面分割で、地図アプリと並べて使えます。iPhoneは2画面にできないため、ドライブモードの画面を開いたままにしてください。機種ごとの手順は、ドライブモードの画面の「📱 カーナビと並べて使う（2画面）」に書いてあります。</p>
+        <p><b>ご注意：</b>運転中に画面を操作しないでください。設定は停車中に行い、同乗者がいれば操作をお願いしてください。路面の危険度は気温などからの<b>目安</b>で、実際の路面を確かめたものではありません。画面を開いている間だけ動きます。位置は、住所の割り出し・ルート検索・制限速度・予想雨量のためだけに各サービスへ送ります。</p>
+        <p><b>🎙 音声操作（オン・オフ）：</b>ドライブモードの画面の「音声操作」をオンにすると、おしゃべりなしで、話しかけるだけで操作と読み上げができます。「京都駅まで行きたい」「○○を検索」でルートを調べ（別の場所なら「違う」）、「リルート」「ルートを探し直して」で探し直します。「次はどっち？」で次に曲がる場所を、「今の気温は？」「路面の様子は？」「雪は積もってる？」「雨は降る？」「制限速度は？」「ここはどこ？」「この先の警報は？」「あと何キロ？」などで、それぞれの情報を読み上げます。「見張りを始めて」「音声案内を止めて」「警報音を消して」「110番」「JAF」もできます。同乗者の会話にまちがえて反応するときは、設定で「『ドライブ』と呼びかけたときだけ反応する」をオンにしてください（「ドライブ、今の気温は？」のように話します）。Androidでは、聞き取りを始めるときに「ピコン」と音が鳴ることがあります。音声操作では聞き取りをなるべく切らずに続けて、鳴る回数を減らしています。それでも気になるときは、設定で「『🎤 押して話す』を押したときだけ聞く」をオンにすると、押したときだけ鳴ります。</p>
+        <p><b>🛣 ルートの種類：</b>目的地を検索すると、「🚀 高速道路あり」「💴 有料道路なし」「🛣 高速道路なし」「🏘 下道の最短ルート」から選べます（前回選んだものに枠が付きます）。音声操作では「どのルートにしますか？」と聞くので、「高速あり」「有料なし」「高速なし」「下道最短」のように答えます。走っている途中でも「下道の最短に変えて」「有料道路なしに変えて」のように話すと、ルートを変えます。条件どおりのルートを調べられないときは、通常のルートを出して、そのことを知らせます。</p>
+        <p><b>🗺 地図：</b>ドライブモードの画面に、国土地理院の地図を出します。現在地（進む向きの矢印）、ルートの線、目的地（🏁）、探した施設のマークが出て、施設のマークを押すと「ここに寄る」「Googleでナビ」を選べます。地図は現在地を追いかけて動きます。指で動かすと追いかけるのをやめるので、「📍 現在地」で戻します。「⤢ ルート全体」でルート全体を、「🌙 暗い地図」で夜でもまぶしくない地図にします（夜は自動で暗くなります）。「表示する」のチェックを外すと地図を消せます。地図の表示には通信が必要です。</p>
+        <p><b>🆘 SOSビーコン・🚨 サイレン：</b>ドライブモードの画面の上にあるボタンで、音と光のSOSビーコンや、大きなサイレンをすぐ始められます（事故・立ち往生・閉じ込めのときなど）。音声操作・おしゃべりモードでも「サイレンを鳴らして」「SOSビーコン」で始まり、「サイレンを止めて」で止まります。「📍 近くを探す」ボタン（施設を探す欄の横）では、避難場所・病院・AED・交番などを探せます。</p>
+        <p><b>🏪 近くの施設を探す：</b>ガソリンスタンド・コンビニ・ファミレス・食事のできるお店・ファストフード・カフェ・サービスエリアや道の駅・トイレ・駐車場・EV充電・病院・警察を、ボタンや店の名前（「セブンイレブン」「ガスト」など）で探せます。ルートを設定して走っているときは、この先約20kmのルート沿いを優先し、見つからなければ周り（5km→15km）を探します。「🚗 ここに寄る」で寄り道のルートにし、あとで「元の目的地に戻って」と話すと、もとのルートに戻ります。音声操作では「近くのコンビニ」「ガソリンスタンドを探して」「トイレに行きたい」のように話すと、いちばん近い所を読み上げ、「はい」で寄り道、「次」でほかの候補を読み上げます。施設の情報は OpenStreetMap のもので、営業時間や閉店が反映されていないことがあります。</p>
+        <p><b>🗺 Googleマップと一緒に使う：</b>施設の結果ごとに「🧭 Googleでナビ」（Googleマップのナビで向かう）と「🔎 Googleマップで確かめる」（営業時間・口コミを見る）を、検索結果の上に「Googleマップで『コンビニ』を探す」を付けています。目的地のルートの欄にも「🧭 Googleマップでナビ」があります。音声操作では「グーグルでナビ」と話すと、Googleマップを開く大きなボタンを出します。Googleマップに切り替えると、2画面にしていない場合、このアプリの見張り（警報・地震・津波）は止まります。</p>
+        <p><b>🧭 ルートの音声案内：</b>目的地を入れて見張りを始めると、曲がる場所の手前（一般道は約300m手前と直前、高速道路は約1km手前と直前）で「約300メートル先、馬場一丁目の交差点を、右方向です。国道171号に入ります。」のように（交差点の名前が地図にあるときは、名前も）声で案内し、画面の上にも次の案内を出します。ルートを外れると、自動で探し直します（設定で止められます）。案内は目安です。実際の道路の標識・交通規制に従ってください。</p>
+        <p><b>💬 おしゃべりモード：</b>黄色いボタンで始めると、選んだ動物とおしゃべりしながら運転できます。おしゃべり中も、上の質問や操作、ルートの案内にそのまま答えます。「おしゃべりを終わりにして」で、もとの画面に戻ります。</p>
+        <p><b>🚑 緊急のとき（音声操作・おしゃべりの両方）：</b>「事故を起こした」と話すと「けがをした人はいますか？」と聞き返し、答えに合わせて事故の対応を読み上げ、110番か119番の電話の画面を出します。「車が故障した」「煙が出た」「車が水につかった」「雪で動けない」なども、合ったマニュアルを読み上げます。「眠い」と話すと休憩をすすめます。警報のお知らせがあるときは、そちらを先に知らせます。</p>
+        <p>聞き取りにはブラウザの音声認識を使います（Chromeでは音声がGoogleのサーバーに送られます）。電話は自動ではかからず、大きなボタンを押してかけます。</p>
+        <p>ドライブモードだけのアイコンをホーム画面に置くこともできます（ドライブモードの画面の「📲 ホーム画面に置く」）。</p></details>
+      <details><summary>📲 機能ごとにホーム画面にショートカットを置く</summary>
+        <p>ホームの「機能ごとにホーム画面にショートカットを置く」から機能を選ぶと、その機能のショートカットを置く画面が出ます。「📲 ホーム画面にショートカットを置く」を押してください。確認画面では「インストール」と表示されることがありますが、置かれるのはその機能のショートカットアイコンです。8つとも別々に置けます。アイコンを押すと、その機能がすぐ開きます。設定（顔の登録・通知など）は本体と共通です。Androidでは、本体の「SOS」アイコンを長押ししても各機能のショートカットが出ます。</p></details>
       <details><summary>⌚ 24時間見守り（スマートウォッチ）</summary>
         <p>本アプリの転倒検知は画面を開いている間だけ動くため、常時の見守りにはスマートウォッチの転倒検出機能も検討してください。</p></details>
 
@@ -1321,7 +1372,7 @@
       <h3>④ おしゃべりの相手</h3>
       <div id="sosPetPick"></div>
       <div class="sos-fd-opts"><label>声 <select id="sosPetVoice" onchange="sosPetVoiceSet(this.value)" style="max-width:210px"></select></label><button class="sos-tool" type="button" onclick="sosPetVoiceTry()">▶ 試聴</button></div>
-      <div class="sos-note">🎙 <b>声：VOICEVOX:春日部つむぎ／VOICEVOX:猫使ビィ／VOICEVOX:中国うさぎ／VOICEVOX:白上虎太郎／VOICEVOX:ずんだもん</b><br>先に作った音声を使うため、呼び名や珍しい言葉は、声では省くか「それ」などと言い換えます。話した分だけ音声を読み込みます（初回は通信が必要）。音声を読み込めないときは、スマホの声で話します。</div>
+      <div class="sos-note">🎙 <b>声：VOICEVOX:春日部つむぎ／VOICEVOX:猫使ビィ／VOICEVOX:中国うさぎ／VOICEVOX:白上虎太郎／VOICEVOX:ずんだもん／VOICEVOX:青山龍星（ハルト）／VOICEVOX:No.7（ミサキ）</b><br>先に作った音声を使うため、呼び名や珍しい言葉は、声では省くか「それ」などと言い換えます。話した分だけ音声を読み込みます（初回は通信が必要）。音声を読み込めないときは、スマホの声で話します。</div>
       <div class="sos-note">スマホの声が機械っぽいとき（Android）：スマホの設定で「読み上げ」または「音声出力」を検索 → 優先するエンジンを<b>「Google音声サービス」</b>にする → ⚙ →「音声データのインストール」→「日本語」で<b>好きな声</b>を選ぶ → Chromeを開き直す。「通信を使う声」を選ぶと、話す文章が音声サービスに送られます。</div>
       <label class="sos-toggle"><input type="checkbox" id="sosTalkUseMic" onchange="sosTalkMicSet(this.checked)"> マイクで話す（おしゃべり中だけ）</label>
       <div class="sos-note">見守り画面の「💬 おしゃべり」から話せます。聞き取りにはブラウザの音声認識を使い、Chromeでは<b>音声がGoogleのサーバーに送られます</b>（通信が必要です）。返事はこのスマホの中の会話データから作ります。話した内容から好きなもの・行った場所・やりたいことの言葉だけを、このスマホの中に覚えます。<br>※「苦しい」「助けて」などの言葉には、体調を尋ねて家族への通知をすすめます。聞き取れないこともあるため、<b>緊急のときは必ず赤いボタン</b>を押してください。</div>
@@ -1767,7 +1818,25 @@
 (function () {
   var btn = document.getElementById('sosInstallBtn');
   var help = document.getElementById('sosInstallHelp');
-  var deferred = null, waitTimer = 0;
+  var deferred = window.__sosDeferredPrompt || null, waitTimer = 0;
+  var MODE = window.__sosMode || '';
+  var MODE_NAMES = { night: '夜道モード', drive: 'ドライブモード', mimamori: '見守りモード', sec: '防犯モード', quake: '地震検知', fall: '転倒検知', phone: '電話対応ガイダンス', chikan: '痴漢撃退', beacon: 'SOSビーコン（単独鳴動）' };
+  function installName() { return MODE ? (MODE_NAMES[MODE] || document.title) : 'SOSビーコン'; }
+  function installPageUrl() {
+    return MODE ? 'https://bousai0111.net/app/' + MODE + '/?add=1&hub=1'
+                : 'https://bousai0111.net/sos-beacon.html?install=1';
+  }
+  function setAddStatus(html) {
+    var el = document.getElementById('sosAddStatus');
+    if (el) el.innerHTML = html;
+  }
+  function markInstalled() {
+    window.__sosInstalled = true;
+    if (MODE) { try { localStorage.setItem('dwa_sos_app_' + MODE, String(Date.now())); } catch (e) {} }
+    var b = document.getElementById('sosAddBtn');
+    if (b) b.style.display = 'none';
+    setAddStatus('✅ <b>ショートカットを置きました。</b><br>ホーム画面の「' + installName() + '」アイコンから開けます。続けてほかの機能も置けます。');
+  }
   var ua = navigator.userAgent || '';
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/i.test(ua);
@@ -1783,7 +1852,7 @@
   // LINE・Instagram・Facebook等のアプリ内ブラウザ（ここではインストール不可）
   var inAppBrowser = /; wv\)|Line\/|FBAN|FBAV|Instagram|Twitter|MicroMessenger|KAKAOTALK|YJApp|GSA\//i.test(ua);
   // 防災情報センター（DWA）アプリの中から開かれた：standaloneだがSOSアプリ自身ではない
-  var inOtherApp = isStandalone() && params.get('install') === '1';
+  var inOtherApp = isStandalone() && params.get('install') === '1' && location.hostname !== 'bousai0111.net';
   var browserName = isIOS ? 'Safari' : (isAndroid ? 'Chrome' : 'ブラウザ');
   function showOpenBrowserHelp(reason) {
     showHelp('⚠️ <b>' + reason + '</b><br>'
@@ -1796,7 +1865,7 @@
     return '<b>ボタンで開かないときは</b><br>'
       + (isAndroid ? '・右上の<b>︙メニュー</b>があれば →<b>「Chromeで開く」</b>（「ブラウザで開く」）を選ぶ<br>' : '')
       + '・または、下のリンクをコピーして' + browserName + 'のアドレス欄に貼り付ける'
-      + '<input type="text" readonly value="' + appUrl().split('&')[0] + '" onclick="this.select()" aria-label="SOSアプリのリンク" style="display:block;width:100%;margin:8px 0;padding:10px;font-size:13px;border-radius:8px;border:1px solid #607d8b">'
+      + '<input type="text" readonly value="' + installPageUrl().split('&')[0] + '" onclick="this.select()" aria-label="SOSアプリのリンク" style="display:block;width:100%;margin:8px 0;padding:10px;font-size:13px;border-radius:8px;border:1px solid #607d8b">'
       + '<button type="button" class="sos-btn gray" style="margin:0;font-size:14px;padding:11px" onclick="sosCopyInstallLink(this)">🔗 リンクをコピー</button>';
   }
   window.sosCopyInstallLink = function (b) {
@@ -1807,13 +1876,31 @@
   };
 
   // SOSアプリとして起動中ならボタンを隠す（他アプリの中で開いている場合は残す）
-  if (isStandalone() && !inOtherApp) { btn.style.display = 'none'; }
+  // ボタンを隠すのはSOSアプリが本当にインストール済みのときだけ。
+  // DWAアプリの中（埋め込み・遷移先）でもstandalone判定になるため、判定だけで隠さない
+  var _isTop = true;
+  try { _isTop = window.self === window.top; } catch (e) { _isTop = false; }
+  window.__sosInstalled = null;
+  if (navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then(function (apps) {
+      window.__sosInstalled = !!(apps && apps.length);
+      if (window.__sosInstalled && isStandalone() && _isTop) btn.style.display = 'none';
+      if (window.__sosInstalled && MODE) {
+        var ab = document.getElementById('sosAddBtn');
+        if (ab) ab.style.display = 'none';
+        setAddStatus('✅ <b>この機能のショートカットは置いてあります。</b><br>ホーム画面の「' + installName() + '」アイコンから開けます。ほかの機能は一覧から置けます。');
+      }
+    }).catch(function () {});
+  } else if (!MODE && isStandalone() && !inOtherApp && _isTop && location.hostname === 'bousai0111.net' && params.get('install') !== '1') {
+    btn.style.display = 'none';
+  }
 
+  if (MODE && btn) btn.textContent = '📲 ショートカットを置く';
   // オフラインでも起動できるよう、SOS専用のService Workerを登録（このフォルダ内だけが対象）
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
-        try { reg.update(); } catch (e) {}
+        try { var _u = reg.update(); if (_u && _u.catch) _u.catch(function () {}); } catch (e) {}
       }).catch(function () {});
     });
   }
@@ -1821,16 +1908,18 @@
   // Android / PC の Chrome・Edge：インストール確認を出せる状態になったら保持
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
-    deferred = e; window.__sosBipFired = true;
+    deferred = e; window.__sosDeferredPrompt = e; window.__sosBipFired = true;
+    setAddStatus('✅ <b>準備ができました。</b>下の「ホーム画面にショートカットを置く」を押してください。');
     btn.style.display = '';
     // 案内を表示して待っている間に準備ができたら、その場にボタンを出す
     var w = document.getElementById('sosInstWait');
     if (w) w.innerHTML = '✅ <b>準備ができました</b><button type="button" class="sos-btn red" style="margin:8px 0" onclick="sosInstall()">📲 インストールする</button>';
   });
   window.addEventListener('appinstalled', function () {
-    deferred = null;
+    deferred = null; window.__sosDeferredPrompt = null;
     btn.style.display = 'none';
-    showHelp('✅ <b>インストールしました。</b>ホーム画面の赤い「SOS」アイコンから、電波が無くても起動できます。', true);
+    markInstalled();
+    showHelp('✅ <b>インストールしました。</b>ホーム画面の「' + installName() + '」アイコンから、電波が無くても起動できます。', true);
   });
 
 
@@ -1841,29 +1930,57 @@
   // サイト内の sos/ は本体アプリと範囲が重なりインストールできない端末があるため、単体アプリのURLを使う
   var onMainSite = /(^|\.)bousai0111\.info$/.test(location.hostname);
   function appUrl() {
-    return (onMainSite ? 'https://bousai0111.net/sos-beacon.html' : location.origin + location.pathname) + '?install=1&via=browser';
+    return 'https://bousai0111.net/sos-beacon.html?install=1&via=browser';
   }
   window.sosOpenInBrowser = function () {
-    var url = appUrl();
-    // 2秒たっても画面が切り替わらなければ、開けなかったと伝える
+    var url = MODE ? installPageUrl() : appUrl();
+    if (/Line\//i.test(ua0)) { location.href = url + '&openExternalBrowser=1'; return; }   // LINE：外部ブラウザで開く公式パラメータ
+    if (!_isAndroid && !_isIOS) { window.open(url, '_blank'); return; }
+    // インストール済みアプリの中では、別ウィンドウで開くとブラウザ側に出る（intentは無反応な端末がある）
+    if (isStandalone()) {
+      var w = null;
+      try { w = window.open(url, '_blank'); } catch (e) {}
+      if (w) return;
+    }
+    // 1段目：Chrome/Safariを明示指定して開く。反応がなければ通常のURLで開き直し、
+    // それでも切り替わらなければコピー手順を出す（端末によってintentが無反応な場合がある）
     var left = false;
     var mark = function () { left = true; };
-    document.addEventListener('visibilitychange', mark, { once: true });
-    window.addEventListener('pagehide', mark, { once: true });
+    document.addEventListener('visibilitychange', mark);
+    window.addEventListener('pagehide', mark);
+    location.href = _isAndroid
+      ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end'
+      : 'x-safari-' + url;
+    setTimeout(function () {
+      if (left || document.visibilityState !== 'visible') return;
+      try { window.open(url, '_blank') || (location.href = url); } catch (e) { location.href = url; }
+      setTimeout(function () {
+        document.removeEventListener('visibilitychange', mark);
+        window.removeEventListener('pagehide', mark);
+        if (!left && document.visibilityState === 'visible') showHelp('⚠️ <b>' + browserName + 'を自動で開けませんでした。</b><br>' + manualOpenHtml());
+      }, 2500);
+    }, 1500);
+  };
+
+
+  // 機能別アプリの追加画面をChromeで開く（アプリ内window.openが戻ってしまう端末向けにintent優先）
+  window.sosOpenAddInChrome = function () {
+    var url = installPageUrl();
+    setAddStatus('🌐 <b>Chromeでショートカット画面を開いています…</b><br>切り替わらないときは、下の「アドレスをコピー」してChromeに貼り付けてください。');
+    if (!_isAndroid) { window.open(url, '_blank'); return; }
+    var left = false;
+    var mark = function () { left = true; };
+    document.addEventListener('visibilitychange', mark);
+    window.addEventListener('pagehide', mark);
+    location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
     setTimeout(function () {
       document.removeEventListener('visibilitychange', mark);
       window.removeEventListener('pagehide', mark);
-      if (!left) showHelp('⚠️ <b>' + browserName + 'を自動で開けませんでした。</b><br>' + manualOpenHtml());
-    }, 2000);
-    if (/Line\//i.test(ua0)) { location.href = url + '&openExternalBrowser=1'; return; }   // LINE：外部ブラウザで開く公式パラメータ
-    if (_isAndroid) {
-      location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
-      return;
-    }
-    if (_isIOS) { location.href = 'x-safari-' + url; return; }   // iOS 17以降：Safariで開く
-    window.open(url, '_blank');
+      if (!left && document.visibilityState === 'visible') {
+        try { window.open(url, '_blank') || (location.href = url); } catch (e) { location.href = url; }
+      }
+    }, 1500);
   };
-
 
   // ---------- インストール診断：この端末でインストールできない理由をその場で調べて表示 ----------
   window.sosInstallDiag = function () {
@@ -1953,7 +2070,86 @@
     });
   };
 
-  window.sosInstall = function () {
+  function showManualInstallHelp() {
+    var name = installName();
+    if (isIOS) {
+      setAddStatus('📲 <b>iPhone・iPadでショートカットを置く方法</b><br>① Safariでこのページを開く<br>② 共有ボタン（□に↑）をタップ<br>③「<b>ホーム画面に追加</b>」→「追加」');
+      showHelp('📲 <b>iPhone・iPadでのインストール方法</b><br>'
+        + '① <b>Safari</b>でこのページを開く（LINEなどアプリ内の画面では不可。iOS 16.4以降はChromeでも可）<br>'
+        + '② 画面下（iPadは右上）の<b>共有ボタン</b>（□に↑のマーク）をタップ。見当たらなければ「…」メニューの中<br>'
+        + '③ <b>「ホーム画面に追加」</b>を選んで「追加」<br>'
+        + '→ ホーム画面に「' + name + '」アイコンができます。');
+    } else if (isAndroid) {
+      setAddStatus('⚠️ <b>ボタンから確認画面を出せませんでした。</b><br>Chrome右上の<b>︙メニュー →「ホーム画面に追加」→「インストール」</b>でショートカットを置けます。メニューが無い画面では、下の「Chromeで開く」を押してください。');
+      showHelp('📲 <b>Androidでのインストール方法</b><br>'
+        + '<div id="sosInstWait" style="margin:6px 0">' + (window.__sosBipFired
+          ? 'もう一度ボタンで入れるときは、ページを再読み込みしてください。'
+          : '⏳ Chromeがインストールの準備をしています。<b>画面を1回タップして30秒ほど</b>お待ちください。準備ができると、ここにボタンが出ます。') + '</div>'
+        + '<b>待たずに入れる手順（確実）</b><br>'
+        + '① <b>左上に「✕」がある画面</b>なら、先に右上の︙→<b>「Chromeで開く」</b>を選ぶ<br>'
+        + '② 右上の<b>︙メニュー</b>をタップ<br>'
+        + '③ <b>「アプリをインストール」</b>または<b>「ホーム画面に追加」</b>を選ぶ<br>'
+        + '　※「ホーム画面に追加」を選んだら、次の画面で<b>「インストール」</b>を選んでください<br>'
+        + '→ ホーム画面に「' + name + '」アイコンができます。');
+      clearTimeout(waitTimer);
+      waitTimer = setTimeout(function () {
+        var w = document.getElementById('sosInstWait');
+        if (w && !deferred && !window.__sosBipFired) w.innerHTML = '⚠️ <b>ボタンでのインストールは使えないようです。</b>すでにインストール済みでないか（ホーム画面・アプリ一覧）を確認し、無ければ下の手順で入れてください。';
+      }, 45000);
+    } else {
+      setAddStatus('📲 Chrome・Edgeではアドレスバー右端のインストールアイコン、またはメニューの「<b>アプリをインストール</b>」から追加できます。');
+      showHelp('📲 <b>インストール方法</b><br>'
+        + 'Chrome・Edgeではアドレスバー右端のインストールアイコン、またはメニューの<b>「アプリをインストール」</b>から追加できます。<br>'
+        + 'スマホでこのページを開くと、ホーム画面に追加できます。');
+    }
+  }
+
+  // Web Install API（対応Chromeのみ）：beforeinstallpromptが来なくてもボタンから直接出せる
+  function tryWebInstall() {
+    if (!navigator.install || isIOS) return false;
+    setAddStatus('⏳ <b>確認画面を出しています…</b>');
+    var p;
+    try { p = navigator.install(); } catch (e) { return false; }
+    Promise.resolve(p).then(function () {
+      btn.style.display = 'none';
+      markInstalled();
+      showHelp('✅ <b>インストールしました。</b>ホーム画面の「' + installName() + '」アイコンから起動できます。', true);
+    }, function (e) {
+      if (e && e.name === 'AbortError') {
+        setAddStatus('キャンセルしました。もう一度置くときは、下のボタンを押してください。');
+        showHelp('インストールをキャンセルしました。もう一度入れるときは、ボタンを押してください。');
+      } else {
+        showManualInstallHelp();
+        var el = document.getElementById('sosAddStatus');
+        if (el && e && e.name) el.innerHTML += '<br><small>（' + e.name + '）</small>';
+      }
+    });
+    return true;
+  }
+
+  window.sosInstall = function (fromUser) {
+    var isTop = true;
+    try { isTop = window.self === window.top; } catch (e) { isTop = false; }
+    if (!isTop) {
+      // 防災情報センターアプリの中（埋め込み表示）ではインストールできないため、
+      // ブラウザ側にインストール用ページを開く
+      var w = null;
+      try { w = window.open(MODE ? installPageUrl() : appUrl(), '_blank'); } catch (e) {}
+      if (!w) showOpenBrowserHelp('今は「防災情報センター」アプリの中で開いています。');
+      return;
+    }
+    // 本体アプリ自身として起動中なら追加済み。機能別ページ（MODE）は
+    // 本体アプリの中で開いている場合があるため、ここでは止めず追加を試みる
+    if (!MODE && isStandalone() && location.hostname === 'bousai0111.net') {
+      var done = function (installed) {
+        if (installed) showHelp('✅ <b>すでにインストール済みです。</b><br>ホーム画面の赤い「SOS」アイコンから起動できます。', true);
+        else showOpenBrowserHelp('今は「防災情報センター」アプリの中で開いています。');
+      };
+      if (navigator.getInstalledRelatedApps) {
+        navigator.getInstalledRelatedApps().then(function (apps) { done(!!(apps && apps.length)); }).catch(function () { done(false); });
+      } else done(params.get('install') !== '1');
+      return;
+    }
     if (inOtherApp) {
       showOpenBrowserHelp(params.get('via') === 'browser'
         ? 'まだアプリの中の画面で開いています（' + browserName + 'に切り替わりませんでした）。すでに赤い「SOS」アイコンがある場合は、インストール済みです。'
@@ -1961,54 +2157,130 @@
       return;
     }
     if (inAppBrowser) { showOpenBrowserHelp('今はLINEなどのアプリ内の画面で開いています。'); return; }
-    if (onMainSite && !isStandalone()) { location.href = appUrl(); return; }
+    if (!isStandalone() && !/\/sos-beacon\.html$/.test(location.pathname) && !MODE) { location.href = appUrl(); return; }
+
+    if (!deferred && window.__sosDeferredPrompt) deferred = window.__sosDeferredPrompt;
     if (deferred) {
-      var d = deferred; deferred = null;
-      var failed = function () { showHelp('⚠️ <b>インストール画面を出せませんでした。</b><br>ページを再読み込みして、もう一度押してください。<button type="button" class="sos-btn red" style="margin:8px 0" onclick="location.reload()">🔄 再読み込み</button>'); };
+      var d = deferred; deferred = null; window.__sosDeferredPrompt = null;
+      setAddStatus('⏳ <b>確認画面を出しています…</b>');
+      var failed = function () {
+        if (fromUser !== false && tryWebInstall()) return;
+        setAddStatus('⚠️ <b>確認画面を出せませんでした。</b><br>Chrome右上の<b>︙メニュー →「ホーム画面に追加」→「インストール」</b>でショートカットを置けます。');
+        showHelp('⚠️ <b>インストール画面を出せませんでした。</b><br>ページを再読み込みして、もう一度押してください。<button type="button" class="sos-btn red" style="margin:8px 0" onclick="location.reload()">🔄 再読み込み</button>');
+      };
       try { Promise.resolve(d.prompt()).catch(failed); } catch (e) { failed(); return; }
       if (d.userChoice) d.userChoice.then(function (r) {
         if (r && r.outcome === 'accepted') {
           btn.style.display = 'none';
-          showHelp('⏳ <b>インストールしています…</b><br>ホーム画面に赤い「SOS」アイコンができるまで、少しお待ちください。', true);
-        } else showHelp('インストールをキャンセルしました。もう一度入れるときは、ページを再読み込みしてください。<button type="button" class="sos-btn gray" style="margin:8px 0" onclick="location.reload()">🔄 再読み込み</button>');
+          markInstalled();
+          showHelp('⏳ <b>インストールしています…</b><br>ホーム画面に「' + installName() + '」アイコンができるまで、少しお待ちください。', true);
+        } else {
+          setAddStatus('キャンセルしました。もう一度置くときは、ページを再読み込みしてからボタンを押してください。');
+          showHelp('インストールをキャンセルしました。もう一度入れるときは、ページを再読み込みしてください。<button type="button" class="sos-btn gray" style="margin:8px 0" onclick="location.reload()">🔄 再読み込み</button>');
+        }
       }).catch(function () {});
       return;
     }
-    if (isIOS) {
-      showHelp('📲 <b>iPhone・iPadでのインストール方法</b><br>'
-        + '① <b>Safari</b>でこのページを開く（LINEなどアプリ内の画面では不可。iOS 16.4以降はChromeでも可）<br>'
-        + '② 画面下（iPadは右上）の<b>共有ボタン</b>（□に↑のマーク）をタップ。見当たらなければ「…」メニューの中<br>'
-        + '③ <b>「ホーム画面に追加」</b>を選んで「追加」<br>'
-        + '→ ホーム画面に赤い「SOS」アイコンができます。');
-    } else if (isAndroid) {
-      showHelp('📲 <b>Androidでのインストール方法</b><br>'
-        + '<div id="sosInstWait" style="margin:6px 0">' + (window.__sosBipFired
-          ? 'もう一度ボタンで入れるときは、ページを再読み込みしてください。'
-          : '⏳ Chromeがインストールの準備をしています。<b>画面を1回タップして30秒ほど</b>お待ちください。準備ができると、ここにボタンが出ます。') + '</div>'
-        + '<b>待たずに入れる手順</b><br>'
-        + '① <b>左上に「✕」がある画面</b>なら、先に右上の︙→<b>「Chromeで開く」</b>を選ぶ<br>'
-        + '② 右上の<b>︙メニュー</b>をタップ<br>'
-        + '③ <b>「アプリをインストール」</b>または<b>「ホーム画面に追加」</b>を選ぶ<br>'
-        + '　※「ホーム画面に追加」を選んだら、次の画面で<b>「インストール」</b>を選んでください<br>'
-        + '→ ホーム画面に赤い「SOS」アイコンができます。');
-      clearTimeout(waitTimer);
-      waitTimer = setTimeout(function () {
-        var w = document.getElementById('sosInstWait');
-        if (w && !deferred && !window.__sosBipFired) w.innerHTML = '⚠️ <b>ボタンでのインストールは使えないようです。</b>すでにインストール済みでないか（ホーム画面・アプリ一覧）を確認し、無ければ下の手順で入れてください。';
-      }, 45000);
-    } else {
-      showHelp('📲 <b>インストール方法</b><br>'
-        + 'Chrome・Edgeではアドレスバー右端のインストールアイコン、またはメニューの<b>「アプリをインストール」</b>から追加できます。<br>'
-        + 'スマホでこのページを開くと、ホーム画面に追加できます。');
+
+    // ボタンが押されたときだけ、Web Install APIで直接インストール画面を出す
+    if (fromUser !== false && tryWebInstall()) return;
+
+    // 機能別ページを本体アプリの中で開いていて、ここから直接追加できない場合は
+    // 追加画面をChromeで開く（機能のメイン画面に飛んで終わりにしない）
+    if (MODE && isStandalone() && fromUser !== false) {
+      window.sosOpenAddInChrome();
+      return;
     }
+    showManualInstallHelp();
   };
+
+  // ---------- 機能別アプリの追加画面（?add=1） ----------
+  // 一覧（app/）から来たら、機能のメイン画面ではなく必ずこの画面を出す
+  function showAddScreen() {
+    if (params.get('add') !== '1' || document.getElementById('sosAddScreen')) return;
+    var name = installName();
+    var icon = MODE ? 'app/' + MODE + '/icon-192.png' : 'icons/icon-192.png';
+    var d = document.createElement('div');
+    d.id = 'sosAddScreen';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', name + 'のショートカットをホーム画面に置く');
+    d.style.cssText = 'position:fixed;inset:0;z-index:99990;overflow:auto;background:#0a0c10;color:#fff;padding:28px 18px 40px;box-sizing:border-box;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
+    d.innerHTML = '<div style="max-width:520px;margin:0 auto;text-align:center">'
+      + '<img src="' + icon + '" alt="" width="104" height="104" style="border-radius:24px">'
+      + '<h2 style="font-size:26px;margin:14px 0 4px">「' + name + '」のショートカットを<br>ホーム画面に置く</h2>'
+      + '<p style="opacity:.85;margin:0 0 18px">ショートカットアイコンになり、押すとこの機能がすぐ開きます。設定は本体と共通です。</p>'
+      + '<div id="sosAddStatus" aria-live="polite" style="background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;margin:0 0 16px;line-height:1.7;text-align:left">'
+      + (isIOS
+          ? '📲 画面下の共有ボタン（□に↑）→「<b>ホーム画面に追加</b>」→「追加」を選んでください。'
+          : isStandalone()
+            ? 'いまはSOSアプリの中で開いています。下のボタンを押すと、ショートカット画面をChromeで開きます。'
+            : '下の「<b>ホーム画面にショートカットを置く</b>」を押してください。確認画面では「インストール」と表示されることがありますが、置かれるのはこの機能のショートカットです。')
+      + '</div>'
+      + '<button type="button" id="sosAddBtn" onclick="sosInstall()" style="display:block;width:100%;padding:18px;border:0;border-radius:14px;background:#b71c1c;color:#fff;font:inherit;font-size:20px;font-weight:900;cursor:pointer">📲 ホーム画面にショートカットを置く</button>'
+      + (isIOS ? '<button type="button" onclick="sosOpenBrowser(location.origin + location.pathname + \'?add=1\')" style="display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#37474f;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer">🧭 Safariで開き直す（共有ボタンに「ホーム画面に追加」がないとき）</button>' : '')
+      + '<p style="font-size:13.5px;opacity:.8;line-height:1.6;margin:10px 0 0;text-align:left">「ホーム画面に追加」や「インストール」が出ないときは、アプリの中のブラウザで開いています。' + (isIOS ? '右下のコンパスのボタン（「Safariで開く」）で、Safariで開き直してください。' : '右上の︙ →「Chromeで開く」で、Chromeで開き直してください。') + '</p>'
+      + (isAndroid ? '<button type="button" onclick="sosOpenAddInChrome()" style="display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#37474f;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer">🌐 Chromeで開く</button>' : '')
+      + '<button type="button" id="sosAddCopy" style="display:block;width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#37474f;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer">📋 アドレスをコピー</button>'
+      + '<button type="button" id="sosAddList" style="display:block;width:100%;margin-top:18px;padding:14px;border:2px solid #546e7a;border-radius:12px;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer">◀ 一覧に戻って、ほかの機能も置く</button>'
+      + '<button type="button" id="sosAddOpen" style="display:block;width:100%;margin-top:10px;padding:12px;border:0;background:transparent;color:#90caf9;font:inherit;font-size:15px;cursor:pointer">置かずに「' + name + '」画面を開く</button>'
+      + '</div>';
+    document.body.appendChild(d);
+    document.getElementById('sosAddList').addEventListener('click', function () {
+      var hub = 'https://bousai0111.net/app/';
+      if (isStandalone() && isAndroid) {
+        // 置いた直後のアプリの中で一覧を開くと次の確認画面が出ないため、Chromeで開き直す
+        setAddStatus('🌐 <b>一覧をChromeで開いています…</b><br>切り替わらないときは、Chromeで bousai0111.net/app/ を開いてください。');
+        var left = false;
+        var mark = function () { left = true; };
+        document.addEventListener('visibilitychange', mark);
+        window.addEventListener('pagehide', mark);
+        location.href = 'intent://bousai0111.net/app/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(hub) + ';end';
+        setTimeout(function () {
+          document.removeEventListener('visibilitychange', mark);
+          window.removeEventListener('pagehide', mark);
+          if (!left && document.visibilityState === 'visible') location.href = hub;
+        }, 1500);
+        return;
+      }
+      location.href = location.hostname === 'bousai0111.net' ? '/app/' : hub;
+    });
+    document.getElementById('sosAddOpen').addEventListener('click', function () {
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      d.remove();
+    });
+    document.getElementById('sosAddCopy').addEventListener('click', function () {
+      var b = this, url = installPageUrl();
+      var ok = function () { b.textContent = '✅ コピーしました（Chromeに貼り付けて開いてください）'; };
+      try { navigator.clipboard.writeText(url).then(ok, function () { prompt('このアドレスをコピーしてください', url); }); }
+      catch (e) { prompt('このアドレスをコピーしてください', url); }
+    });
+    if (window.__sosInstalled && MODE) {
+      var ab = document.getElementById('sosAddBtn');
+      if (ab) ab.style.display = 'none';
+      setAddStatus('✅ <b>この機能のショートカットは置いてあります。</b><br>ホーム画面の「' + name + '」アイコンから開けます。ほかの機能は一覧から置けます。');
+    } else if (deferred || window.__sosDeferredPrompt) {
+      setAddStatus('✅ <b>準備ができました。</b>下の「ホーム画面にショートカットを置く」を押してください。');
+    }
+    if (isAndroid && !isStandalone()) {
+      setTimeout(function () {
+        var b = document.getElementById('sosAddBtn');
+        if (!b || b.style.display === 'none' || deferred || window.__sosDeferredPrompt || window.__sosInstalled) return;
+        setAddStatus('下の「<b>ホーム画面にショートカットを置く</b>」を押してください。<br>確認画面が出ないときは、Chrome右上の<b>︙メニュー →「ホーム画面に追加」→「インストール」</b>で置けます（2つ目以降はこちらが必要な端末があります）。');
+      }, 4000);
+    }
+  }
 
   // サイトの「アプリとして入れる」ボタンから来たとき（?install=1）は案内を自動表示
   try {
+    showAddScreen();
     if (inOtherApp || inAppBrowser) {
-      window.sosInstall();
+      window.sosInstall(false);
     } else if (params.get('install') === '1' && !isStandalone()) {
-      setTimeout(function () { if (!deferred) window.sosInstall(); }, 1500);
+      setTimeout(function () {
+        if (deferred || window.__sosDeferredPrompt) {
+          showHelp('✅ <b>準備ができました</b><button type="button" class="sos-btn red" style="margin:8px 0" onclick="sosInstall()">📲 インストールする</button>');
+        } else window.sosInstall(false);
+      }, 1500);
     }
   } catch (e) {}
 })();
@@ -4173,30 +4445,72 @@
   // 機能ごとのホーム画面アイコン：app/〜/ の入口ページで追加する
   // 機能ごとの専用アプリ：追加用のアドレスと手順を表示する（アドレスをChrome/Safariで開いて追加するのが確実）
   var APPN = { night: '夜道モード', drive: 'ドライブモード', mimamori: '見守りモード', sec: '防犯モード', quake: '地震検知', fall: '転倒検知', phone: '電話対応ガイダンス', chikan: '痴漢撃退', beacon: 'SOSビーコン（単独鳴動）', hub: '機能別アプリの一覧' };
+  // 「機能ごとにホーム画面に置く」：一覧ページをブラウザでそのまま開く
+  // 本物のブラウザ（Android：Chrome、iPhone：Safari）で開く。
+  // アプリの中から普通に開くと「アプリ内のブラウザ」になり、ホーム画面に追加できないため。
+  // Android：intent で Chrome を指定 → 動かなければ別ウィンドウ。iPhone：x-safari- で Safari を指定 → 動かなければ普通に開く
+  window.sosOpenBrowser = function (url) {
+    var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
+    var left = false, mark = function () { left = true; };
+    document.addEventListener('visibilitychange', mark); window.addEventListener('pagehide', mark);
+    var after = function (fn) { setTimeout(function () { document.removeEventListener('visibilitychange', mark); window.removeEventListener('pagehide', mark); if (!left && document.visibilityState === 'visible') fn(); }, 1600); };
+    if (and) {
+      location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      after(function () { var w = null; try { w = window.open(url, '_blank'); } catch (e) {} if (!w) location.href = url; });
+    } else if (ios) {
+      location.href = 'x-safari-' + url;
+      after(function () { location.href = url; });
+    } else { var w2 = null; try { w2 = window.open(url, '_blank'); } catch (e) {} if (!w2) location.href = url; }
+  };
+  window.sosOpenHub = function () {
+    var url = 'https://bousai0111.net/app/', ua = navigator.userAgent || '', sa = false;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
+    try { sa = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) {}
+    if (/Line\//i.test(ua)) { location.href = url + '?openExternalBrowser=1'; return; }
+    if (sa) { window.sosOpenBrowser(url); return; }
+    if (sa && and) {
+      location.href = 'intent://bousai0111.net/app/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 1500);
+      return;
+    }
+    if (sa && ios) {
+      location.href = 'x-safari-' + url;
+      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 1500);
+      return;
+    }
+    location.href = url;
+  };
   window.sosAppAdd = function (k) {
     var hub = k === 'hub', url = 'https://bousai0111.net/app/' + (hub ? '' : k + '/?add=1'), ua = navigator.userAgent || '', sa = false;
     var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(ua);
     try { sa = !!navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches; } catch (e) {}
-    var open = and ? 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end' : url;
+    var inChrome = and && /Chrome\//.test(ua) && !/EdgA\/|SamsungBrowser|OPR\/|Line\//.test(ua) && !sa;
+    var open = and ? (inChrome || sa ? url : /Line\//.test(ua) ? url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1' : 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;component=com.android.chrome/com.google.android.apps.chrome.Main;S.browser_fallback_url=' + encodeURIComponent(url) + ';end') : (ios && !sa && !/Safari\//.test(ua.replace(/CriOS\/[\d.]+/, '')) ? 'x-safari-' + url : url);   // Chrome自身では通常リンク、LINEは外部ブラウザ用パラメータ、それ以外は明示コンポーネントのintentでChromeへ
     var br = ios ? 'Safari' : 'Chrome', d = document.getElementById('sosAppAddDlg');
     // 一覧：ブラウザで bousai0111.net を開いているなら、そのまま移る
     if (hub && !sa && location.hostname === 'bousai0111.net') { location.href = '/app/'; return; }
     if (!d) { d = document.createElement('div'); d.id = 'sosAppAddDlg'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'ホーム画面に置く'); document.body.appendChild(d); }
-    d.innerHTML = '<div class="aa-box"><h3>📲 ' + (hub ? '機能ごとにホーム画面に置く' : '「' + APPN[k] + '」をホーム画面に置く') + '</h3>'
+    d.innerHTML = '<div class="aa-box"><h3>📲 ' + (hub ? '機能ごとにホーム画面にショートカットを置く' : '「' + APPN[k] + '」のショートカットをホーム画面に置く') + '</h3>'
       + (hub ? '<p>夜道・痴漢撃退・SOSビーコンなど、使う機能だけのアイコンを並べて追加できる一覧ページです。下のアドレスを <b>' + br + '</b> で開いてください。</p>'
              : '<p>「' + APPN[k] + '」だけの専用アプリとして追加します。下のアドレスを <b>' + br + '</b> で開いて追加してください。</p>')
       + '<div class="aa-url">' + url + '</div>'
-      + '<a class="sos-btn red aa-b" href="' + open + '"' + (sa || and ? '' : ' target="_blank" rel="noopener"') + '>▶ ' + br + 'で開く</a>'
+      + '<a class="sos-btn red aa-b" id="sosAppAddOpen" href="' + open + '"' + (sa || !and ? ' target="_blank" rel="noopener"' : '') + '>▶ ' + br + 'で開く</a>'
       + '<button type="button" class="sos-btn gray aa-b" id="sosAppAddCopy">📋 アドレスをコピー</button>'
       + '<ol class="aa-steps">'
       + (ios ? '<li>上の「Safariで開く」を押す（開かないときは、アドレスをコピーして <b>Safari</b> のアドレス欄に貼り付けて開く）</li><li>画面下の共有ボタン（□に↑）→「<b>ホーム画面に追加</b>」→「追加」</li>'
-             : '<li>上の「Chromeで開く」を押す（開かないときは、アドレスをコピーして <b>Chrome</b> のアドレス欄に貼り付けて開く）</li><li>' + (hub ? '一覧から置きたい機能を押す →「<b>📲 ホーム画面に追加する</b>」を押す' : '開いた画面の「<b>📲 ホーム画面に追加する</b>」を押す') + '（押せないときは、右上の「︙」→「ホーム画面に追加」または「アプリをインストール」）</li>')
+             : '<li>上の「Chromeで開く」を押す（開かないときは、アドレスをコピーして <b>Chrome</b> のアドレス欄に貼り付けて開く）</li><li>' + (hub ? '一覧から置きたい機能を押す →「<b>📲 ホーム画面にショートカットを置く</b>」を押す' : '開いた画面の「<b>📲 ホーム画面にショートカットを置く</b>」を押す') + '（押せないときは、右上の「︙」→「ホーム画面に追加」または「アプリをインストール」）</li>')
       + (hub ? '<li>追加したら「◀ 一覧に戻る」で、ほかの機能も続けて追加できます</li></ol>' : '<li>ホーム画面にできた「' + APPN[k] + '」のアイコンから開く</li></ol>')
-      + (hub ? '' : '<p class="aa-note">ほかの機能もまとめて置くなら <a href="#" onclick="sosAppAdd(\'hub\');return false" style="color:#90caf9">機能別アプリの一覧</a> が便利です。</p>')
+      + (hub ? '' : '<p class="aa-note">ほかの機能もまとめて置くなら <a href="#" onclick="sosOpenHub();return false" style="color:#90caf9">機能別アプリの一覧</a> が便利です。</p>')
+      + '<p class="aa-note">開いた画面に「ホーム画面に追加」や「インストール」が出ないときは、アプリの中のブラウザで開いています。' + (ios ? '画面の右下の<b>コンパスのボタン</b>（または「Safariで開く」）を押して、Safariで開き直してください。' : '画面の右上の<b>︙</b> →「<b>Chromeで開く</b>」を押して、Chromeで開き直してください。') + '</p>'
       + '<p class="aa-note">うまく追加できない・すぐこの画面に戻ってしまうとき：前に入れた赤い「SOS」アイコンを長押し →「アンインストール（削除）」してから、もう一度やり直してください（顔の登録や通知の設定は消えません。「データも削除」と聞かれたら、削除しない方を選んでください）。</p>'
       + (/(^|\.)bousai0111\.info$/.test(location.hostname) ? '<p class="aa-note">※ 専用アプリは bousai0111.net で動きます。ここ（bousai0111.info）とは設定が別なので、専用アプリの中で設定してください。</p>' : '')
       + '<button type="button" class="sos-btn gray aa-b" onclick="document.getElementById(\'sosAppAddDlg\').classList.remove(\'show\')">閉じる</button></div>';
     d.classList.add('show');
+    document.getElementById('sosAppAddOpen').addEventListener('click', function (e) {
+      if (sa) { e.preventDefault(); window.sosOpenBrowser(url); return; }
+      if (open === url) return;
+      setTimeout(function () { if (document.visibilityState === 'visible') location.href = url; }, 1500);
+    });
     document.getElementById('sosAppAddCopy').addEventListener('click', function () {
       var b = this, ok = function () { b.textContent = '✅ コピーしました'; };
       try { navigator.clipboard.writeText(url).then(ok, function () { prompt('このアドレスをコピーしてください', url); }); } catch (e) { prompt('このアドレスをコピーしてください', url); }
@@ -5507,73 +5821,6 @@
   .sos-light .sos-tile.t-install{ background:#fff; color:#8e0f0f; border-color:#a31515; }
 </style>
 <script src="talk.js"></script>
-
-<div id="sosAddOv" role="dialog" aria-label="ホーム画面に追加" style="display:none">
-<style>
-  #sosAddOv{ position:fixed; inset:0; z-index:2147482000; overflow:auto; background:#0a0c10; color:#fff; font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.7; }
-  #sosAddOv main{ max-width:480px; margin:0 auto; padding:24px 18px 40px; text-align:center; }
-  #sosAddOv img{ width:112px; height:112px; border-radius:24px; }
-  #sosAddOv h1{ font-size:22px; margin:12px 0 4px; } #sosAddOv p{ margin:8px 0; }
-  #sosAddOv .b{ display:block; width:100%; box-sizing:border-box; margin:12px 0; padding:16px; border:0; border-radius:14px; font:inherit; font-size:19px; font-weight:800; text-decoration:none; color:#fff; background:#004d40; cursor:pointer; }
-  #sosAddOv .b[disabled]{ opacity:.45; } #sosAddOv .g{ background:#37474f; font-size:16px; padding:12px; }
-  #sosAddOv .box{ text-align:left; background:#161b22; border:1px solid #30363d; border-radius:12px; padding:12px 14px; margin:14px 0; font-size:16px; }
-  #sosAddOv .box b{ color:#ffd54f; } #sosAddSt{ min-height:1.6em; font-weight:700; color:#a5d6a7; }
-</style>
-<main>
-  <img src="app/fall/icon-512.png" alt="">
-  <h1>「転倒検知」をホーム画面に置く</h1>
-  <p>転んで動けないときに警報で知らせる。<br>「転倒検知」だけの専用アプリとして追加します。ほかの機能のアイコンとは別に、いくつでも追加できます。</p>
-  <div class="box" id="sosAddApp" style="display:none"><b>いまは、SOSビーコンのアプリの中で開いています。</b>アプリの中からはホーム画面に追加できないため、ブラウザで開いてください。
-    <a class="b" id="sosAddChrome" href="#">🌐 Chromeで開いて追加する</a>
-    <span id="sosAddLoop" style="display:block;margin-top:6px"><b>Chromeに切り替わらず、この画面に戻ってくるとき</b>：前に入れた赤い「SOS」アイコンが古い設定のまま残っています。ホーム画面の「SOS」アイコンを長押し →「アンインストール（削除）」してから、Chromeで <b>bousai0111.net</b> を開き直して入れ直してください（顔の登録や通知の設定は消えません。「データも削除」と聞かれたら、削除しない方を選んでください）。</span>
-    <span id="sosAddIosApp"><b>iPhone</b>：下のボタンでアドレスをコピーし、<b>Safari</b>のアドレス欄に貼り付けて開いてから、共有ボタン（□に↑）→「ホーム画面に追加」を選んでください。<button class="b g" id="sosAddCopy" type="button">📋 アドレスをコピー</button></span></div>
-  <button class="b" id="sosAddBtn" type="button" disabled>📲 ホーム画面に追加する</button>
-  <div id="sosAddSt" aria-live="polite"></div>
-  <div class="box" id="sosAddAnd"><b>Android（Chrome）</b>：上のボタンが押せないときは、右上の「︙」→「<b>ホーム画面に追加</b>」または「<b>アプリをインストール</b>」を選んでください。</div>
-  <div class="box" id="sosAddIos"><b>iPhone・iPad（Safari）</b>：画面下の共有ボタン（□に↑）→「<b>ホーム画面に追加</b>」→ 右上の「追加」を押してください。</div>
-  <div class="box" id="sosAddInapp" style="display:none">LINEなどのアプリ内で開いています。右上のメニューから「<b>ブラウザで開く</b>」（Androidは Chrome、iPhoneは Safari）を選んでから追加してください。</div>
-  <a class="b g" id="sosAddHub" href="app/" style="display:none">◀ 一覧に戻って、ほかの機能も追加する</a>
-  <button class="b g" id="sosAddClose" type="button">▶ このまま「転倒検知」を使う</button>
-  <p style="font-size:14px;opacity:.8">本体のSOSビーコンと同じ設定（顔の登録・通知など）をそのまま使います。</p>
-</main>
-<script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); }, ua = navigator.userAgent, dp = null, sa = false;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; var b = $('sosAddBtn'); if (b) b.disabled = false; });
-  // 一覧ページで「追加済み」と出すための印（この端末の中だけ）
-  function mark() { try { localStorage.setItem('dwa_sos_app_fall', String(Date.now())); } catch (e) {} }
-  window.addEventListener('appinstalled', mark);
-  try { if (['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; }) || navigator.standalone) mark(); } catch (e) {}
-  if (!/[?&]add=1/.test(location.search)) return;
-  try { sa = !!navigator.standalone || ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; }); } catch (e) {}
-  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var self = location.origin + location.pathname + '?add=1';
-  $('sosAddOv').style.display = 'block';
-  $(ios ? 'sosAddAnd' : 'sosAddIos').style.display = 'none';
-  if (/bousai0111\.info/.test(document.referrer)) { var n = document.createElement('p'); n.style.cssText = 'font-size:15px;color:#ffd54f'; n.textContent = '※ この専用アプリは bousai0111.net で動きます。bousai0111.info/sos とは設定（顔の登録・通知など）が別なので、専用アプリの中で設定してください。'; $('sosAddBtn').parentNode.insertBefore(n, $('sosAddBtn')); }
-  if (/Line\/|FBAN|FBAV|Instagram|Twitter|YJApp/i.test(ua)) $('sosAddInapp').style.display = 'block';
-  if (ios) $('sosAddBtn').style.display = 'none';
-  if (/[?&]hub=1/.test(location.search) && !sa) $('sosAddHub').style.display = 'block';
-  if (sa) {   // 本体アプリの中から来た
-    $('sosAddApp').style.display = 'block'; $('sosAddBtn').style.display = 'none'; $('sosAddAnd').style.display = 'none'; $('sosAddIos').style.display = 'none';
-    if (ios) $('sosAddChrome').style.display = 'none'; else $('sosAddIosApp').style.display = 'none';
-    $('sosAddChrome').href = 'intent://' + self.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(self) + ';end';
-    $('sosAddCopy').addEventListener('click', function () {
-      var ok = function () { $('sosAddCopy').textContent = '✅ コピーしました（Safariに貼り付けてください）'; };
-      try { navigator.clipboard.writeText(self).then(ok, function () { prompt('このアドレスをコピーしてください', self); }); } catch (e) { prompt('このアドレスをコピーしてください', self); }
-    });
-  }
-  $('sosAddBtn').addEventListener('click', function () {
-    if (!dp) return; dp.prompt();
-    dp.userChoice.then(function (c) { $('sosAddSt').textContent = c && c.outcome === 'accepted' ? '✅ 追加しています。ホーム画面を確認してください。' : '追加しませんでした。'; dp = null; $('sosAddBtn').disabled = true; });
-  });
-  // Chromeで開いているのに追加できないとき（古い設定の本体アプリが範囲を持っている）
-  if (!ios && !sa) setTimeout(function () { if (!dp) { $('sosAddSt').innerHTML = '⚠️ Chromeが「すでに入っている」と判断しています。<br>前に入れた赤い「SOS」アイコンを一度削除（アンインストール）してから、このページを開き直してください。顔の登録や通知の設定は消えません。'; $('sosAddSt').style.color = '#ffd54f'; } }, 5000);
-  window.addEventListener('appinstalled', function () { $('sosAddSt').textContent = '✅ ホーム画面に「転倒検知」を追加しました。'; if (/[?&]hub=1/.test(location.search)) { var h = $('sosAddHub'); h.style.background = '#004d40'; h.style.fontSize = '19px'; } });
-  $('sosAddClose').addEventListener('click', function () { $('sosAddOv').style.display = 'none'; try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} });
-})();
-</script>
-</div>
 <!-- ===== 近くを探す・緊急対応マニュアル（ページ内で完結・通信が無くても開ける） ===== -->
 <style>
   .sos-aid{ display:flex; gap:8px; margin:-4px 0 12px; }
@@ -6594,7 +6841,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var GAS = 'https://script.google.com/macros/s/AKfycbxRRyKP9FQUHksESg7pr3goU41OCSFMbw_pdmBHMqx4O7-daxQLfsOCXbfOMrdF_l0VaA/exec', APP_VER = '2026.12.16.14';
+  var GAS = 'https://script.google.com/macros/s/AKfycbxRRyKP9FQUHksESg7pr3goU41OCSFMbw_pdmBHMqx4O7-daxQLfsOCXbfOMrdF_l0VaA/exec', APP_VER = '2026.12.16.15';
   window.SOS_APP_VER = APP_VER;
   var READY = /^https:\/\/script\.google(usercontent)?\.com\//.test(GAS) || /^http:\/\/localhost:\d+\//.test(GAS);
   var $ = function (id) { return document.getElementById(id); }, MODE = window.__sosMode || '';
