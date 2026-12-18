@@ -5653,28 +5653,55 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
   #section-top .udh-al[class*="kh-"] .udh-al-m{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.3; }
   #section-top .udh-al .udh-al-sh{ min-width:40px; height:28px; font-size:13px; }
 }
-/* トップの詳細欄 */
-.ud-kh{ grid-column:1 / -1; background:#FFFFFF; border:2px solid #14171C; border-radius:6px; overflow:hidden; color:#14171C; font-family:var(--user-font); margin:0 0 4px; }
+/* 緊急記事（ヘッダー直下） */
+.ud-kh{ display:block; box-sizing:border-box; width:calc(100% - 48px); max-width:1232px; margin:16px auto 8px; background:#FFFFFF; border:2px solid #14171C; border-radius:6px; overflow:hidden; color:#14171C; font-family:var(--user-font); position:relative; z-index:1; }
 .ud-kh[hidden]{ display:none; }
-.ud-kh-band{ display:flex; align-items:center; gap:12px; padding:12px 20px; background:#FFE600; }
+.ud-kh-band{ display:flex; align-items:center; gap:14px; padding:14px 22px; background:#FFE600; }
 .ud-kh.kh-warning .ud-kh-band{ background:#FF2800; }
 .ud-kh.kh-checking .ud-kh-band{ background:#FAE696; }
-.ud-kh-tag{ flex:none; background:#14171C; color:#FFE600; font-weight:700; font-size:14px; padding:3px 10px; border-radius:3px; }
+.ud-kh-tag{ flex:none; background:#14171C; color:#FFE600; font-weight:700; font-size:14px; padding:4px 10px; border-radius:3px; }
 .ud-kh.kh-warning .ud-kh-tag{ color:#FFFFFF; }
-.ud-kh-title{ margin:0; font-size:22px; line-height:1.35; font-weight:700; }
-.ud-kh-body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:16px; }
-.ud-kh-lead{ margin:0; font-size:16px; line-height:1.8; }
-.ud-kh-dl{ margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 20px; background:#F3F4F6; border-radius:6px; padding:14px 16px; }
+.ud-kh-title{ margin:0; font-size:24px; line-height:1.35; font-weight:700; }
+.ud-kh-body{ padding:18px 22px 22px; display:flex; flex-direction:column; gap:20px; }
+.ud-kh-meta{ margin:0; font-size:13px; color:#4B5361; }
+.ud-kh-lead{ margin:-8px 0 0; font-size:17px; line-height:1.85; font-weight:700; }
+.ud-kh-fig{ margin:0; border:1px solid #C9CED6; border-radius:6px; padding:10px; background:#FFFFFF; }
+.ud-kh-figs{ display:grid; grid-template-columns:36fr 30fr 30fr; gap:8px; }
+.ud-kh-figs svg{ display:block; width:100%; height:auto; font-family:var(--user-font); }
+.ud-kh-figs svg + svg{ border-left:1px solid #C9CED6; }
+.ud-kh-fig figcaption{ margin-top:6px; font-size:12px; color:#4B5361; }
+.ud-kh-sec{ display:flex; flex-direction:column; gap:10px; }
+.ud-kh-h{ margin:0; font-size:20px; font-weight:700; padding-bottom:6px; border-bottom:2px solid #14171C; }
+.ud-kh-dl{ margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 20px; background:#F3F4F6; border-radius:6px; padding:14px 16px; }
 .ud-kh-dl dt{ font-size:13px; color:#4B5361; }
-.ud-kh-dl dd{ margin:2px 0 0; font-size:16px; font-weight:700; line-height:1.5; }
-.ud-kh-h{ margin:0; font-size:18px; font-weight:700; }
-.ud-kh-acts{ margin:0; padding-left:1.4em; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.7; }
-.ud-kh-note{ margin:0; font-size:14px; line-height:1.7; color:#4B5361; }
+.ud-kh-dl dd{ margin:2px 0 0; font-size:16px; font-weight:700; line-height:1.55; }
+.ud-kh-list{ margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:6px; font-size:16px; line-height:1.75; }
+.ud-kh-cols{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.ud-kh-col{ border:1px solid #C9CED6; border-radius:6px; padding:14px 16px; }
+.ud-kh-col h4{ margin:0 0 8px; font-size:16px; color:#0E2E50; }
+.ud-kh-col .ud-kh-list{ font-size:15px; }
+.ud-kh-col-em{ border:2px solid #14171C; background:#FFFBD6; }
+.ud-kh-note{ margin:0; font-size:15px; line-height:1.7; color:#14171C; background:#EEF3F9; border-radius:6px; padding:10px 14px; }
 .ud-kh-links{ display:flex; flex-wrap:wrap; gap:10px; }
-.ud-kh-links a{ display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border:2px solid #0E2E50; border-radius:6px; color:#0E2E50; font-weight:700; text-decoration:none; }
-.ud-kh-links a:hover{ background:#EEF3F9; }
-@media (max-width:960px){ .ud-kh-dl{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:520px){ .ud-kh-band{ padding:10px 14px; } .ud-kh-title{ font-size:18px; } .ud-kh-body{ padding:14px; } .ud-kh-dl{ grid-template-columns:minmax(0,1fr); } .ud-kh-lead,.ud-kh-acts{ font-size:15px; } }
+.ud-kh-btn{ display:inline-flex; align-items:center; min-height:48px; padding:0 18px; border:2px solid #0E2E50; border-radius:6px; background:#0E2E50; color:#FFFFFF; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+.ud-kh-btn.ud-kh-ext{ background:#FFFFFF; color:#0E2E50; }
+.ud-kh-btn:hover{ filter:brightness(1.12); }
+.ud-kh.is-nankai .kh-hk{ display:none; }
+.ud-kh.is-hk .kh-nk{ display:none; }
+@media (max-width:960px){ .ud-kh-dl{ grid-template-columns:repeat(2,minmax(0,1fr)); } .ud-kh-cols{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:640px){
+  .ud-kh{ width:calc(100% - 16px); margin:10px auto 6px; }
+  .ud-kh-band{ padding:10px 14px; align-items:flex-start; flex-direction:column; gap:6px; }
+  .ud-kh-title{ font-size:19px; }
+  .ud-kh-body{ padding:14px; gap:16px; }
+  .ud-kh-lead{ font-size:15px; }
+  .ud-kh-figs{ grid-template-columns:minmax(0,1fr); }
+  .ud-kh-figs svg{ max-width:360px; margin:0 auto; }
+  .ud-kh-figs svg + svg{ border-left:0; border-top:1px solid #C9CED6; padding-top:6px; }
+  .ud-kh-dl{ grid-template-columns:minmax(0,1fr); }
+  .ud-kh-list{ font-size:15px; }
+  .ud-kh-btn{ flex:1 1 calc(50% - 5px); justify-content:center; text-align:center; padding:0 8px; font-size:14px; }
+}
 </style>
 <script>
 /* ===== 後発地震注意情報・南海トラフ臨時情報・震度5弱以上の地震（最大3日間）を表示する
@@ -5742,6 +5769,8 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
         info.origin = ot;
         info.preArea = o && o.Hypocenter && o.Hypocenter.Area && o.Hypocenter.Area.Name || (pre && pre.anm) || '';
         info.preMag = latestMag(list, pre && pre.eid) || (o && o.Magnitude) || '';
+        try{ info.tsunami = q.Body.Comments.ForecastComment.Text.split('\n')[0]; }catch(err){ info.tsunami=''; }
+        try{ var it=q.Head.Headline.Information[0].Item[0]; var ar=[].concat(it.Areas.Area); info.maxi='震度'+it.Kind.Name.replace('震度','').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})+'（'+ar.slice(0,3).map(function(a){return a.Name;}).join('・')+(ar.length>3?' など':'')+'）'; }catch(err){ info.maxi=''; }
         info.end = nextMidnight(ot + 7*86400000);
         info.short = '北海道・三陸沖後発地震注意情報';
         info.region = '北海道・三陸沖';
@@ -5795,7 +5824,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
     if(!box || !sec) return;
     var key=JSON.stringify([adv&&[adv.ttl,adv.at,adv.level,adv.end], strong.list.map(function(e){return [e.eid,e.maxi,e.mag];}), strong.more]);
     if(key===lastKey) return; lastKey=key;
-    box.textContent=''; sec.textContent='';
+    box.textContent='';
     if(adv){
       var b=el('button','udh-al kh-'+adv.level); b.type='button';
       b.appendChild(el('span','udh-al-tag', adv.nankai ? '南海トラフ臨時情報' : '後発地震注意情報'));
@@ -5826,39 +5855,29 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
     try{ if(window.syncTopbarHeight){ requestAnimationFrame(function(){ window.syncTopbarHeight(); }); setTimeout(function(){ window.syncTopbarHeight(); }, 120); } }catch(err){}
   }
   function buildSection(sec, adv){
-    sec.className='ud-kh kh-'+adv.level;
-    var band=el('div','ud-kh-band');
-    band.appendChild(el('span','ud-kh-tag', adv.nankai ? '南海トラフ臨時情報' : '後発地震注意情報'));
-    var h=el('h2','ud-kh-title', (adv.nankai ? adv.short : '北海道・三陸沖後発地震注意情報') + 'が発表されています'); h.id='udKhTitle';
-    band.appendChild(h); sec.appendChild(band);
-    var body=el('div','ud-kh-body');
-    if(adv.head) body.appendChild(el('p','ud-kh-lead', adv.head));
-    var dl=el('dl','ud-kh-dl');
-    function row(k,v){ var d=el('div'); d.appendChild(el('dt',null,k)); d.appendChild(el('dd',null,v)); dl.appendChild(d); }
-    row('発表', fmt(adv.at));
-    if(!adv.nankai) row('きっかけの地震', (adv.preArea||'—') + (adv.preMag?'　M'+adv.preMag:'') + (adv.origin?'（'+fmt(adv.origin)+'）':''));
-    else row('情報の種類', adv.kind);
-    row('呼びかけ期間の目安', fmtEnd(adv.end) + 'まで');
-    row('とくに注意する地域', adv.nankai ? '南海トラフ沿いの地域（自治体の呼びかけに従う）' : '北海道から千葉県の太平洋側');
-    body.appendChild(dl);
-    body.appendChild(el('h3','ud-kh-h','この期間にすること'));
-    var ul=el('ol','ud-kh-acts');
-    var acts = adv.nankai && adv.level==='warning'
-      ? ['自治体から事前避難の呼びかけがある地域の方は、それに従って避難してください。','それ以外の地域も、家具の固定・避難場所や避難経路・備蓄を確認し、揺れや津波警報ですぐ逃げられるようにしてください。','ふだんの生活は、安全に気をつけながら続けてください。']
-      : ['家具の固定、避難場所と避難経路、水や食料などの備蓄を、もう一度確認してください。','すぐに逃げられる服装で寝る、非常持出品を手元に置くなど、揺れを感じたり津波警報が出たりしたら直ちに避難できるようにしてください。','ふだんの生活や仕事は続けて構いません。国や自治体から事前に避難する呼びかけはありません。'];
-    acts.forEach(function(t){ ul.appendChild(el('li',null,t)); });
-    body.appendChild(ul);
-    body.appendChild(el('p','ud-kh-note', adv.nankai
-      ? 'この情報は、巨大地震が必ず起きることを知らせるものではありません。期間は気象庁の発表時刻から計算した目安で、正式な期間や変更は政府・自治体が発表します。'
-      : 'この情報は、巨大地震が必ず起きることを知らせるものではありません。実際に後発地震が起きる確率は百回に1回程度ですが、起きたときの被害が大きいため備えを呼びかけています。期間はきっかけの地震から1週間をもとにした目安で、正式な終了は政府が発表します。'));
-    var lk=el('div','ud-kh-links');
-    function a(href,t){ var x=el('a',null,t); x.href=href; x.target='_blank'; x.rel='noopener'; lk.appendChild(x); }
-    if(adv.nankai){ a('https://www.data.jma.go.jp/eew/data/nteq/','気象庁の発表（全文）'); a('https://www.bousai.go.jp/jishin/nankai/rinji/index.html','内閣府の解説'); }
-    else { a('https://www.data.jma.go.jp/eew/data/nceq/','気象庁の発表（全文）'); a('https://www.bousai.go.jp/jishin/nihonkaiko_chishima/hokkaido/index5.html','内閣府：とるべき行動'); }
-    body.appendChild(lk);
-    sec.appendChild(body);
+    sec.className='ud-kh kh-'+adv.level+(adv.nankai?' is-nankai':' is-hk');
+    function set(k, v){ var n=sec.querySelectorAll('[data-k="'+k+'"]'); for(var i=0;i<n.length;i++) n[i].textContent=v; }
+    set('tag', '緊急記事');
+    set('title', adv.nankai ? adv.short : '北海道・三陸沖後発地震注意情報');
+    set('head', adv.head || '');
+    set('at', fmt(adv.at)); set('at2', fmt(adv.at));
+    set('end', fmtEnd(adv.end) + 'まで（正式な終了は政府が発表）');
+    set('area', adv.nankai ? '南海トラフ沿いの地域（自治体の呼びかけに従ってください）' : '北海道から千葉県の太平洋側（とくに沿岸部）');
+    set('kind', adv.kind || '');
+    set('quake', (adv.preArea||'—') + (adv.preMag?'　M'+adv.preMag:'') + (adv.origin?'（'+fmt(adv.origin)+'）':''));
+    set('maxi', adv.maxi || '—');
+    set('tsunami', adv.tsunami || '—');
+    set('figQuake', (adv.origin? shortAt(adv.origin)+' ' : '') + (adv.preArea||'') + (adv.preMag?' M'+adv.preMag:''));
+    set('figOrigin', adv.origin ? fmt(adv.origin) : '--');
+    set('figAt', fmt(adv.at));
+    set('figEnd', fmtEnd(adv.end));
+    set('note', adv.nankai && adv.level==='warning'
+      ? '事前避難の呼びかけがある地域の方は、自治体の指示に従って避難してください。それ以外の地域では、安全に気をつけながらふだんの生活を続けてください。'
+      : 'ふだんの生活や仕事は続けて構いません。国や自治体から事前に避難する呼びかけはありません。詳しい対応は、お住まいの自治体の呼びかけに従ってください。');
+    var jl=sec.querySelector('[data-k="jmaLink"]'), cl=sec.querySelector('[data-k="cabLink"]');
+    if(jl) jl.href = adv.nankai ? 'https://www.data.jma.go.jp/eew/data/nteq/' : 'https://www.data.jma.go.jp/eew/data/nceq/';
+    if(cl){ cl.href = adv.nankai ? 'https://www.bousai.go.jp/jishin/nankai/rinji/index.html' : 'https://www.bousai.go.jp/jishin/nihonkaiko_chishima/hokkaido/index5.html'; cl.textContent = adv.nankai ? '内閣府の解説' : '内閣府：とるべき行動'; }
   }
-
   var busy=false;
   function update(){
     if(busy) return; busy=true;
@@ -6997,6 +7016,153 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
 .bh-call{ margin:12px 0 0; font-size:12px; line-height:1.7; }
 .bh-call a{ color:inherit; font-weight:800; }
 </style>
+<!-- ===== 緊急記事：後発地震注意情報・南海トラフ臨時情報（発表中だけ表示。日時と数値は気象庁の公開データから自動で入る） ===== -->
+<article class="ud-kh" id="udKouhatsu" aria-labelledby="udKhTitle" hidden>
+  <div class="ud-kh-band">
+    <span class="ud-kh-tag" data-k="tag">緊急記事</span>
+    <h2 class="ud-kh-title" id="udKhTitle"><span data-k="title">北海道・三陸沖後発地震注意情報</span>　1週間、巨大地震への備えを</h2>
+  </div>
+  <div class="ud-kh-body">
+    <p class="ud-kh-meta"><span data-k="at">--</span> 気象庁発表／防災情報センター編集部（自動更新）</p>
+    <p class="ud-kh-lead" data-k="head"></p>
+
+    <figure class="ud-kh-fig kh-hk">
+      <div class="ud-kh-figs">
+      <svg viewBox="0 0 360 400" role="img" aria-labelledby="udKhF1T udKhF1D">
+        <title id="udKhF1T">解説図1 どこで</title>
+        <desc id="udKhF1D">先発地震の位置と、巨大地震が想定される海域、津波に注意する北海道から千葉県の太平洋沿岸の位置関係のイメージ。</desc>
+        <!-- 1. どこで -->
+        <text x="20" y="34" font-size="18" font-weight="700" fill="#0E2E50">1　どこで</text>
+        <rect x="20" y="52" width="96" height="320" rx="6" fill="#E1E6EE"/>
+        <text x="68" y="76" font-size="13" text-anchor="middle" fill="#14171C" font-weight="700">陸（太平洋側）</text>
+        <g font-size="14" fill="#14171C" text-anchor="middle">
+          <text x="68" y="112">北海道</text><text x="68" y="150">青森</text><text x="68" y="188">岩手</text><text x="68" y="226">宮城</text><text x="68" y="264">福島</text><text x="68" y="302">茨城</text><text x="68" y="340">千葉</text>
+        </g>
+        <rect x="116" y="52" width="10" height="320" fill="#FFE600"/>
+        <text x="116" y="382" font-size="12" fill="#14171C" font-weight="700">↑ 津波に注意する沿岸（黄色の線）</text>
+        <path d="M126 70 C190 80 250 92 290 110 L276 362 L126 362 Z" fill="#FAE696" opacity="0.75"/>
+        <text x="200" y="232" font-size="13" text-anchor="middle" fill="#14171C" font-weight="700">巨大地震の</text>
+        <text x="200" y="250" font-size="13" text-anchor="middle" fill="#14171C" font-weight="700">想定震源域</text>
+        <path d="M150 62 C210 70 262 84 298 102" fill="none" stroke="#14171C" stroke-width="3" stroke-dasharray="8 6"/>
+        <path d="M298 102 C292 190 286 280 280 364" fill="none" stroke="#14171C" stroke-width="3" stroke-dasharray="8 6"/>
+        <text x="302" y="96" font-size="12" fill="#14171C">千島海溝</text>
+        <text x="292" y="300" font-size="12" fill="#14171C">日本海溝</text>
+        <path d="M262 60 l5.9 12 13.1 1.9 -9.5 9.3 2.3 13 -11.8 -6.2 -11.8 6.2 2.3 -13 -9.5 -9.3 13.1 -1.9z" fill="#FF2800" stroke="#14171C" stroke-width="1.5"/>
+        <text x="356" y="46" font-size="12" fill="#14171C" font-weight="700" text-anchor="end" data-k="figQuake">先発地震</text>
+        <text x="20" y="398" font-size="11" fill="#4B5361">位置関係のイメージ（正確な地図ではありません）</text>
+
+      </svg>
+      <svg viewBox="352 0 300 400" role="img" aria-labelledby="udKhF2T udKhF2D">
+        <title id="udKhF2T">解説図2 どのくらい</title>
+        <desc id="udKhF2D">1週間以内に大規模地震が起きる可能性は、平常時の約0.1パーセント（千回に1回程度）から、注意情報の発表時には約1パーセント（百回に1回程度）に高まる。</desc>
+        <!-- 2. どのくらい -->
+        <text x="372" y="34" font-size="18" font-weight="700" fill="#0E2E50">2　どのくらい</text>
+        <text x="372" y="62" font-size="13" fill="#14171C">1週間以内に大規模地震が起きる可能性</text>
+        <text x="372" y="80" font-size="12" fill="#4B5361">（世界の事例から）</text>
+        <line x1="400" y1="340" x2="620" y2="340" stroke="#14171C" stroke-width="1.5"/>
+        <rect x="420" y="318" width="70" height="22" fill="#8A93A3"/>
+        <text x="455" y="308" font-size="18" font-weight="700" text-anchor="middle" fill="#14171C">約0.1%</text>
+        <text x="455" y="362" font-size="13" text-anchor="middle" fill="#14171C">平常時</text>
+        <text x="455" y="378" font-size="11" text-anchor="middle" fill="#4B5361">千回に1回程度</text>
+        <rect x="530" y="120" width="70" height="220" fill="#FF9900"/>
+        <text x="565" y="110" font-size="22" font-weight="700" text-anchor="middle" fill="#14171C">約1%</text>
+        <text x="565" y="362" font-size="13" text-anchor="middle" fill="#14171C" font-weight="700">注意情報の発表時</text>
+        <text x="565" y="378" font-size="11" text-anchor="middle" fill="#4B5361">百回に1回程度</text>
+        <text x="610" y="230" font-size="12" fill="#14171C">約10倍</text>
+        <path d="M498 300 C520 260 520 200 526 170" fill="none" stroke="#14171C" stroke-width="1.5" marker-end="url(#udKhArr)"/>
+        <defs><marker id="udKhArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14171C"/></marker></defs>
+
+      </svg>
+      <svg viewBox="660 0 300 400" role="img" aria-labelledby="udKhF3T udKhF3D">
+        <title id="udKhF3T">解説図3 いつまで</title>
+        <desc id="udKhF3D">地震の発生、注意情報の発表、約1週間の呼びかけ期間、終了の目安の流れ。終了後も日頃の備えを続ける。</desc>
+        <!-- 3. いつまで -->
+        <text x="680" y="34" font-size="18" font-weight="700" fill="#0E2E50">3　いつまで</text>
+        <line x1="700" y1="70" x2="700" y2="350" stroke="#14171C" stroke-width="2"/>
+        <circle cx="700" cy="82" r="8" fill="#FF2800" stroke="#14171C" stroke-width="1.5"/>
+        <text x="718" y="78" font-size="13" font-weight="700" fill="#14171C">地震が発生</text>
+        <text x="718" y="96" font-size="12" fill="#4B5361" data-k="figOrigin">--</text>
+        <circle cx="700" cy="136" r="8" fill="#FFE600" stroke="#14171C" stroke-width="1.5"/>
+        <text x="718" y="132" font-size="13" font-weight="700" fill="#14171C">注意情報を発表</text>
+        <text x="718" y="150" font-size="12" fill="#4B5361" data-k="figAt">--</text>
+        <rect x="692" y="166" width="16" height="132" fill="#FFE600" stroke="#14171C" stroke-width="1.5"/>
+        <text x="718" y="222" font-size="14" font-weight="700" fill="#14171C">約1週間</text>
+        <text x="718" y="242" font-size="12" fill="#14171C">備えを再確認し、</text>
+        <text x="718" y="258" font-size="12" fill="#14171C">すぐ逃げられる態勢で</text>
+        <circle cx="700" cy="312" r="8" fill="#FFFFFF" stroke="#14171C" stroke-width="1.5"/>
+        <text x="718" y="308" font-size="13" font-weight="700" fill="#14171C">呼びかけ終了の目安</text>
+        <text x="718" y="326" font-size="12" fill="#4B5361" data-k="figEnd">--</text>
+        <text x="680" y="372" font-size="12" fill="#14171C">終了後も、日頃の備えは続けて</text>
+      </svg>
+      </div>
+      <figcaption>気象庁・内閣府の発表をもとに防災情報センターが作成。確率は内閣府の資料による。</figcaption>
+    </figure>
+
+    <section class="ud-kh-sec">
+      <h3 class="ud-kh-h">詳細</h3>
+      <dl class="ud-kh-dl">
+        <div><dt>発表</dt><dd data-k="at2">--</dd></div>
+        <div class="kh-hk"><dt>きっかけの地震</dt><dd data-k="quake">--</dd></div>
+        <div class="kh-hk"><dt>最大震度</dt><dd data-k="maxi">--</dd></div>
+        <div class="kh-hk"><dt>津波</dt><dd data-k="tsunami">--</dd></div>
+        <div class="kh-nk"><dt>情報の種類</dt><dd data-k="kind">--</dd></div>
+        <div><dt>呼びかけ期間の目安</dt><dd data-k="end">--</dd></div>
+        <div><dt>とくに注意する地域</dt><dd data-k="area">--</dd></div>
+      </dl>
+    </section>
+
+    <section class="ud-kh-sec">
+      <h3 class="ud-kh-h">警戒情報：この情報の意味</h3>
+      <ul class="ud-kh-list">
+        <li>大規模な地震が起きる可能性が、<b>ふだんより高まっている</b>ことを知らせる情報です。</li>
+        <li><b>必ず巨大地震が起きるという予知ではありません。</b>何も起きずに期間が終わることのほうが多いと考えられます。</li>
+        <li>可能性は、きっかけの地震から時間がたつほど、また震源から遠いほど低くなります。</li>
+        <li>大地震の前に必ずこの情報が出るわけではありません。突然起きる地震への備えも大切です。</li>
+        <li class="kh-hk">すでに起きた地震の被害への対応と、次の地震への備えを混同しないようにしましょう。</li>
+      </ul>
+    </section>
+
+    <section class="ud-kh-sec">
+      <h3 class="ud-kh-h">備え：この1週間にすること</h3>
+      <div class="ud-kh-cols">
+        <div class="ud-kh-col">
+          <h4>今日のうちに確認</h4>
+          <ul class="ud-kh-list">
+            <li>家具の固定、寝る場所の周りに倒れる物がないか</li>
+            <li>避難場所と避難経路（夜道・雪道も想定）</li>
+            <li>水・食料・暖房の備え、非常持出品の中身</li>
+            <li>家族との連絡方法と集合場所</li>
+          </ul>
+        </div>
+        <div class="ud-kh-col">
+          <h4>すぐ逃げられる態勢で過ごす</h4>
+          <ul class="ud-kh-list">
+            <li>すぐに逃げられる服装で寝る。靴と上着を枕元に</li>
+            <li>非常持出品をいつも手元に置く</li>
+            <li>スマホを充電し、緊急速報を受け取れるようにする</li>
+            <li>ブロック塀や崩れやすい場所にはできるだけ近づかない</li>
+          </ul>
+        </div>
+        <div class="ud-kh-col ud-kh-col-em">
+          <h4>海の近く・津波の浸水が想定される地域</h4>
+          <ul class="ud-kh-list">
+            <li><b>強い揺れや長い揺れを感じたら、津波警報を待たずに高い所へ</b></li>
+            <li>津波警報・注意報が出たら、直ちに避難</li>
+            <li>車での避難は渋滞に注意。原則は徒歩で</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ud-kh-note" data-k="note">ふだんの生活や仕事は続けて構いません。国や自治体から事前に避難する呼びかけはありません。詳しい対応は、お住まいの自治体の呼びかけに従ってください。</p>
+    </section>
+
+    <div class="ud-kh-links">
+      <button type="button" class="ud-kh-btn" onclick="openNear()">近くの避難所を探す</button>
+      <a class="ud-kh-btn" href="Manual.html" onclick="return openEmgManual(event)">緊急対応マニュアル</a>
+      <a class="ud-kh-btn ud-kh-ext" data-k="jmaLink" href="https://www.data.jma.go.jp/eew/data/nceq/" target="_blank" rel="noopener">気象庁の発表（全文）</a>
+      <a class="ud-kh-btn ud-kh-ext" data-k="cabLink" href="https://www.bousai.go.jp/jishin/nihonkaiko_chishima/hokkaido/index5.html" target="_blank" rel="noopener">内閣府：とるべき行動</a>
+    </div>
+  </div>
+</article>
 <section class="bh-wrap" id="bouhanTabs" data-tour="bouhan" aria-label="防犯ツール">
   <button type="button" class="bh-toggle" id="bouhanToggle" onclick="toggleBouhan()" aria-expanded="false" aria-controls="bouhanPanel"><span class="bh-ti" aria-hidden="true">🚨</span><span class="bh-tt">防犯ツール<span class="bh-ts">緊急対応・犯罪マップ・防犯診断</span></span><span class="bh-pill"><span id="bouhanState">開く</span><span class="bh-arrow" aria-hidden="true">▼</span></span></button>
   <div class="bh-panel" id="bouhanPanel" hidden>
@@ -7119,7 +7285,6 @@ function toggleBouhan(){
 
 <!-- ===== MAIN ===== -->
 <main>
-  <section class="ud-kh" id="udKouhatsu" aria-labelledby="udKhTitle" hidden></section>
 
   <!-- TSUNAMI BANNER -->
   <div class="reorder-block reorder-fullwidth" data-block="tsunami" data-zone="top">
