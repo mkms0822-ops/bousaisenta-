@@ -5344,6 +5344,7 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
 
 <!-- ===== HEADER ===== -->
 <header id="section-top" class="udh">
+  <div class="udh-alerts" id="udhAlerts" aria-live="polite" hidden></div>
   <div class="udh-bar">
     <div class="udh-brand">
       <img class="udh-mark" src="dwa-logo-mark.png" alt="" width="52" height="52" decoding="async">
@@ -5615,6 +5616,262 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', mark); else mark();
   setInterval(mark, 2000);
+})();
+</script>
+<style id="ud-alert-style">
+/* ===== 2026-12 改修：後発地震注意情報・南海トラフ臨時情報・強い地震（ヘッダーの帯とトップの詳細） ===== */
+#section-top .udh-alerts{ display:flex; flex-direction:column; }
+#section-top .udh-alerts[hidden]{ display:none; }
+#section-top .udh-al{ display:flex; align-items:center; gap:12px; width:100%; min-height:46px; margin:0; padding:6px max(24px, calc((100% - 1280px)/2 + 24px)); box-sizing:border-box; border:0; border-bottom:1px solid rgba(0,0,0,.18); font:inherit; font-size:16px; font-weight:700; line-height:1.35; text-align:left; cursor:pointer; }
+#section-top .udh-al:focus-visible{ outline:3px solid #0A5BB5; outline-offset:-3px; }
+#section-top .udh-al-tag{ flex:none; padding:3px 10px; border-radius:3px; font-size:14px; letter-spacing:.02em; }
+#section-top .udh-al-main{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#section-top .udh-al-sub{ flex:none; font-size:14px; font-weight:400; white-space:nowrap; }
+#section-top .udh-al-go{ flex:none; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+#section-top .udh-al.kh-caution{ background:#FFE600; color:#14171C; }
+#section-top .udh-al.kh-caution .udh-al-tag{ background:#14171C; color:#FFE600; }
+#section-top .udh-al.kh-warning{ background:#FF2800; color:#14171C; }
+#section-top .udh-al.kh-warning .udh-al-tag{ background:#14171C; color:#FFFFFF; }
+#section-top .udh-al.kh-checking{ background:#FAE696; color:#14171C; }
+#section-top .udh-al.kh-checking .udh-al-tag{ background:#14171C; color:#FAE696; }
+#section-top .udh-al.eq{ background:#FFFFFF; color:#14171C; }
+#section-top .udh-al.eq:hover{ background:#F3F4F6; }
+#section-top .udh-al.eq .udh-al-tag{ background:#14171C; color:#FFFFFF; }
+#section-top .udh-al .udh-al-sh{ flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:46px; height:32px; padding:0 6px; box-sizing:border-box; border-radius:4px; font-size:15px; }
+#section-top .udh-al-sh[data-sh="5弱"]{ background:#FFE600; color:#14171C; box-shadow:inset 0 0 0 1px #8A93A3; }
+#section-top .udh-al-sh[data-sh="5強"]{ background:#FF9900; color:#14171C; }
+#section-top .udh-al-sh[data-sh="6弱"]{ background:#FF2800; color:#14171C; }
+#section-top .udh-al-sh[data-sh="6強"]{ background:#A50021; color:#FFFFFF; }
+#section-top .udh-al-sh[data-sh="7"]{ background:#B40068; color:#FFFFFF; }
+@media (min-width:1500px){ #section-top .udh-al{ padding-left:max(24px, calc((100% - 1440px)/2 + 24px)); padding-right:max(24px, calc((100% - 1440px)/2 + 24px)); } }
+#section-top .udh-al-m{ display:none; }
+@media (max-width:768px){
+  #section-top .udh-al{ padding:4px 10px; gap:8px; font-size:14px; min-height:44px; }
+  #section-top .udh-al-tag{ font-size:12px; padding:2px 7px; }
+  #section-top .udh-al-main, #section-top .udh-al-sub, #section-top .udh-al-go{ display:none; }
+  #section-top .udh-al-m{ display:block; flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #section-top .udh-al[class*="kh-"] .udh-al-m{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.3; }
+  #section-top .udh-al .udh-al-sh{ min-width:40px; height:28px; font-size:13px; }
+}
+/* トップの詳細欄 */
+.ud-kh{ grid-column:1 / -1; background:#FFFFFF; border:2px solid #14171C; border-radius:6px; overflow:hidden; color:#14171C; font-family:var(--user-font); margin:0 0 4px; }
+.ud-kh[hidden]{ display:none; }
+.ud-kh-band{ display:flex; align-items:center; gap:12px; padding:12px 20px; background:#FFE600; }
+.ud-kh.kh-warning .ud-kh-band{ background:#FF2800; }
+.ud-kh.kh-checking .ud-kh-band{ background:#FAE696; }
+.ud-kh-tag{ flex:none; background:#14171C; color:#FFE600; font-weight:700; font-size:14px; padding:3px 10px; border-radius:3px; }
+.ud-kh.kh-warning .ud-kh-tag{ color:#FFFFFF; }
+.ud-kh-title{ margin:0; font-size:22px; line-height:1.35; font-weight:700; }
+.ud-kh-body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:16px; }
+.ud-kh-lead{ margin:0; font-size:16px; line-height:1.8; }
+.ud-kh-dl{ margin:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 20px; background:#F3F4F6; border-radius:6px; padding:14px 16px; }
+.ud-kh-dl dt{ font-size:13px; color:#4B5361; }
+.ud-kh-dl dd{ margin:2px 0 0; font-size:16px; font-weight:700; line-height:1.5; }
+.ud-kh-h{ margin:0; font-size:18px; font-weight:700; }
+.ud-kh-acts{ margin:0; padding-left:1.4em; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.7; }
+.ud-kh-note{ margin:0; font-size:14px; line-height:1.7; color:#4B5361; }
+.ud-kh-links{ display:flex; flex-wrap:wrap; gap:10px; }
+.ud-kh-links a{ display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border:2px solid #0E2E50; border-radius:6px; color:#0E2E50; font-weight:700; text-decoration:none; }
+.ud-kh-links a:hover{ background:#EEF3F9; }
+@media (max-width:960px){ .ud-kh-dl{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px){ .ud-kh-band{ padding:10px 14px; } .ud-kh-title{ font-size:18px; } .ud-kh-body{ padding:14px; } .ud-kh-dl{ grid-template-columns:minmax(0,1fr); } .ud-kh-lead,.ud-kh-acts{ font-size:15px; } }
+</style>
+<script>
+/* ===== 後発地震注意情報・南海トラフ臨時情報・震度5弱以上の地震（最大3日間）を表示する
+   データ：気象庁の公開データ（www.jma.go.jp/bosai/quake/data/）をブラウザから直接読むだけ。
+   既存の地震API（P2P地震情報）・GASの処理には触れない。 ===== */
+(function(){
+  var BASE = 'https://www.jma.go.jp/bosai/quake/data/';
+  var SH = {'5-':'5弱','5+':'5強','6-':'6弱','6+':'6強','7':'7'};
+  var RANK = {'1':1,'2':2,'3':3,'4':4,'5-':5,'5+':6,'6-':7,'6+':8,'7':9};
+  var EQ_HOURS = 72;
+  var detailCache = {};
+  var lastKey = '';
+  function z2(n){ return (n<10?'0':'')+n; }
+  function jst(t){ var d=new Date(t+9*3600000); return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes()}; }
+  function fmt(t){ var j=jst(t); return j.mo+'月'+j.d+'日 '+j.h+'時'+z2(j.mi)+'分'; }
+  function fmtEnd(t){ var j=jst(t); return j.mo+'月'+j.d+'日 '+j.h+'時ごろ'; }
+  function shortEnd(t){ var j=jst(t); return j.mo+'/'+j.d+' '+j.h+'時ごろ'; }
+  function shortAt(t){ var j=jst(t); return j.d+'日'+j.h+':'+z2(j.mi); }
+  function nextMidnight(t){ var d=t+9*3600000; return Math.floor(d/86400000)*86400000+86400000-9*3600000; }
+  function getJSON(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  function detail(file){ if(!file) return Promise.resolve(null); if(detailCache[file]) return Promise.resolve(detailCache[file]); return getJSON(BASE+file).then(function(j){ detailCache[file]=j; return j; }).catch(function(){ return null; }); }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  /* ---- 後発地震注意情報・南海トラフ地震臨時情報 ---- */
+  function findAdvisory(list){
+    for(var i=0;i<list.length;i++){
+      var x=list[i], t=x.ttl||'';
+      if(t==='北海道・三陸沖後発地震注意情報' || t.indexOf('南海トラフ地震臨時情報')===0) return x;
+    }
+    return null;
+  }
+  function originBefore(list, at){
+    /* 注意情報の直前4時間以内に起きた M6.5 以上の地震（先発地震）を探す */
+    var best=null;
+    for(var i=0;i<list.length;i++){
+      var x=list[i], m=parseFloat(x.mag);
+      if(!(m>=6.5)) continue;
+      var t=Date.parse(x.at); if(!(t<=at && at-t<4*3600000)) continue;
+      if(!best || m>parseFloat(best.mag)) best=x;
+    }
+    return best;
+  }
+  function buildAdvisory(list, now){
+    var a=findAdvisory(list); if(!a || a.ift==='取消') return Promise.resolve(null);
+    var at=Date.parse(a.at); if(!(at>0) || now-at>16*86400000) return Promise.resolve(null);
+    var isN = (a.ttl||'').indexOf('南海トラフ')===0;
+    return detail(a.json).then(function(j){
+      var head = j && j.Head && j.Head.Headline && j.Head.Headline.Text || '';
+      var info = { ttl:a.ttl, at:at, head:head, nankai:isN, level:'caution' };
+      if(isN){
+        var k = head + ' ' + (a.ttl||'');
+        if(k.indexOf('調査終了')>=0) return null;
+        if(k.indexOf('巨大地震警戒')>=0){ info.level='warning'; info.kind='巨大地震警戒'; info.days=14; }
+        else if(k.indexOf('巨大地震注意')>=0){ info.kind='巨大地震注意'; info.days=7; }
+        else { info.level='checking'; info.kind='調査中'; info.days=1; }
+        info.end = nextMidnight(at + info.days*86400000);
+        info.short = '南海トラフ地震臨時情報（' + info.kind + '）';
+        info.region = '南海トラフ沿い';
+        return info;
+      }
+      var pre = originBefore(list, at);
+      return detail(pre && preDetailFile(list, pre.eid)).then(function(q){
+        var o = q && q.Body && q.Body.Earthquake;
+        var ot = o && Date.parse(o.OriginTime) || (pre ? Date.parse(pre.at) : at-3600000);
+        info.origin = ot;
+        info.preArea = o && o.Hypocenter && o.Hypocenter.Area && o.Hypocenter.Area.Name || (pre && pre.anm) || '';
+        info.preMag = latestMag(list, pre && pre.eid) || (o && o.Magnitude) || '';
+        info.end = nextMidnight(ot + 7*86400000);
+        info.short = '北海道・三陸沖後発地震注意情報';
+        info.region = '北海道・三陸沖';
+        return info;
+      });
+    }).then(function(info){ return (info && now < info.end) ? info : null; });
+  }
+  function preDetailFile(list, eid){
+    if(!eid) return null;
+    for(var i=0;i<list.length;i++){ var x=list[i]; if(x.eid===eid && x.ttl==='震源・震度情報' && x.json) return x.json; }
+    return null;
+  }
+  function latestMag(list, eid){
+    if(!eid) return '';
+    for(var i=0;i<list.length;i++){ var x=list[i]; if(x.eid===eid && x.mag) return x.mag; }
+    return '';
+  }
+
+  /* ---- 最大震度5弱以上の地震（発生から3日間） ---- */
+  function buildStrong(list, now){
+    var g={}, order=[];
+    for(var i=0;i<list.length;i++){
+      var x=list[i]; if(!x.eid || !x.maxi) continue;
+      if(x.ift==='取消') continue;
+      var t=Date.parse(x.at); if(!(t>0) || now-t>EQ_HOURS*3600000 || t>now+600000) continue;
+      if(!g[x.eid]){ g[x.eid]={eid:x.eid, at:t, maxi:x.maxi, area:x.anm||'', mag:'', file:null}; order.push(x.eid); }
+      var e=g[x.eid];
+      if((RANK[x.maxi]||0)>(RANK[e.maxi]||0)) e.maxi=x.maxi;
+      if(!e.area && x.anm) e.area=x.anm;
+      if(!e.file && x.ttl==='震源・震度情報' && x.json) e.file=x.json;
+    }
+    var out=[];
+    order.forEach(function(id){ var e=g[id]; if(SH[e.maxi]){ e.mag=latestMag(list, id); out.push(e); } });
+    out.sort(function(a,b){ return b.at-a.at; });
+    return Promise.all(out.slice(0,3).map(function(e){
+      return detail(e.file).then(function(q){
+        var o=q && q.Body && q.Body.Earthquake;
+        if(o){ e.at=Date.parse(o.OriginTime)||e.at; e.area=(o.Hypocenter&&o.Hypocenter.Area&&o.Hypocenter.Area.Name)||e.area; if(!e.mag) e.mag=o.Magnitude||''; }
+        try{
+          var it=q.Head.Headline.Information[0].Item[0]; var ar=it.Areas.Area; ar=[].concat(ar);
+          e.where=ar.slice(0,2).map(function(a){return a.Name;}).join('・')+(ar.length>2?' など':'');
+        }catch(err){ e.where=''; }
+        return e;
+      });
+    })).then(function(arr){ return {list:arr, more:Math.max(0,out.length-arr.length)}; });
+  }
+
+  /* ---- 表示 ---- */
+  function render(adv, strong){
+    var box=document.getElementById('udhAlerts'), sec=document.getElementById('udKouhatsu');
+    if(!box || !sec) return;
+    var key=JSON.stringify([adv&&[adv.ttl,adv.at,adv.level,adv.end], strong.list.map(function(e){return [e.eid,e.maxi,e.mag];}), strong.more]);
+    if(key===lastKey) return; lastKey=key;
+    box.textContent=''; sec.textContent='';
+    if(adv){
+      var b=el('button','udh-al kh-'+adv.level); b.type='button';
+      b.appendChild(el('span','udh-al-tag', adv.nankai ? '南海トラフ臨時情報' : '後発地震注意情報'));
+      b.appendChild(el('span','udh-al-main', adv.nankai
+        ? (adv.kind + '：南海トラフ沿いの巨大地震に注意してください')
+        : '北海道・三陸沖：巨大地震の可能性が平常時より高まっています。備えの再確認を'));
+      b.appendChild(el('span','udh-al-sub', '呼びかけの目安 ' + fmtEnd(adv.end) + 'まで'));
+      b.appendChild(el('span','udh-al-m', (adv.nankai ? adv.kind+'：巨大地震に注意' : '北海道・三陸沖 巨大地震に注意') + '（' + shortEnd(adv.end) + 'まで）'));
+      b.appendChild(el('span','udh-al-go','詳しく'));
+      b.addEventListener('click', function(){ var s=document.getElementById('udKouhatsu'); if(s){ var bar=document.getElementById('topbar'); var off=bar?bar.getBoundingClientRect().height:0; window.scrollTo({top:Math.max(0,s.getBoundingClientRect().top+window.pageYOffset-off-8), behavior:'smooth'}); } });
+      box.appendChild(b);
+      buildSection(sec, adv);
+      sec.hidden=false;
+    } else { sec.hidden=true; }
+    strong.list.forEach(function(e, i){
+      var b=el('button','udh-al eq'); b.type='button';
+      var sh=el('span','udh-al-sh','震度'+SH[e.maxi]); sh.setAttribute('data-sh', SH[e.maxi]); b.appendChild(sh);
+      var txt=(e.area||'震源調査中')+(e.mag?'　M'+e.mag:'')+(e.where?'　最大震度'+SH[e.maxi]+'：'+e.where:'');
+      if(i===strong.list.length-1 && strong.more>0) txt+='（ほか'+strong.more+'件）';
+      b.appendChild(el('span','udh-al-main', txt));
+      b.appendChild(el('span','udh-al-sub', fmt(e.at)+' 発生'));
+      b.appendChild(el('span','udh-al-m', (e.area||'震源調査中')+(e.mag?' M'+e.mag:'')+'・'+shortAt(e.at)));
+      b.appendChild(el('span','udh-al-go','地震リストへ'));
+      b.addEventListener('click', function(){ try{ udbGo('quake', null); }catch(err){} });
+      box.appendChild(b);
+    });
+    box.hidden = !box.firstChild;
+    try{ if(window.syncTopbarHeight){ requestAnimationFrame(function(){ window.syncTopbarHeight(); }); setTimeout(function(){ window.syncTopbarHeight(); }, 120); } }catch(err){}
+  }
+  function buildSection(sec, adv){
+    sec.className='ud-kh kh-'+adv.level;
+    var band=el('div','ud-kh-band');
+    band.appendChild(el('span','ud-kh-tag', adv.nankai ? '南海トラフ臨時情報' : '後発地震注意情報'));
+    var h=el('h2','ud-kh-title', (adv.nankai ? adv.short : '北海道・三陸沖後発地震注意情報') + 'が発表されています'); h.id='udKhTitle';
+    band.appendChild(h); sec.appendChild(band);
+    var body=el('div','ud-kh-body');
+    if(adv.head) body.appendChild(el('p','ud-kh-lead', adv.head));
+    var dl=el('dl','ud-kh-dl');
+    function row(k,v){ var d=el('div'); d.appendChild(el('dt',null,k)); d.appendChild(el('dd',null,v)); dl.appendChild(d); }
+    row('発表', fmt(adv.at));
+    if(!adv.nankai) row('きっかけの地震', (adv.preArea||'—') + (adv.preMag?'　M'+adv.preMag:'') + (adv.origin?'（'+fmt(adv.origin)+'）':''));
+    else row('情報の種類', adv.kind);
+    row('呼びかけ期間の目安', fmtEnd(adv.end) + 'まで');
+    row('とくに注意する地域', adv.nankai ? '南海トラフ沿いの地域（自治体の呼びかけに従う）' : '北海道から千葉県の太平洋側');
+    body.appendChild(dl);
+    body.appendChild(el('h3','ud-kh-h','この期間にすること'));
+    var ul=el('ol','ud-kh-acts');
+    var acts = adv.nankai && adv.level==='warning'
+      ? ['自治体から事前避難の呼びかけがある地域の方は、それに従って避難してください。','それ以外の地域も、家具の固定・避難場所や避難経路・備蓄を確認し、揺れや津波警報ですぐ逃げられるようにしてください。','ふだんの生活は、安全に気をつけながら続けてください。']
+      : ['家具の固定、避難場所と避難経路、水や食料などの備蓄を、もう一度確認してください。','すぐに逃げられる服装で寝る、非常持出品を手元に置くなど、揺れを感じたり津波警報が出たりしたら直ちに避難できるようにしてください。','ふだんの生活や仕事は続けて構いません。国や自治体から事前に避難する呼びかけはありません。'];
+    acts.forEach(function(t){ ul.appendChild(el('li',null,t)); });
+    body.appendChild(ul);
+    body.appendChild(el('p','ud-kh-note', adv.nankai
+      ? 'この情報は、巨大地震が必ず起きることを知らせるものではありません。期間は気象庁の発表時刻から計算した目安で、正式な期間や変更は政府・自治体が発表します。'
+      : 'この情報は、巨大地震が必ず起きることを知らせるものではありません。実際に後発地震が起きる確率は百回に1回程度ですが、起きたときの被害が大きいため備えを呼びかけています。期間はきっかけの地震から1週間をもとにした目安で、正式な終了は政府が発表します。'));
+    var lk=el('div','ud-kh-links');
+    function a(href,t){ var x=el('a',null,t); x.href=href; x.target='_blank'; x.rel='noopener'; lk.appendChild(x); }
+    if(adv.nankai){ a('https://www.data.jma.go.jp/eew/data/nteq/','気象庁の発表（全文）'); a('https://www.bousai.go.jp/jishin/nankai/rinji/index.html','内閣府の解説'); }
+    else { a('https://www.data.jma.go.jp/eew/data/nceq/','気象庁の発表（全文）'); a('https://www.bousai.go.jp/jishin/nihonkaiko_chishima/hokkaido/index5.html','内閣府：とるべき行動'); }
+    body.appendChild(lk);
+    sec.appendChild(body);
+  }
+
+  var busy=false;
+  function update(){
+    if(busy) return; busy=true;
+    var now=Date.now();
+    getJSON(BASE+'list.json').then(function(list){
+      if(!Array.isArray(list)) throw new Error('bad');
+      return Promise.all([buildAdvisory(list, now).catch(function(){ return null; }), buildStrong(list, now).catch(function(){ return {list:[],more:0}; })]);
+    }).then(function(r){ render(r[0], r[1]); }).catch(function(){ /* 取得できないときは前の表示を保つ */ }).then(function(){ busy=false; });
+  }
+  window.udAlertsUpdate = update;
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', update); else update();
+  setInterval(update, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) update(); });
 })();
 </script>
 <style id="ud-mobile-style">
@@ -6862,6 +7119,7 @@ function toggleBouhan(){
 
 <!-- ===== MAIN ===== -->
 <main>
+  <section class="ud-kh" id="udKouhatsu" aria-labelledby="udKhTitle" hidden></section>
 
   <!-- TSUNAMI BANNER -->
   <div class="reorder-block reorder-fullwidth" data-block="tsunami" data-zone="top">
