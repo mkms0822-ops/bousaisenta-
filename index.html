@@ -5834,7 +5834,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
       b.appendChild(el('span','udh-al-sub', '呼びかけの目安 ' + fmtEnd(adv.end) + 'まで'));
       b.appendChild(el('span','udh-al-m', (adv.nankai ? adv.kind+'：巨大地震に注意' : '北海道・三陸沖 巨大地震に注意') + '（' + shortEnd(adv.end) + 'まで）'));
       b.appendChild(el('span','udh-al-go','詳しく'));
-      b.addEventListener('click', function(){ var s=document.getElementById('udKouhatsu'); if(s){ var bar=document.getElementById('topbar'); var off=bar?bar.getBoundingClientRect().height:0; window.scrollTo({top:Math.max(0,s.getBoundingClientRect().top+window.pageYOffset-off-8), behavior:'smooth'}); } });
+      b.addEventListener('click', function(){ var s=document.getElementById('udKouhatsu'); if(s){ try{ udKhToggle(true); }catch(err){} var bar=document.getElementById('topbar'); var off=bar?bar.getBoundingClientRect().height:0; window.scrollTo({top:Math.max(0,s.getBoundingClientRect().top+window.pageYOffset-off-8), behavior:'smooth'}); } });
       box.appendChild(b);
       buildSection(sec, adv);
       sec.hidden=false;
@@ -5851,9 +5851,27 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
       b.addEventListener('click', function(){ try{ udbGo('quake', null); }catch(err){} });
       box.appendChild(b);
     });
+    var nAl = box.children.length;
+    box.classList.toggle('al-multi', nAl > 1);
+    if(nAl > 1){
+      var mb=el('button','udh-al-more'); mb.type='button';
+      mb.setAttribute('aria-expanded', box.classList.contains('al-open') ? 'true' : 'false');
+      mb.setAttribute('data-n', String(nAl-1));
+      mb.textContent = box.classList.contains('al-open') ? '閉じる ▲' : '他'+(nAl-1)+'件 ▼';
+      mb.addEventListener('click', function(ev){ ev.stopPropagation(); var o=!box.classList.contains('al-open'); box.classList.toggle('al-open', o); mb.setAttribute('aria-expanded', o?'true':'false'); mb.textContent = o ? '閉じる ▲' : '他'+(nAl-1)+'件 ▼'; try{ if(window.syncTopbarHeight){ requestAnimationFrame(function(){ window.syncTopbarHeight(); }); } }catch(err){} });
+      box.appendChild(mb);
+    }
     box.hidden = !box.firstChild;
     try{ if(window.syncTopbarHeight){ requestAnimationFrame(function(){ window.syncTopbarHeight(); }); setTimeout(function(){ window.syncTopbarHeight(); }, 120); } }catch(err){}
   }
+  window.udKhToggle = function(force){
+    var sec=document.getElementById('udKouhatsu'); if(!sec) return;
+    var open = (typeof force==='boolean') ? force : sec.getAttribute('data-open')!=='1';
+    if(open) sec.setAttribute('data-open','1'); else sec.removeAttribute('data-open');
+    var b=sec.querySelector('.ud-kh-more');
+    if(b){ b.setAttribute('aria-expanded', open?'true':'false'); var t=b.querySelector('.ud-kh-more-t'); if(t) t.textContent = open ? '閉じる' : '図解・詳細・備えを見る'; }
+    if(!open && typeof force!=='boolean'){ var bar=document.getElementById('topbar'); var off=bar?bar.getBoundingClientRect().height:0; var top=sec.getBoundingClientRect().top+window.pageYOffset-off-8; if(window.pageYOffset>top) window.scrollTo({top:Math.max(0,top)}); }
+  };
   function buildSection(sec, adv){
     sec.className='ud-kh kh-'+adv.level+(adv.nankai?' is-nankai':' is-hk');
     function set(k, v){ var n=sec.querySelectorAll('[data-k="'+k+'"]'); for(var i=0;i<n.length;i++) n[i].textContent=v; }
@@ -7025,6 +7043,7 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
   <div class="ud-kh-body">
     <p class="ud-kh-meta"><span data-k="at">--</span> 気象庁発表／防災情報センター編集部（自動更新）</p>
     <p class="ud-kh-lead" data-k="head"></p>
+    <button type="button" class="ud-kh-more" aria-expanded="false" aria-controls="udKouhatsu" onclick="udKhToggle()"><span class="ud-kh-more-t">図解・詳細・備えを見る</span><span class="ud-kh-more-a" aria-hidden="true">▼</span></button>
 
     <figure class="ud-kh-fig kh-hk">
       <div class="ud-kh-figs">
@@ -8511,6 +8530,98 @@ function submitSponsor(){
     </div>
   </div>
 </footer>
+<style id="ud-compact-style">
+/* ===== 2026-12-19 スマホ：情報量を増やすため全体を小さめに／後発地震情報は折りたたみ ===== */
+.ud-kh-more{ display:none; }
+#section-top .udh-al-more{ display:none; }
+@media (max-width:768px){
+  /* ヘッダーの帯（注意情報・強い地震）：1行・2件目以降は折りたたみ */
+  #section-top .udh-alerts{ position:relative; }
+  #section-top .udh-al{ min-height:34px; padding:3px 10px; gap:7px; font-size:13px; }
+  #section-top .udh-al-tag{ font-size:11px; padding:2px 6px; }
+  #section-top .udh-al .udh-al-sh{ min-width:36px; height:24px; font-size:12px; }
+  #section-top .udh-al[class*="kh-"] .udh-al-m{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; -webkit-line-clamp:unset; }
+  #section-top .udh-alerts.al-multi > .udh-al:first-child{ padding-right:78px; }
+  #section-top .udh-alerts.al-multi:not(.al-open) > .udh-al:not(:first-child){ display:none; }
+  #section-top .udh-al-more{ display:flex; align-items:center; justify-content:center; position:absolute; top:0; right:0; height:34px; min-width:70px; padding:0 8px; margin:0; box-sizing:border-box; border:0; border-left:1px solid rgba(0,0,0,.2); background:#14171C; color:#FFFFFF; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+  #section-top .udh-al-more:focus-visible{ outline:3px solid #0A5BB5; outline-offset:-3px; }
+
+  /* ヘッダー本体 */
+  #section-top .udh-bar{ padding:5px 8px; gap:5px 6px; }
+  #section-top .udh-mark{ width:32px; height:32px; }
+  #section-top .udh-brand{ gap:6px; }
+  #section-top .udh-ja{ font-size:14px; }
+  #section-top .hp-clock{ font-size:14px; }
+  #section-top .udh-ibtn{ height:36px; min-width:36px; padding:0 6px; }
+  #section-top #sosHeaderBtn{ height:36px; padding:0 9px; }
+  #section-top #sosHeaderBtn .sos-btn-main{ font-size:16px; }
+  #section-top .udh-status{ padding-top:4px; }
+  #section-top .udh-cell{ min-height:32px; padding:0 6px; gap:5px; }
+  #section-top .udh-sh{ min-width:28px; height:26px; font-size:14px; }
+  #section-top .udh-sh[data-sh$="弱"], #section-top .udh-sh[data-sh$="強"]{ font-size:12px; }
+  #section-top .udh-cap{ font-size:10.5px; line-height:1.25; }
+  #section-top .udh-tx b{ font-size:12.5px; line-height:1.3; }
+  #section-top .udh-sub{ gap:4px; padding:4px 8px 5px; }
+  #section-top .udh-chip, #section-top #tempMapHeaderBtn, #section-top .header-close-btn{ min-height:30px; font-size:12.5px; }
+
+  /* 最新情報の流れる帯・災害情報タブ */
+  #topbar .ticker{ padding:4px 0; }
+  .dtabs-toggle{ min-height:38px; margin:4px 8px; padding:4px 6px 4px 12px; gap:8px; }
+  .dtabs-toggle .dt-i{ font-size:17px; }
+  .dtabs-toggle .dt-t{ font-size:13.5px; line-height:1.25; }
+  .dtabs-toggle .dt-sub{ font-size:10px; }
+  .dtabs-toggle .dt-pill{ min-width:70px; padding:5px 8px; font-size:12.5px; }
+
+  /* 緊急記事：最初はタイトルと要約だけ。ボタンで図解・詳細・備えを開く */
+  .ud-kh{ width:calc(100% - 16px); margin:8px auto 4px; border-width:2px; }
+  .ud-kh-band{ padding:8px 12px; gap:4px; }
+  .ud-kh-tag{ font-size:11px; padding:2px 7px; }
+  .ud-kh-title{ font-size:16px; line-height:1.4; }
+  .ud-kh-body{ padding:10px 12px 12px; gap:10px; }
+  .ud-kh-meta{ font-size:11.5px; }
+  .ud-kh-lead{ margin:-4px 0 0; font-size:14px; line-height:1.7; }
+  .ud-kh:not([data-open="1"]) .ud-kh-lead{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .ud-kh:not([data-open="1"]) .ud-kh-body > :not(.ud-kh-meta):not(.ud-kh-lead):not(.ud-kh-more){ display:none !important; }
+  .ud-kh-more{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:40px; margin:0; padding:0 12px; box-sizing:border-box; border:2px solid #0E2E50; border-radius:6px; background:#0E2E50; color:#FFFFFF; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .ud-kh-more:focus-visible{ outline:3px solid #0A5BB5; outline-offset:2px; }
+  .ud-kh[data-open="1"] .ud-kh-more{ background:#FFFFFF; color:#0E2E50; }
+  .ud-kh[data-open="1"] .ud-kh-more-a{ transform:rotate(180deg); }
+  .ud-kh-h{ font-size:16.5px; }
+  .ud-kh-dl{ padding:10px 12px; gap:8px 14px; }
+  .ud-kh-dl dd{ font-size:14px; }
+  .ud-kh-list{ font-size:14px; line-height:1.65; gap:4px; }
+  .ud-kh-col{ padding:10px 12px; }
+  .ud-kh-col h4{ font-size:14.5px; }
+  .ud-kh-col .ud-kh-list{ font-size:13.5px; }
+  .ud-kh-note{ font-size:13.5px; padding:8px 12px; }
+  .ud-kh-btn{ min-height:42px; padding:0 14px; font-size:14px; }
+
+  /* 気象警報・注意報のカード */
+  #jmaWarningBanner .jmaw-lv{ padding:10px 12px; border-radius:10px; }
+  #jmaWarningBanner .jmaw-header{ gap:8px; margin-bottom:6px; }
+  #jmaWarningBanner .jmaw-icon{ font-size:24px; }
+  #jmaWarningBanner .jmaw-label{ font-size:9px; margin-bottom:2px; }
+  #jmaWarningBanner .jmaw-title{ font-size:16px; line-height:1.3; }
+  #jmaWarningBanner .jmaw-badge{ font-size:11px; padding:3px 8px; }
+  #jmaWarningBanner .jmaw-body{ font-size:13px; line-height:1.6; padding-top:8px; }
+  #jmaWarningBanner .jmaw-action{ font-size:12.5px; }
+
+  /* 地震の数字カード */
+  #statsRow{ gap:8px; }
+  #statsRow .stat-box{ padding:10px 12px; border-radius:10px; }
+  #statsRow .stat-label{ margin-bottom:4px; }
+  #statsRow:not(.stats-compact) .stat-num{ font-size:30px; }
+
+  /* すぐに使う */
+  .ud-quick{ padding:12px 10px; }
+  .ud-quick-title{ font-size:16px; margin-bottom:8px; }
+  .ud-quick-grid{ gap:6px; }
+  .ud-q{ min-height:50px; padding:8px 10px; grid-template-columns:22px minmax(0,1fr); column-gap:8px; }
+  .ud-q svg{ width:21px; height:21px; }
+  .ud-q-t{ font-size:14.5px; }
+  .ud-q-s{ font-size:11.5px; }
+}
+</style>
 <style id="ud-footer-style">
 /* ===== 2026-12 改修：フッター（紺の帯・分野別リンク） ===== */
 footer.udf{ background:#0A2240; color:#FFFFFF; border-top:0; padding:0 0 24px; text-align:left; font-family:var(--user-font); }
