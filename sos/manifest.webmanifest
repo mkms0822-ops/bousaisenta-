@@ -7,7 +7,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0a0c10",
   "theme_color": "#b71c1c",
   "categories": ["utilities", "lifestyle"],
