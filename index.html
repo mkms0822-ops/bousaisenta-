@@ -5868,6 +5868,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
     var sec=document.getElementById('udKouhatsu'); if(!sec) return;
     var open = (typeof force==='boolean') ? force : sec.getAttribute('data-open')!=='1';
     if(open) sec.setAttribute('data-open','1'); else sec.removeAttribute('data-open');
+    var bd=sec.querySelector('.ud-kh-band'); if(bd){ bd.setAttribute('aria-expanded', open?'true':'false'); var at=bd.querySelector('.ud-kh-acc-t'); if(at) at.textContent = open ? '閉じる' : '詳しく見る'; }
     var b=sec.querySelector('.ud-kh-more');
     if(b){ b.setAttribute('aria-expanded', open?'true':'false'); var t=b.querySelector('.ud-kh-more-t'); if(t) t.textContent = open ? '閉じる' : '図解・詳細・備えを見る'; }
     if(!open && typeof force!=='boolean'){ var bar=document.getElementById('topbar'); var off=bar?bar.getBoundingClientRect().height:0; var top=sec.getBoundingClientRect().top+window.pageYOffset-off-8; if(window.pageYOffset>top) window.scrollTo({top:Math.max(0,top)}); }
@@ -7036,11 +7037,12 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
 </style>
 <!-- ===== 緊急記事：後発地震注意情報・南海トラフ臨時情報（発表中だけ表示。日時と数値は気象庁の公開データから自動で入る） ===== -->
 <article class="ud-kh" id="udKouhatsu" aria-labelledby="udKhTitle" hidden>
-  <div class="ud-kh-band">
+  <div class="ud-kh-band" role="button" tabindex="0" aria-expanded="false" aria-controls="udKhBody" onclick="udKhToggle()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();udKhToggle();}">
     <span class="ud-kh-tag" data-k="tag">緊急記事</span>
     <h2 class="ud-kh-title" id="udKhTitle"><span data-k="title">北海道・三陸沖後発地震注意情報</span>　1週間、巨大地震への備えを</h2>
+    <span class="ud-kh-acc"><span class="ud-kh-acc-t">詳しく見る</span><span class="ud-kh-acc-a" aria-hidden="true">▼</span></span>
   </div>
-  <div class="ud-kh-body">
+  <div class="ud-kh-body" id="udKhBody">
     <p class="ud-kh-meta"><span data-k="at">--</span> 気象庁発表／防災情報センター編集部（自動更新）</p>
     <p class="ud-kh-lead" data-k="head"></p>
     <button type="button" class="ud-kh-more" aria-expanded="false" aria-controls="udKouhatsu" onclick="udKhToggle()"><span class="ud-kh-more-t">図解・詳細・備えを見る</span><span class="ud-kh-more-a" aria-hidden="true">▼</span></button>
@@ -8620,6 +8622,23 @@ function submitSponsor(){
   .ud-q svg{ width:21px; height:21px; }
   .ud-q-t{ font-size:14.5px; }
   .ud-q-s{ font-size:11.5px; }
+}
+</style>
+<style id="ud-kh-accordion-style">
+/* ===== 2026-12-24 後発地震注意情報・南海トラフ臨時情報：黄色い帯だけを表示し、情報はすべてアコーディオンで開閉 ===== */
+.ud-kh-band{ cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+.ud-kh-band:focus-visible{ outline:3px solid #0A5BB5; outline-offset:-3px; }
+.ud-kh-title{ flex:1 1 auto; min-width:0; }
+.ud-kh-acc{ flex:none; display:inline-flex; align-items:center; gap:6px; margin-left:auto; padding:6px 12px; border-radius:4px; background:#14171C; color:#FFFFFF; font-size:14px; font-weight:700; white-space:nowrap; }
+.ud-kh-acc-a{ display:inline-block; transition:transform .2s; }
+.ud-kh[data-open="1"] .ud-kh-acc-a{ transform:rotate(180deg); }
+.ud-kh:not([data-open="1"]) .ud-kh-body{ display:none !important; }
+.ud-kh .ud-kh-more{ display:none !important; }
+.ud-kh[data-open="1"] .ud-kh-lead{ display:block; -webkit-line-clamp:unset; overflow:visible; }
+@media (max-width:640px){
+  .ud-kh-band{ flex-direction:row; flex-wrap:wrap; align-items:center; }
+  .ud-kh-title{ flex-basis:100%; order:3; }
+  .ud-kh-acc{ order:2; padding:3px 9px; font-size:12px; }
 }
 </style>
 <style id="ud-footer-style">
