@@ -5632,6 +5632,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
 #section-top .udh-al-sub{ flex:none; font-size:14px; font-weight:400; white-space:nowrap; }
 #section-top .udh-al-go{ flex:none; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
 #section-top .udh-al.kh-caution{ background:#FFE600; color:#14171C; }
+#section-top a.udh-al{ text-decoration:none; }
 #section-top .udh-al.kh-caution .udh-al-tag{ background:#14171C; color:#FFE600; }
 #section-top .udh-al.kh-warning{ background:#FF2800; color:#14171C; }
 #section-top .udh-al.kh-warning .udh-al-tag{ background:#14171C; color:#FFFFFF; }
@@ -5717,6 +5718,9 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
   var EQ_HOURS = 72;
   var detailCache = {};
   var lastKey = '';
+  /* 2026-12-25：12月19日00時15分発表の北海道・三陸沖後発地震注意情報は表示から外し、
+     「発表されていました」というリマインドの黄色い帯を 2027年1月25日いっぱい（1か月）出す */
+  var REMIND = { at: Date.parse('2026-12-19T00:15:00+09:00'), end: Date.parse('2027-01-26T00:00:00+09:00') };
   function z2(n){ return (n<10?'0':'')+n; }
   function jst(t){ var d=new Date(t+9*3600000); return {y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, d:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes()}; }
   function fmt(t){ var j=jst(t); return j.mo+'月'+j.d+'日 '+j.h+'時'+z2(j.mi)+'分'; }
@@ -5751,6 +5755,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
     var a=findAdvisory(list); if(!a || a.ift==='取消') return Promise.resolve(null);
     var at=Date.parse(a.at); if(!(at>0) || now-at>16*86400000) return Promise.resolve(null);
     var isN = (a.ttl||'').indexOf('南海トラフ')===0;
+    if(!isN && Math.abs(at-REMIND.at) < 6*3600000) return Promise.resolve(null);
     return detail(a.json).then(function(j){
       var head = j && j.Head && j.Head.Headline && j.Head.Headline.Text || '';
       var info = { ttl:a.ttl, at:at, head:head, nankai:isN, level:'caution' };
@@ -5825,7 +5830,8 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
   function render(adv, strong){
     var box=document.getElementById('udhAlerts'), sec=document.getElementById('udKouhatsu');
     if(!box || !sec) return;
-    var key=JSON.stringify([adv&&[adv.ttl,adv.at,adv.level,adv.end], strong.list.map(function(e){return [e.eid,e.maxi,e.mag];}), strong.more]);
+    var now=Date.now(), rem=(!adv || adv.nankai) && now>=REMIND.at && now<REMIND.end;
+    var key=JSON.stringify([rem, adv&&[adv.ttl,adv.at,adv.level,adv.end], strong.list.map(function(e){return [e.eid,e.maxi,e.mag];}), strong.more]);
     if(key===lastKey) return; lastKey=key;
     box.textContent='';
     if(adv){
@@ -5842,6 +5848,15 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
       buildSection(sec, adv);
       sec.hidden=false;
     } else { sec.hidden=true; }
+    if(rem){
+      var r=el('a','udh-al kh-caution udh-al-remind');
+      r.href='https://www.data.jma.go.jp/eew/data/nceq/'; r.target='_blank'; r.rel='noopener';
+      r.appendChild(el('span','udh-al-tag','リマインド'));
+      r.appendChild(el('span','udh-al-main','12月19日、北海道・三陸沖後発地震注意情報が発表されていました。日頃の備えの再確認を'));
+      r.appendChild(el('span','udh-al-m','12/19 後発地震注意情報が出ていました'));
+      r.appendChild(el('span','udh-al-go','気象庁の情報'));
+      box.appendChild(r);
+    }
     strong.list.forEach(function(e, i){
       var b=el('button','udh-al eq'); b.type='button';
       var sh=el('span','udh-al-sh','震度'+SH[e.maxi]); sh.setAttribute('data-sh', SH[e.maxi]); b.appendChild(sh);
@@ -5907,7 +5922,7 @@ html.light .qshindo-val[data-sh="--"], html.light .shindo-val[data-sh="--"]{ bac
     getJSON(BASE+'list.json').then(function(list){
       if(!Array.isArray(list)) throw new Error('bad');
       return Promise.all([buildAdvisory(list, now).catch(function(){ return null; }), buildStrong(list, now).catch(function(){ return {list:[],more:0}; })]);
-    }).then(function(r){ render(r[0], r[1]); }).catch(function(){ /* 取得できないときは前の表示を保つ */ }).then(function(){ busy=false; });
+    }).then(function(r){ render(r[0], r[1]); }).catch(function(){ /* 取得できないときは前の表示を保つ（初回だけはリマインドの帯を出す） */ if(!lastKey){ try{ render(null, {list:[],more:0}); }catch(err){} } }).then(function(){ busy=false; });
   }
   window.udAlertsUpdate = update;
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', update); else update();
