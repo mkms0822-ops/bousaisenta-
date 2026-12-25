@@ -5343,6 +5343,9 @@ html.panel-light .rk-note{ color:#5A6672; border-top-color:#DDE3EA; }
 </div>
 
 <!-- ===== HEADER ===== -->
+<!-- 災害特設ページの帯：開設中だけ自動で出る（tokusetsu/data.json） -->
+<div id="dwa-tokusetsu"></div>
+<script src="tokusetsu/tokusetsu.js" defer></script>
 <header id="section-top" class="udh">
   <div class="udh-alerts" id="udhAlerts" aria-live="polite" hidden></div>
   <div class="udh-bar">
@@ -6219,6 +6222,7 @@ try{ if(localStorage.getItem('headerClosed')==='1'){ document.documentElement.cl
         <button type="button" class="ham-acc-head" onclick="toggleHamAcc(this)"><span class="ha-ico ha-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><span>避難・生活支援</span><span class="ha-cnt">7</span><span class="ha-arw">▶</span></button>
         <div class="ham-acc-body">
             <button type="button" class="hamburger-link" onclick="closeHamburger();openNear();"><span class="h-link-icon">📍</span>近くの避難所・施設を探す</button>
+            <a class="hamburger-link" href="tokusetsu/"><span class="h-link-icon">📢</span><span>災害特設ページ<br><span style="font-size:11px;opacity:.75;">大きな災害のときに情報をまとめて掲載</span></span></a>
             <a class="hamburger-link" href="https://mkms0822-ops.github.io/saigaidengonban/" target="_blank" rel="noopener" onclick="closeHamburger();" style="color:#00b4ff;border-color:rgba(0,180,255,0.2);background:rgba(0,180,255,0.05);width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;text-decoration:none;">
         <span class="h-link-icon">📨</span>災害用伝言板
       </a>

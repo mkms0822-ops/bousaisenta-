@@ -14,13 +14,17 @@
       ファイルを更新したら必ず日付部分を新しくしてください。
    ========================================================= */
 
-const CACHE_NAME = 'dwa-bousai-2026-12-19-06';   /* ← 更新のたびに必ず変える */
+const CACHE_NAME = 'dwa-bousai-2026-12-25-90';   /* ← 更新のたびに必ず変える */
 
 /* 最初に入れておくもの。増やしすぎると初回が重くなるので最小限に */
 const PRECACHE = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './tokusetsu/',
+  './tokusetsu/tokusetsu.css',
+  './tokusetsu/tokusetsu.js',
+  './tokusetsu/data.json'
 ];
 
 /* SOSビーコン（sos/）のオフライン用キャッシュ。圏外で起動できなくなるため、本体からは消さない */
@@ -107,6 +111,16 @@ self.addEventListener('fetch', (event) => {
         );
       }
     })());
+    return;
+  }
+
+  /* --- 災害特設ページのデータは、必ず最新を先に見る --- */
+  if (url.pathname.endsWith('/tokusetsu/data.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => { putInCache(req, res.clone()); return res; })
+        .catch(async () => (await caches.match(req)) || new Response('', { status: 504 }))
+    );
     return;
   }
 
