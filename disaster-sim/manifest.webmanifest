@@ -1,0 +1,93 @@
+{
+ "id": "/disaster-sim/",
+ "name": "自然災害リアルシミュレーター",
+ "short_name": "災害シミュレーター",
+ "description": "実写の360°写真の中で、地震・津波・噴火・洪水・竜巻・土砂災害など15種類の自然災害を、時間の経過とともに体験する防災学習アプリ。",
+ "lang": "ja",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#111312",
+ "theme_color": "#111312",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "i/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "i/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "i/512m.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "i/s1.jpg",
+   "sizes": "1920x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "竜巻が迫る"
+  },
+  {
+   "src": "i/s2.jpg",
+   "sizes": "1920x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "津波の到達"
+  },
+  {
+   "src": "i/s3.jpg",
+   "sizes": "1920x1080",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "堤防の決壊"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "地震",
+   "url": "./#quake",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "津波",
+   "url": "./#tsunami",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "外水氾濫",
+   "url": "./#river",
+   "icons": [
+    {
+     "src": "i/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

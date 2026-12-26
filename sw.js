@@ -14,7 +14,7 @@
       ファイルを更新したら必ず日付部分を新しくしてください。
    ========================================================= */
 
-const CACHE_NAME = 'dwa-bousai-2026-12-25-90';   /* ← 更新のたびに必ず変える */
+const CACHE_NAME = 'dwa-bousai-2026-12-26-91';   /* ← 更新のたびに必ず変える */
 
 /* 最初に入れておくもの。増やしすぎると初回が重くなるので最小限に */
 const PRECACHE = [
@@ -28,7 +28,8 @@ const PRECACHE = [
 ];
 
 /* SOSビーコン（sos/）のオフライン用キャッシュ。圏外で起動できなくなるため、本体からは消さない */
-const isSosCache = (k) => k.startsWith('dwa-sos-');
+/* 災害シミュレーター（disaster-sim/）の「通信なしでも使えるように保存」したデータ（dsim-）も同じ理由で消さない */
+const isSosCache = (k) => k.startsWith('dwa-sos-') || k.startsWith('dsim-');
 
 /* ---------- インストール ---------- */
 self.addEventListener('install', (event) => {

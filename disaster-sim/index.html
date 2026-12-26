@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>自然災害リアルシミュレーター</title>
+<meta name="description" content="実写の360°写真の中で、15種類の自然災害を時間経過とともに体験する防災学習アプリ。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111312">
+<link rel="icon" href="i/192.png">
+<link rel="apple-touch-icon" href="i/192.png">
+<style>
+:root{color-scheme:dark;--bg:#111312;--ink:#f4f3ef;--sub:#b9bab4;--red:#e5342b;--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#home header{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;background:#222 url(h/hero.webp) center/cover}
+#home header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,19,18,.15) 30%,rgba(17,19,18,.6) 65%,var(--bg))}
+#home header div{position:relative;z-index:1;padding:24px max(5vw,16px) 26px;width:100%;max-width:1320px;margin:auto}
+h1{font-size:clamp(32px,6.4vw,56px);line-height:1.12;margin:0 0 12px;font-weight:700;text-wrap:balance}
+#home header p{margin:0;max-width:34em}#home h1{max-width:900px}
+main{padding:0 max(5vw,16px) 48px;max-width:1320px;margin:auto}
+h2{font-size:21px;margin:34px 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.c{position:relative;display:block;width:100%;aspect-ratio:16/10;text-align:left;background:#2a2c2b center/cover;overflow:hidden;border-radius:4px}
+.c span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.84));line-height:1.35}
+.c b{display:block;font-size:20px}.c small{font-size:14px;color:#dcdcd6}
+.c:hover{box-shadow:0 0 0 3px var(--red)}
+.off{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.off button{min-height:48px;padding:0 20px;background:#f4f3ef;color:#111;border-radius:4px;font-weight:700}.off button:disabled{opacity:.6}
+.note{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:var(--sub);font-size:15px;max-width:52em}
+.note p{margin:0 0 12px}.note strong{color:var(--ink)}
+@media(max-width:560px){.g{grid-template-columns:1fr 1fr;gap:8px}.c{aspect-ratio:1/1.05}.c span{padding:30px 10px 9px}.c b{font-size:17px}.c small{font-size:13px}}
+</style>
+<div id="home">
+<header><div><h1>自然災害リアルシミュレーター</h1><p>実写の360°写真の中で、災害がどう始まり、どう広がるかを体験します。見回す、規模を変える、時間を巻き戻す。逃げられる時間がどれだけ短いかを確かめてください。</p></div></header>
+<main>
+<div id="list"></div>
+<div class="off"><button id="ofb" type="button">通信なしでも使えるように保存する(約45MB)</button><span id="ofs" role="status"></span></div>
+<div class="note">
+<p><strong>ご覧になる前に</strong><br>津波・土砂・浸水・火災などを写実的に再現し、強い揺れ、点滅、大きな音の演出を含みます。被災された方や気分が悪くなった方は、すぐに視聴を止めてください。揺れと音は再生中に切れます。</p>
+<p>画面は実際の被災映像ではありません。実在の風景写真に、計算で作った水・煙・土砂などを合成しています。高い所からの視点で見える物陰は、周囲の写真から推定して描き足しています。写真の場所と災害には関係がなく、数値と時間の進み方は学習用の目安です。避難の判断は、気象庁と自治体の最新の情報に従ってください。</p>
+<p>警報の名前は、2026年5月に始まった新しい防災気象情報(レベル3警報、レベル4危険警報、レベル5特別警報)に合わせています。</p>
+<p>参考: 気象庁(震度階級、噴火警戒レベル、竜巻、雪・雹)、内閣府(津波・避難情報)、国土交通省(土砂災害、車両の浸水)、JAF(冠水テスト)。写真・3D素材: Poly Haven(CC0)。奥行き推定: Depth Anything V2 Small。描画: three.js。</p>
+<p>操作: ドラッグで見回す、ホイールで拡大、スペースで再生と一時停止、矢印キーで視点、F で全画面、Esc で一覧に戻る。</p>
+<p><a href="privacy.html" style="color:inherit">プライバシーポリシー</a></p>
+</div>
+</main>
+</div>
+<style>
+#play{position:fixed;inset:0;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#cv:active{cursor:grabbing}
+.sh{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+#top{position:absolute;inset:0 0 auto;display:flex;gap:8px;align-items:flex-start;padding:10px max(12px,env(safe-area-inset-left));background:linear-gradient(rgba(0,0,0,.62),transparent);pointer-events:none}
+#top>*{pointer-events:auto}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.45)}
+.ib svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib[aria-pressed=false]{opacity:.55}
+#ti{flex:1;padding-top:1px;line-height:1.3}#ti b{font-size:19px;display:block}#ck{white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
+#ga{position:absolute;right:12px;top:66px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.gg{background:rgba(0,0,0,.52);padding:7px 11px;border-radius:4px;text-align:right;line-height:1.2}
+.gg i{font-style:normal;font-size:13px;color:#ddd;display:block}.gg b{font-size:23px;font-variant-numeric:tabular-nums}.gg u{text-decoration:none;font-size:14px;margin-left:3px}
+#pp{background:rgba(0,0,0,.52);border-radius:4px;padding:8px 10px;display:flex;gap:6px;align-items:flex-end}#pp svg{height:112px;width:50px;display:block}
+#wn{position:absolute;left:12px;top:66px;max-width:58%;font-weight:700;font-size:15px;padding:5px 10px;border-radius:3px;background:#5b1a86;line-height:1.35}
+#bot{position:absolute;inset:auto 0 0;padding:60px max(14px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.8) 38%)}
+#in{max-width:980px;margin:auto}
+#ph{font-size:22px;font-weight:700;line-height:1.25;margin:0 0 3px}#ds{margin:0 0 7px;font-size:16px;line-height:1.5}
+#ac{margin:0 0 8px;font-size:16px;line-height:1.5;padding:7px 11px;background:#f4f3ef;color:#151615;border-radius:4px}#ac b{color:#b3160e;margin-right:7px}
+#tl{position:relative;height:36px}#sk{position:absolute;inset:0;width:100%;height:36px;margin:0;opacity:0;cursor:pointer}
+#tb{position:absolute;left:0;right:0;top:15px;height:6px;background:rgba(255,255,255,.28);border-radius:3px;pointer-events:none}#tf{height:100%;width:0;background:var(--red);border-radius:3px}
+#tb i{position:absolute;top:-4px;width:2px;height:14px;background:#fff}#tk{position:absolute;top:-6px;width:18px;height:18px;border-radius:50%;background:#fff;margin-left:-9px}
+#sk:focus-visible+#tb{outline:3px solid #fff;outline-offset:5px}
+#ct{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:rgba(0,0,0,.35)}.sg button{min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}.sg button[aria-pressed=true]{background:#f4f3ef;color:#111;font-weight:700}
+#lv{flex:1 1 auto;max-width:460px}#lv button{flex:1;padding:0 6px}
+#ld{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#0b0c0c center/cover;text-align:center;z-index:5}#ld div{width:min(70vw,300px);height:5px;background:rgba(255,255,255,.25)}#ld div i{display:block;height:100%;width:0;background:var(--red)}
+#er{position:absolute;inset:0;display:grid;place-content:center;padding:24px;background:#0b0c0c;z-index:6;text-align:center}#er button{min-height:44px;padding:0 20px;background:#f4f3ef;color:#111;border-radius:4px;margin-top:14px}
+#hint{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);padding:9px 16px;border-radius:4px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+@media(min-width:1500px) and (min-height:800px){#top,#ga,#wn,#bot{zoom:1.25}}
+body.clean #bot,body.clean #ga,body.clean #wn{opacity:0;pointer-events:none}
+@media(max-width:560px){#ds{font-size:15px}#ac{font-size:15px}#ph{font-size:20px}#sp button[aria-pressed=false]{display:none}#sp button{min-width:56px}#lv button{padding:0 3px;font-size:14px}#ct{flex-wrap:nowrap}#lv{max-width:none}#ti b{font-size:17px}#pp svg{height:88px;width:40px}}
+@media(max-height:480px){#ds{display:none}#ac{display:inline-block;margin-bottom:2px}#bot{padding-top:24px}#pp svg{height:70px}}
+</style>
+<div id="play" hidden>
+<canvas id="cv" aria-label="災害の再現映像。ドラッグで見回せます"></canvas>
+<div id="wn" hidden></div>
+<div id="ga"></div>
+<div id="top">
+<button class="ib" id="bk" aria-label="一覧に戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="ti" class="sh"><b id="nm"></b><span id="ck"></span></div>
+<button class="ib" id="vw" aria-label="高い所から見る" title="高い所から見る" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 21V9l6-4v16M10 21V3h10v18M14 7h2M14 11h2M14 15h2"/></svg></button>
+<button class="ib" id="sq" aria-label="揺れの演出" title="揺れの演出" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 6l-2 4 2 4-2 4M12 4l-2 5 3 5-2 6M17 6l-2 4 2 4-2 4"/></svg></button>
+<button class="ib" id="so" aria-label="音" title="音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg></button>
+<button class="ib" id="fs" aria-label="全画面" title="全画面 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="ib" id="cl" aria-label="説明の表示" title="説明の表示" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div id="hint">ドラッグで見回す・ピンチで拡大</div>
+<div id="bot"><div id="in">
+<h3 id="ph" class="sh"></h3><p id="ds" class="sh"></p><p id="ac"><b>とるべき行動</b><span id="at"></span></p>
+<div id="tl"><input id="sk" type="range" min="0" max="1000" value="0" aria-label="時間"><div id="tb"><div id="tf"></div><span id="tm"></span><span id="tk"></span></div></div>
+<div id="ct"><button class="ib" id="pl" aria-label="再生と一時停止"><svg viewBox="0 0 24 24"><path id="pi" d=""/></svg></button><div class="sg" id="lv" role="group" aria-label="規模"></div><div class="sg" id="sp" role="group" aria-label="速さ"><button data-s=".5" aria-pressed="false">0.5倍</button><button data-s="1" aria-pressed="true">1倍</button><button data-s="2" aria-pressed="false">2倍</button></div></div>
+</div></div>
+<div id="ld"><span id="lt" class="sh">実写の空間を読み込んでいます</span><div><i id="lb"></i></div></div>
+<div id="er" hidden><span id="em"></span><div><button id="eb">一覧に戻る</button></div></div>
+</div>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
