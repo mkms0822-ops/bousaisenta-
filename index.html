@@ -8778,10 +8778,14 @@ const ICONS_POST = ['🎒','🏠','💧','📱','🔦','🚿','🍱','🧯','�
 const TAG_OPTIONS = [{val:'prep',label:'備え'},{val:'info',label:'情報'},{val:'tips',label:'ヒント'},{val:'onegai',label:'お願い'},{val:'oshirase',label:'お知らせ'},{val:'version',label:'バージョンアップ'},{val:'goods',label:'防災グッズ'},{val:'stamp',label:'お詫びスタンプ'},{val:'present',label:'プレゼントコード'}];
 
 // ===================== DATA STORE =====================
-const defaultBlogCards = []; // コラムはスプレッドシートの「記事」シートで管理
+const defaultBlogCards = [ // コラムはスプレッドシートの「記事」シートで管理。ここは、サイト内に単独ページがある記事の案内カード
+  { icon:'🚗', tag:'goods', archTag:'', title:'【PR】大雪で車が動けなくなる前に。車に積む備え5つの選び方', subtitle:'',
+    body:'雪に埋もれた車では、排気ガスが車内に入り、一酸化炭素中毒になるおそれがあります。命を守る行動と、車に積みたい備え（スコップ・携帯トイレ・寝袋・モバイルバッテリー・懐中電灯）の選び方をまとめました。この記事は広告（Amazonアソシエイト）を含みます。全文は「リンクを開く」から読めます。',
+    link:'https://bousai0111.info/column/car-snow-stranded.html', updated:'2026/12/28', images:[] }
+];
 const defaultPosts = []; // 新着記事もスプレッドシートの「記事」シートから自動表示
 
-let blogCards = []; // スプレッドシートから読み込んだ記事だけを表示
+let blogCards = defaultBlogCards.slice(); // 案内カード＋スプレッドシートから読み込んだ記事を表示
 
 // ===================== 防災小説 =====================
 let novelData = [];          // [{id,title,subtitle,author,cover,intro,episodes:[...]}]
@@ -15759,7 +15763,7 @@ async function loadArticles(){
     // 通常のコラム表示からは アーカイブ／バージョンアップ を除外する
     const normalCards = sheetCards.filter(c => c.tag !== 'archive' && c.tag !== 'version');
     // シート由来の記事で、既存の非シート記事は残す
-    blogCards = normalCards.concat(blogCards.filter(c => !c.fromSheet));
+    blogCards = blogCards.filter(c => !c.fromSheet && !normalCards.some(n => n.link && n.link === c.link)).concat(normalCards);
     renderBlog();
     // ── 防災小説（プロジェクト＋各話）──
     try { novelData = (data && Array.isArray(data.novels)) ? data.novels : []; renderNovels(); } catch(e){}
