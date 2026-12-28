@@ -13,8 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "大雪で車が動けなくなる前に。車に積む備え5つの選び方", "author": {"@type": "Organization", "name": "DWA防災情報センター"}, "publisher": {"@type": "Organization", "name": "DWA防災情報センター"}, "mainEntityOfPage": "https://bousai0111.info/column/car-snow-stranded.html", "description": "大雪の立ち往生に備えて、車に積んでおきたい除雪用具・携帯トイレ・防寒具・電源・明かりの選び方をまとめました。一酸化炭素中毒を防ぐ行動も紹介します(広告を含みます)。", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "keywords": "防災グッズ"}</script>
 <style>*{margin:0;padding:0;box-sizing:border-box;}
-:root{--bg:#f7f5f0;--ink:#23262e;--soft:#5a5f6b;--accent:#c0392b;--accent2:#2f5d73;--rule:#e2ddd2;}
-@media(prefers-color-scheme:dark){:root{--bg:#14151a;--ink:#e7e4db;--soft:#a0a0a0;--accent:#e08a83;--accent2:#7fb6cf;--rule:#2c2e37;}}
+:root{--bg:#f7f5f0;--ink:#23262e;--soft:#5a5f6b;--accent:#c0392b;--accent2:#2f5d73;--rule:#e2ddd2;--card:#fff;}
+html.dk{--bg:#14151a;--ink:#e7e4db;--soft:#a0a0a0;--accent:#e08a83;--accent2:#7fb6cf;--rule:#2c2e37;--card:#1d1f27;color-scheme:dark;}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.9;padding:0 18px 70px;}
 .wrap{max-width:720px;margin:0 auto;}
 .col-head{padding:48px 4px 24px;border-bottom:2px solid var(--accent);margin-bottom:28px;}
@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 .col-link a:hover{opacity:.88;}
 .col-nav a{flex:1;min-width:140px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);background:rgba(0,0,0,.03);border:1px solid var(--rule);border-radius:10px;padding:13px;text-decoration:none;}
 .col-nav a:hover{border-color:var(--accent);color:var(--accent);}
-@media(prefers-color-scheme:dark){.col-nav a{background:rgba(255,255,255,.04);}}
+html.dk .col-nav a{background:rgba(255,255,255,.04);}
 .col-foot{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);text-align:center;font-size:12px;color:var(--soft);}
 .pr{border:1px solid var(--accent);border-radius:10px;padding:12px 16px;margin-bottom:26px;font-size:14px;line-height:1.8;}
 .col-body ul,.col-body ol{margin:0 0 1.4em;padding-left:1.4em;}
@@ -50,9 +50,46 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 .tbl th,.tbl td{border:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top;}
 .tbl th{background:rgba(47,93,115,.12);}
 .src{font-size:13px;color:var(--soft);}
+html{scroll-padding-top:64px;}
+.topbar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--rule);margin:0 -18px;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;}
+.topbar::-webkit-scrollbar{display:none;}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;min-height:36px;padding:8px 11px;border:1px solid var(--rule);border-radius:99px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap;line-height:1;}
+.tb:hover{border-color:var(--accent2);color:var(--accent2);}
+.topbar :focus-visible,.mnu :focus-visible{outline:3px solid var(--accent2);outline-offset:-2px;}
+.tb .ic{font-size:14px;}
+.tb-sz{display:inline-flex;border:1px solid var(--rule);border-radius:99px;overflow:hidden;flex-shrink:0;}
+.tb-sz button{border:none;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer;min-height:34px;padding:8px 10px;line-height:1;}
+.tb-sz button.on{background:#2f5d73;color:#fff;}
+.tb-sz .z1{font-size:10.5px;}.tb-sz .z2{font-size:12.5px;}.tb-sz .z3{font-size:15px;}
+.tb-ham{margin-left:auto;}
+.zoomed{zoom:var(--z,1);}
+.mnu{position:fixed;inset:0;z-index:90;display:none;background:rgba(10,18,30,.55);}
+.mnu.open{display:block;}
+.mnu-in{position:absolute;top:0;right:0;height:100%;width:min(90vw,340px);background:var(--card);overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));box-shadow:-8px 0 30px rgba(10,20,35,.3);}
+.mnu-h{display:flex;align-items:center;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--rule);}
+.mnu-h b{flex:1;font-size:16px;}
+.mnu-x{background:none;border:none;font-size:21px;color:var(--ink);cursor:pointer;min-width:40px;min-height:40px;}
+.mnu-sec{font-size:12px;color:var(--soft);margin:16px 2px 7px;font-weight:700;}
+.mnu-i{display:flex;align-items:center;gap:11px;padding:11px 14px;margin-bottom:6px;border:1px solid var(--rule);border-radius:12px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.5;text-decoration:none;}
+.mnu-i:hover{border-color:var(--accent2);}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:120;max-width:90vw;background:#23262e;color:#fff;font-size:14px;border-radius:99px;padding:10px 18px;opacity:0;visibility:hidden;transition:opacity .2s;}
+#toast.show{opacity:1;visibility:visible;}
+@media(max-width:560px){.tb .tx{display:none;}.tb{padding:8px 7px;min-width:34px;}.tb .ic{font-size:15px;}.tb-sz button{padding:8px 7px;}}
+@media(max-width:350px){.topbar{gap:3px;padding-left:6px;padding-right:6px;}.tb{padding:8px 4px;min-width:31px;}.tb-sz button{padding:8px 5px;}}
+@media print{.topbar,.mnu,#toast,.col-nav{display:none!important;}.zoomed{zoom:1;}}
 </style>
+<script>(function(){var h=document.documentElement,t=null,z=null;try{t=localStorage.getItem('dwa-column-theme');z=localStorage.getItem('dwa-column-size');}catch(e){}if(!t){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch(e){t='light';}}h.classList.toggle('dk',t==='dark');h.style.setProperty('--z',{s:.9,m:1,l:1.18}[z]||1);})();</script>
 </head><body>
-<div class="wrap">
+<div class="topbar" role="toolbar" aria-label="ページの操作">
+  <button type="button" class="tb" onclick="doRefresh()" aria-label="最新版に更新する"><span class="ic">🔄</span><span class="tx">更新</span></button>
+  <button type="button" class="tb" onclick="doShare()" aria-label="共有する"><span class="ic">📤</span><span class="tx">共有</span></button>
+  <button type="button" class="tb" onclick="doCopyText()" aria-label="要点をコピー"><span class="ic">📋</span><span class="tx">コピー</span></button>
+  <button type="button" class="tb" onclick="doCopyUrl()" aria-label="リンクをコピー"><span class="ic">🔗</span><span class="tx">リンク</span></button>
+  <button type="button" class="tb" id="tbTheme" onclick="doTheme()" aria-label="明るさを切り替える"><span class="ic">🌙</span><span class="tx">暗く</span></button>
+  <span class="tb-sz" role="group" aria-label="文字の大きさ"><button type="button" class="z1" data-z="s" onclick="doSize('s')" aria-label="小さく">小</button><button type="button" class="z2" data-z="m" onclick="doSize('m')" aria-label="標準">中</button><button type="button" class="z3" data-z="l" onclick="doSize('l')" aria-label="大きく">大</button></span>
+  <button type="button" class="tb tb-ham" id="tbHam" onclick="openMenu()" aria-label="メニュー" aria-haspopup="dialog"><span class="ic">☰</span></button>
+</div>
+<div class="wrap zoomed">
   <div class="pr" style="margin:20px 0 0"><strong>【PR】</strong>この記事は広告（Amazonアソシエイト）を含みます。<br>Amazonのアソシエイトとして、DWA防災情報センターは適格販売により収入を得ています。</div>
   <header class="col-head" style="padding-top:28px">
     <div class="kicker">防災コラム　#防災グッズ</div>
@@ -62,7 +99,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
   <article class="col-body">
 <p>雪の日に車が動かなくなると、助けが来るまで何時間も車内で待つことがあります。冬用タイヤをはいていても、起こりうることです。国土交通省のまとめでは、立ち往生した車の76%が冬用タイヤをつけていました（2015〜2019年度、<a href="https://weathernews.jp/news/202112/170075/" target="_blank" rel="noopener">ウェザーニュースの記事</a>より）。</p>
 <p>この記事では、車に積んでおきたい備えと、その選び方を紹介します。最初に、命を守るための行動を確認しましょう。</p>
-<h2 class="col-h2">先に知っておきたい、一酸化炭素の危険</h2>
+<h2 class="col-h2" id="s1">先に知っておきたい、一酸化炭素の危険</h2>
 <p>雪でマフラーがふさがると、排気ガスが車内に入ります。一酸化炭素は、色もにおいもありません。気づかないうちに中毒になります。</p>
 <p>JAFがガソリン車を雪に埋めて行ったテストでは、エンジンをかけてから<strong>1分24秒</strong>で、車内の一酸化炭素が警報の出る濃度に達しました（<a href="https://jafmate.jp/safety/sp_20260212.html" target="_blank" rel="noopener">JAF Mate Online</a>）。</p>
 <div class="warn"><ul>
@@ -73,7 +110,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 <li>頭痛、めまい、吐き気が出たら、すぐにエンジンを切って換気し、119番に連絡する。</li>
 </ul></div>
 <p>電気自動車は排気ガスを出しません。ただし、ドアが雪でふさがることがあります。まわりの雪かきと換気は必要です。</p>
-<h2 class="col-h2">選び方の5つのポイント</h2>
+<h2 class="col-h2" id="s2">選び方の5つのポイント</h2>
 <ol>
 <li><strong>雪をどける道具を、最優先にする。</strong>スコップ、防寒手袋、明かりの3つを組にします。</li>
 <li><strong>携帯トイレは、最低10回分。</strong>JAFの記事で、専門家が示している目安です。トイレの回数は1人1日5回ほどとされています。4人で1日分なら、20回分です。</li>
@@ -81,7 +118,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 <li><strong>水と、火を使わずに食べられるものを入れる。</strong>チョコレートやようかんなど、食べ慣れたものが向いています。アレルギーの表示と期限も確認します。</li>
 <li><strong>すぐ手が届く場所に置く。</strong>雪でトランクが開かないことも考え、スコップやトイレは車内に置くと安心です。</li>
 </ol>
-<h2 class="col-h2">車に積みたい備え</h2>
+<h2 class="col-h2" id="s3">車に積みたい備え</h2>
 <p>当センターが実際に使って比べたものではありません。公表されている情報と、出品者の表記をもとに紹介しています。</p>
 <section class="item"><h3>1. 除雪用スコップ：角型スチールフォールディングスコップ UA-4501（キャプテンスタッグ）</h3><dl><dt>向いている人</dt><dd>トランクの狭い車に積みたい人。丈夫な鋼の道具がほしい人。</dd><dt>選ぶ理由</dt><dd>たたむと長さ約26cm、使うときは約55cmです。収納バッグも付いています。クワの形にもなり、固まった雪をくずすときに便利です。マフラーのまわりの雪をどけるために、いちばん先にそろえたい道具です。</dd><dt>気をつける点</dt><dd>すくう部分の幅は約15cmと小さめです。一度にどけられる雪は多くありません。柄が短いので、腰をかがめて使います。重さは約1.1kgです。車体やマフラーに強く当てないようにしましょう。防寒手袋も一緒に積みます。</dd></dl><a class="buy" href="https://link.amazon/B012BhLuW" target="_blank" rel="sponsored nofollow noopener">Amazonで見る（広告）</a></section>
 <section class="item"><h3>2-1. 携帯トイレ：簡易トイレ 15年保存（PYKES PEAK）</h3><dl><dt>向いている人</dt><dd>まず携帯トイレだけを、車に足したい人。</dd><dt>選ぶ理由</dt><dd>15年保存をうたう簡易トイレです（出品者の表記です）。買い替えの回数を減らしたい人に合います。</dd><dt>気をつける点</dt><dd>何回分入りかを、購入前に確かめてください。夏の車内は高温になります。車に置いたままでよいかも、説明書で確認しましょう。</dd></dl><a class="buy" href="https://link.amazon/B027bjOXF" target="_blank" rel="sponsored nofollow noopener">Amazonで見る（広告）</a></section>
@@ -90,7 +127,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 <section class="item"><h3>4. モバイルバッテリー：半固体モバイルバッテリー EC-C61MN（エレコム）</h3><dl><dt>向いている人</dt><dd>寒い場所で、スマホの連絡手段を守りたい人。</dd><dt>選ぶ理由</dt><dd>容量は10000mAh、重さは約220gです。メーカーによると、−15℃から45℃の場所で、スマホなどに給電できます。国の安全基準（PSE）にも適合しています。</dd><dt>気をつける点</dt><dd>スマホにつなぐケーブルは付いていません。別に用意しましょう。この電池への充電は、0℃から35℃の場所で行います。家で充電してから持って乗りましょう。夏の車内は45℃を超えることがあります。発火のおそれがあるので、積みっぱなしにしません。膨らんだもの、傷んだものは使いません。</dd></dl><a class="buy" href="https://link.amazon/A0dOtZQgb" target="_blank" rel="sponsored nofollow noopener">Amazonで見る（広告）</a></section>
 <section class="item"><h3>5. 懐中電灯：LEDライト レクシードシリーズ（ジェントス）</h3><dl><dt>向いている人</dt><dd>夜や早朝に運転する人。遠くまで照らしたい人。</dd><dt>選ぶ理由</dt><dd>乾電池で動くので、充電が切れても電池を替えれば使えます。水やほこりに強い作りです（IP66準拠）。光の広がりを変えられます。販売ページでは、次の型番から選べます。</dd><dd>・RX-332D：単3電池2本、480ルーメン、約150g<br>・RX-344D：単4電池4本、560ルーメン、約167g<br>・RX-022DS：単2電池2本、600ルーメン、約348g<br>・RX-323D：単2電池3本、1000ルーメン、約448g</dd><dd>軽さと電池の手に入りやすさで選ぶなら、単3電池のRX-332Dが向いています。</dd><dt>気をつける点</dt><dd>型番によって電池の種類が違います。買う前に確かめ、同じ種類の予備も積みましょう。いちばん明るいモードは、電池が早く減ります。手に持つ形なので、雪かきの間は車の上に置くか、同乗者に照らしてもらいます。1人で乗ることが多い人は、頭につけるヘッドライトも検討してください。強い光を、人や対向車に向けてはいけません。</dd></dl><a class="buy" href="https://link.amazon/B0eKVcv1E" target="_blank" rel="sponsored nofollow noopener">Amazonで見る（広告）</a></section>
 
-<h2 class="col-h2">くらべる表</h2>
+<h2 class="col-h2" id="s4">くらべる表</h2>
 <div class="tbl"><table><thead><tr><th>備え</th><th>主な役割</th><th>数の目安</th><th>車に置いたままにできる？</th></tr></thead><tbody>
 <tr><td>除雪用スコップ</td><td>一酸化炭素中毒を防ぐ</td><td>1台に1本</td><td>できる</td></tr>
 <tr><td>携帯トイレ</td><td>我慢による体調不良を防ぐ</td><td>最低10回分</td><td>説明書で確認</td></tr>
@@ -98,13 +135,13 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 <tr><td>モバイルバッテリー</td><td>連絡の手段を守る</td><td>1個から</td><td>しない</td></tr>
 <tr><td>懐中電灯</td><td>夜の作業を助ける</td><td>1個から</td><td>電池は外しておく</td></tr>
 </tbody></table></div>
-<h2 class="col-h2">乗る人に合わせた組み合わせ</h2>
+<h2 class="col-h2" id="s5">乗る人に合わせた組み合わせ</h2>
 <ul>
 <li><strong>1人で通勤：</strong>スコップ、手袋、明かり、携帯トイレ10回分、毛布1枚、水と軽い食べ物。</li>
 <li><strong>4人家族で帰省：</strong>スコップ、手袋、明かり、携帯トイレ20回分以上、防寒具を4人分、水と食べ物を4人分。</li>
 <li><strong>赤ちゃんや高齢の人がいる：</strong>上の備えに、おむつ、ミルク、ふだんの薬を足します。</li>
 </ul>
-<h2 class="col-h2">使うときと、しまうときの注意</h2>
+<h2 class="col-h2" id="s6">使うときと、しまうときの注意</h2>
 <ul>
 <li>車内で、カセットコンロや炭などの火を使わない。火事と一酸化炭素中毒のおそれがあります。</li>
 <li>同じ姿勢を続けない。足首を動かし、水分をとります。血のかたまりができる病気（エコノミークラス症候群）を防ぐためです。</li>
@@ -113,7 +150,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
 <li>雪の季節の前と後に、中身と期限を点検する。水は凍ることがあるので、出かけるときに積みます。</li>
 </ul>
 <p>困ったときの連絡先は、道路の異常が<strong>#9910</strong>、事故が<strong>110番</strong>、けがや急病が<strong>119番</strong>です。</p>
-<h2 class="col-h2">まとめ</h2>
+<h2 class="col-h2" id="s7">まとめ</h2>
 <p>いちばんの備えは、大雪の予報が出たら車で出かけないことです。それでも乗る日のために、まずはスコップと携帯トイレ、防寒具をそろえましょう。燃料を満タンにして、道路の情報を見てから出発してください。</p>
 <p>ほかの防災グッズは、<a href="https://bousai0111.info/goods.html">DWAおすすめ防災グッズ</a>（広告を含みます）でも紹介しています。</p>
 <div class="pr">価格・割引・在庫・仕様は変わることがあります。ご購入の前に、Amazonの商品ページで最新の内容をご確認ください。</div>
@@ -129,6 +166,37 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif
   <nav class="col-nav"><a href="https://bousai0111.info/column/">← コラム一覧</a><a href="https://bousai0111.info/">防災情報センター トップ</a></nav>
   <footer class="col-foot"><p>DWA防災情報センター</p></footer>
 </div>
+<div class="mnu" id="mnu" role="dialog" aria-modal="true" aria-label="メニュー" onclick="if(event.target===this)closeMenu()"><nav class="mnu-in">
+<div class="mnu-h"><b>メニュー</b><button type="button" class="mnu-x" id="mnuX" onclick="closeMenu()" aria-label="閉じる">✕</button></div>
+<div class="mnu-sec">この記事の目次</div><a class="mnu-i" href="#s1" onclick="closeMenu()">先に知っておきたい、一酸化炭素の危険</a><a class="mnu-i" href="#s2" onclick="closeMenu()">選び方の5つのポイント</a><a class="mnu-i" href="#s3" onclick="closeMenu()">車に積みたい備え</a><a class="mnu-i" href="#s4" onclick="closeMenu()">くらべる表</a><a class="mnu-i" href="#s5" onclick="closeMenu()">乗る人に合わせた組み合わせ</a><a class="mnu-i" href="#s6" onclick="closeMenu()">使うときと、しまうときの注意</a><a class="mnu-i" href="#s7" onclick="closeMenu()">まとめ</a>
+<div class="mnu-sec">DWA防災情報センター</div>
+<a class="mnu-i" href="https://bousai0111.info/">🏠 トップページ</a>
+<a class="mnu-i" href="https://bousai0111.info/column/">📰 コラム一覧</a>
+<a class="mnu-i" href="https://bousai0111.info/goods.html">🎒 おすすめ防災グッズ（広告）</a>
+<a class="mnu-i" href="https://bousai0111.info/sos/">🆘 緊急SOSビーコン</a>
+</nav></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+var TITLE='【PR】大雪で車が動けなくなる前に。車に積む備え5つの選び方',H=document.documentElement;
+function $(i){return document.getElementById(i);}
+function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function url(){return location.href.split('#')[0].split('?')[0];}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2200);}
+function fb(s,d){var a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();toast(ok?d:'コピーできませんでした');}
+function copy(s,d){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){toast(d);},function(){fb(s,d);});else fb(s,d);}
+function doRefresh(){if(navigator.onLine===false){toast('いまはオフラインです');return;}toast('最新版を確認しています…');setTimeout(function(){location.reload();},400);}
+function doShare(){if(navigator.share){navigator.share({title:TITLE,text:TITLE,url:url()}).catch(function(){});return;}copy(TITLE+'\n'+url(),'共有メッセージをコピーしました');}
+function doCopyUrl(){copy(url(),'リンクをコピーしました');}
+function doCopyText(){copy(TITLE+'\n\n■ 雪に埋もれたとき\n'+[].map.call(document.querySelectorAll('.warn li'),function(e){return '・'+e.textContent;}).join('\n')+'\n\n■ 車に積みたい備え\n・除雪用スコップ\n・携帯トイレ（最低10回分）\n・冬用の寝袋、毛布\n・モバイルバッテリー\n・懐中電灯\n\n'+url()+'\nDWA防災情報センター','要点をコピーしました');}
+function showTheme(){var d=H.classList.contains('dk'),b=$('tbTheme');b.querySelector('.ic').textContent=d?'☀️':'🌙';b.querySelector('.tx').textContent=d?'明るく':'暗く';}
+function doTheme(){var d=H.classList.toggle('dk');save('dwa-column-theme',d?'dark':'light');showTheme();}
+function showSize(v){H.style.setProperty('--z',{s:.9,m:1,l:1.18}[v]||1);[].forEach.call(document.querySelectorAll('.tb-sz button'),function(b){var on=b.getAttribute('data-z')===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+function doSize(v){save('dwa-column-size',v);showSize(v);}
+function openMenu(){$('mnu').classList.add('open');document.body.style.overflow='hidden';$('mnuX').focus();}
+function closeMenu(){$('mnu').classList.remove('open');document.body.style.overflow='';$('tbHam').focus({preventScroll:true});}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('mnu').classList.contains('open'))closeMenu();});
+var z='m';try{z=localStorage.getItem('dwa-column-size')||'m';}catch(e){}showSize(z);showTheme();
+</script>
 <script>
 (function(){try{var G="https://script.google.com/macros/s/AKfycbzVC_aeGGOv4m7-CpKl2Z75muRwWrU6MZDj3sgaBcobw9mSq9jYDY95BsoxiZHkw1dimg/exec";var uid="";try{uid=localStorage.getItem("dwa_visit_uid")||"";if(!uid){uid="v_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8);localStorage.setItem("dwa_visit_uid",uid);}}catch(e){uid="";}var p="type=visit&action=log&site=%E3%82%B3%E3%83%A9%E3%83%A0"+"&uid="+encodeURIComponent(uid)+"&page="+encodeURIComponent(location.pathname||"")+"&ref="+encodeURIComponent(document.referrer||"");var img=new Image();img.src=G+"?"+p;}catch(e){}})();
 </script>
