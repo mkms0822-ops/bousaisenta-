@@ -12555,6 +12555,7 @@ function closeSettings(){
 var SITE_BUILD = '2026-10-20-leak-guide';
 
 if ('serviceWorker' in navigator) {
+  var _hadController = !!navigator.serviceWorker.controller;
   window.addEventListener('load', function(){
     navigator.serviceWorker.register('sw.js').then(function(reg){
 
@@ -12582,8 +12583,11 @@ if ('serviceWorker' in navigator) {
     });
 
     /* SWが交代したら一度だけ読み込み直して、新しい画面に差し替える */
+    /* 初めて来た人（前の版のSWが無い人）は、もともと最新の画面なので読み込み直さない。
+       読み込み直すと、表示しかけた広告が消え、アクセス数も二重に数えられるため。 */
     var _swReloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(!_hadController){ _hadController = true; return; }
       if(_swReloaded) return;
       _swReloaded = true;
       location.reload();
