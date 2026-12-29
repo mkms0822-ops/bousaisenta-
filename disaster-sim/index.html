@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>自然災害リアルシミュレーター</title>
-<meta name="description" content="実写の360°写真の中で、15種類の自然災害を時間経過とともに体験する防災学習アプリ。">
+<meta name="description" content="実写の360°写真の中で、17種類の自然災害を時間経過とともに体験する防災学習アプリ。3択で行動を選ぶ形式もあります。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111312">
@@ -28,6 +28,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 h1{font-size:clamp(32px,6.4vw,56px);line-height:1.12;margin:0 0 12px;font-weight:700;text-wrap:balance}
 #home header p{margin:0;max-width:34em}#home h1{max-width:900px}
 main{padding:0 max(5vw,16px) 48px;max-width:1320px;margin:auto}
+#mb{padding-top:26px}#md{display:inline-flex;max-width:100%;border:1px solid rgba(255,255,255,.5);border-radius:4px;overflow:hidden}#md button{min-height:52px;padding:0 22px;font-size:17px}#md button[aria-pressed=true]{background:#f4f3ef;color:#111;font-weight:700}#mt{margin:10px 0 0;color:var(--sub);max-width:36em}
+.c em{display:block;width:max-content;font-style:normal;font-size:13px;font-weight:700;background:#f4f3ef;color:#111;border-radius:3px;padding:2px 7px;margin-bottom:5px}
+@media(max-width:560px){#md{display:flex}#md button{flex:1;padding:0 6px;font-size:16px}}
 h2{font-size:21px;margin:34px 0 12px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .c{position:relative;display:block;width:100%;aspect-ratio:16/10;text-align:left;background:#2a2c2b center/cover;overflow:hidden;border-radius:4px}
@@ -39,22 +42,33 @@ h2{font-size:21px;margin:34px 0 12px}
 .note p{margin:0 0 12px}.note strong{color:var(--ink)}
 @media(max-width:560px){.g{grid-template-columns:1fr 1fr;gap:8px}.c{aspect-ratio:1/1.05}.c span{padding:30px 10px 9px}.c b{font-size:17px}.c small{font-size:13px}}
 </style>
+<div id="op" hidden><div id="os"><p>DWA防災情報センター 製作</p><b>自然災害リアルシミュレーター</b><div id="fw"><strong>光の点滅にご注意ください</strong><br>稲妻や照明の点滅など、強い光が点滅する場面があります。光の刺激で発作や体調不良を起こしたことのある方は、視聴をお控えください。明るい部屋で、画面から離れてご覧ください。気分が悪くなったら、すぐに中止してください。</div><button id="oa" type="button">はじめる</button><small>音が出ます。約20秒のオープニングのあと、災害を選ぶ画面に進みます。</small></div><video id="ov" playsinline preload="metadata" hidden></video><button id="ox" type="button">オープニングをとばす</button></div>
 <div id="home">
-<header><div><h1>自然災害リアルシミュレーター</h1><p>実写の360°写真の中で、災害がどう始まり、どう広がるかを体験します。見回す、規模を変える、時間を巻き戻す。逃げられる時間がどれだけ短いかを確かめてください。</p></div></header>
+<header><div><h1>自然災害リアルシミュレーター</h1><p>実写の360°写真の中で、災害がどう始まり、どう広がるかを体験します。見回す、規模を変える、時間を巻き戻す。逃げられる時間がどれだけ短いかを確かめてください。</p><button id="re" type="button">オープニングをもう一度見る</button></div></header>
 <main>
+<div id="mb"><div id="md" role="group" aria-label="体験のしかた"><button type="button" data-m="see" aria-pressed="true">映像で見る</button><button type="button" data-m="try" aria-pressed="false">行動を選んで体験</button></div><p id="mt"></p></div>
 <div id="list"></div>
-<div class="off"><button id="ofb" type="button">通信なしでも使えるように保存する(約45MB)</button><span id="ofs" role="status"></span></div>
+<div class="off"><button id="ofb" type="button">通信なしでも使えるように保存する(約68MB)</button><span id="ofs" role="status"></span></div>
 <div class="note">
-<p><strong>ご覧になる前に</strong><br>津波・土砂・浸水・火災などを写実的に再現し、強い揺れ、点滅、大きな音の演出を含みます。被災された方や気分が悪くなった方は、すぐに視聴を止めてください。揺れと音は再生中に切れます。</p>
-<p>画面は実際の被災映像ではありません。実在の風景写真に、計算で作った水・煙・土砂などを合成しています。高い所からの視点で見える物陰は、周囲の写真から推定して描き足しています。写真の場所と災害には関係がなく、数値と時間の進み方は学習用の目安です。避難の判断は、気象庁と自治体の最新の情報に従ってください。</p>
+<p><strong>ご覧になる前に</strong><br>稲妻や照明の点滅など、強い光が点滅する場面があります。光の刺激で発作や体調不良を起こしたことのある方は、視聴をお控えください。津波・土砂・浸水・火災などを写実的に再現し、強い揺れや大きな音の演出を含みます。被災された方や気分が悪くなった方は、すぐに視聴を止めてください。揺れと音は再生中に切れます。</p>
+<p>画面は実際の被災映像ではありません。実在の風景写真に、計算で作った水・煙・土砂などを合成しています。少し高い所からの視点で見える物陰は、周囲の写真から推定して描き足しています。写真の場所と災害には関係がなく、数値と時間の進み方は学習用の目安です。避難の判断は、気象庁と自治体の最新の情報に従ってください。「行動を選んで体験」の正解は、公的機関の資料をもとにした一般的な目安です。場所や状況によって、より安全な行動は変わります。</p>
 <p>警報の名前は、2026年5月に始まった新しい防災気象情報(レベル3警報、レベル4危険警報、レベル5特別警報)に合わせています。</p>
-<p>参考: 気象庁(震度階級、噴火警戒レベル、竜巻、雪・雹)、内閣府(津波・避難情報)、国土交通省(土砂災害、車両の浸水)、JAF(冠水テスト)。写真・3D素材: Poly Haven(CC0)。奥行き推定: Depth Anything V2 Small。描画: three.js。</p>
+<p>参考: 気象庁(震度階級、長周期地震動階級、噴火警戒レベル、竜巻、雪・雹、落雷)、内閣府(津波・避難情報)、国土交通省(土砂災害、車両の浸水)、JAF(冠水テスト)。写真・3D素材: Poly Haven(CC0)。長周期地震動のオフィスの室内と什器、落雷の場面の木と持ち物は、3DCGを写真に合成したものです。奥行き推定: Depth Anything V2 Small。オープニングの音声: VOICEVOX:剣崎雌雄(映像はAIで作ったイメージです)。描画: three.js。</p>
 <p>操作: ドラッグで見回す、ホイールで拡大、スペースで再生と一時停止、矢印キーで視点、F で全画面、Esc で一覧に戻る。</p>
 <p><a href="privacy.html" style="color:inherit">プライバシーポリシー</a></p>
 </div>
 </main>
 </div>
 <style>
+#op{position:fixed;inset:0;z-index:20;background:#0b0c0c;transition:opacity .5s}#op.out{opacity:0;pointer-events:none}
+#os{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 max(6vw,20px) max(110px,16vh);background:linear-gradient(180deg,rgba(11,12,12,.1) 20%,rgba(11,12,12,.88) 78%),url(h/hero.webp) center/cover}
+#os p{margin:0 0 4px;font-size:17px}#os b{font-size:clamp(32px,6.4vw,60px);line-height:1.15;margin-bottom:22px;text-wrap:balance}#fw{max-width:40em;margin:0 0 22px;padding:12px 16px;background:rgba(0,0,0,.72);border:2px solid #f2c230;border-radius:4px;font-size:15px;line-height:1.6}#fw strong{color:#ffd84a;font-size:17px}
+#os small{font-size:15px;color:#dcdcd6;margin-top:14px;max-width:30em}
+#oa{min-height:56px;padding:0 40px;background:var(--red);color:#fff;font-size:20px;font-weight:700;border-radius:4px}
+#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#ox{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));min-height:44px;padding:0 16px;background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:4px;font-size:15px}
+@media(max-height:520px){#os{padding-bottom:14px}#os p{font-size:14px;margin:0}#os b{font-size:26px;margin-bottom:8px}#oa{min-height:48px}#os small{max-width:none;font-size:14px}#fw{margin-bottom:12px;padding:8px 12px;font-size:14px;line-height:1.45}#os small{margin-top:6px}}
+#re{min-height:44px;padding:0 16px;margin-top:16px;border:1px solid rgba(255,255,255,.5);border-radius:4px;background:rgba(0,0,0,.35);font-size:15px}
 #play{position:fixed;inset:0;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#cv:active{cursor:grabbing}
 .sh{text-shadow:0 1px 3px rgba(0,0,0,.85)}
@@ -79,10 +93,30 @@ h2{font-size:21px;margin:34px 0 12px}
 #sk:focus-visible+#tb{outline:3px solid #fff;outline-offset:5px}
 #ct{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:rgba(0,0,0,.35)}.sg button{min-height:44px;padding:0 12px;font-size:15px;white-space:nowrap}.sg button[aria-pressed=true]{background:#f4f3ef;color:#111;font-weight:700}
+#vr{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 0 8px}#vr i{font-style:normal;font-size:14px;flex:none;margin-right:2px;text-shadow:0 1px 3px #000}#vr button{flex:none;min-height:40px;padding:0 13px;border-radius:20px;background:rgba(0,0,0,.5);border:1px solid var(--line);font-size:15px;white-space:nowrap}#vr button[aria-pressed=true]{background:#f4f3ef;color:#111;font-weight:700}
 #lv{flex:1 1 auto;max-width:460px}#lv button{flex:1;padding:0 6px}
-#ld{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#0b0c0c center/cover;text-align:center;z-index:5}#ld div{width:min(70vw,300px);height:5px;background:rgba(255,255,255,.25)}#ld div i{display:block;height:100%;width:0;background:var(--red)}
+#ld{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#0b0c0c center/cover;text-align:center;z-index:5}#ld div{justify-self:center;width:min(70vw,300px);height:5px;background:rgba(255,255,255,.25)}#ld div i{display:block;height:100%;width:0;background:var(--red)}
 #er{position:absolute;inset:0;display:grid;place-content:center;padding:24px;background:#0b0c0c;z-index:6;text-align:center}#er button{min-height:44px;padding:0 20px;background:#f4f3ef;color:#111;border-radius:4px;margin-top:14px}
 #hint{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);padding:9px 16px;border-radius:4px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#mp,#qs{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:rgba(0,0,0,.5);font-size:15px;white-space:nowrap}#qn{font-weight:700;margin-right:auto;white-space:nowrap}#qs,#qn{display:none}
+body.try #ac,body.try #tl,body.try #lv,body.try #sp{display:none}body.try #qs,body.try #qn{display:block}
+body.ask #bot,body.ask #ga,body.ask #wn,body.ask #hint{opacity:0;pointer-events:none;visibility:hidden}
+#qz{position:absolute;z-index:3;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;background:rgba(17,19,18,.93);border-top:6px solid #f4f3ef;border-radius:4px;padding:16px 18px 18px;user-select:text;-webkit-user-select:text}
+#qz.good{border-color:#3fb56b}#qz.mid{border-color:#e8b23a}#qz.bad{border-color:var(--red)}
+#qk{margin:0 0 4px;font-size:15px;color:#d2d3cd}#qh{margin:0 0 12px;font-size:22px;line-height:1.4;outline:none}#qz.good #qh,#qz.mid #qh,#qz.bad #qh{font-size:27px;margin-bottom:8px}#qz.good #qh{color:#7fe0a3}#qz.mid #qh{color:#ffd071}#qz.bad #qh{color:#ff8d85}
+#qa{display:grid;gap:8px}#qa button{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:9px 14px;background:#f4f3ef;color:#151615;border-radius:4px;font-size:17px;line-height:1.4;font-weight:700}#qa i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;background:#151615;color:#fff;display:grid;place-items:center;font-size:15px}#qa button:hover{background:#fff;box-shadow:0 0 0 3px var(--red)}
+#qe{margin:0;font-size:17px;line-height:1.65}#qe b{display:block;margin-bottom:2px}
+#qr{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}#qr li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}#qr b{flex:none;width:3.6em;font-size:15px;padding-top:1px}#qr .good b{color:#7fe0a3}#qr .mid b{color:#ffd071}#qr .bad b{color:#ff8d85}#qr small{display:block;font-size:15px;color:#d2d3cd}
+#qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#qb:empty{display:none}#qb button{flex:1 1 auto;min-height:50px;padding:0 16px;border:1px solid rgba(255,255,255,.5);border-radius:4px;font-size:17px}#qb .p{background:#f4f3ef;color:#111;font-weight:700}
+#fx{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:1}#fx.safe{opacity:1;box-shadow:inset 0 0 0 6px #3fb56b}
+#fx.hit{background:radial-gradient(circle,rgba(90,0,0,.25),rgba(30,0,0,.94));animation:fk 2.8s both}#fx.dark{background:radial-gradient(circle,rgba(0,0,0,.55),#000 85%);animation:fi 2.8s both}
+#lw{color:#ffd84a;font-size:17px}#fx.water{background:linear-gradient(rgba(52,62,54,.55),rgba(14,20,18,.95));animation:fw 2.8s both}#fx.smoke{background:radial-gradient(circle,rgba(58,53,48,.72),rgba(24,21,19,.97));animation:fi 2.8s both}
+#fx.bury{background:linear-gradient(#2b1f15,#120c08);animation:fb 2.6s both}#fx.snow{background:linear-gradient(#f2f6fa,#aebccb);animation:fb 2.6s both}#fx.shock{background:radial-gradient(circle,rgba(20,22,40,.6),rgba(4,4,12,.95));animation:fs 2.8s both}
+#fx.hit.q,#fx.bury.q{animation:fq .9s both}#fx.dark.q,#fx.smoke.q{animation-duration:1.4s}#fx.shock.q{animation-duration:1.5s}@keyframes fq{0%{opacity:0}18%{opacity:1;background:#000}100%{opacity:.93}}
+@keyframes fi{from{opacity:0}to{opacity:.92}}@keyframes fk{0%,30%{opacity:0}42%{opacity:1}100%{opacity:.86}}@keyframes fw{0%{opacity:0;transform:translateY(100%)}70%,100%{opacity:.88;transform:none}}@keyframes fb{0%{opacity:.95;transform:translateY(-100%)}75%,100%{opacity:.9;transform:none}}@keyframes fs{0%,18%{opacity:0;background:#fff}24%{opacity:.75;background:#fff}45%{opacity:.9;background:rgba(6,6,16,.9)}100%{opacity:.88}}
+@media (prefers-reduced-motion:reduce){#fx:not([class=""]){opacity:.85}#fx.safe{opacity:1}}
+@media(max-width:560px){#qz{padding:13px 14px 14px}#qh{font-size:20px}#qa button{font-size:16px}#qe{font-size:16px}#mp{padding:0 10px;font-size:14px}}
+@media(max-height:480px){#qz{max-height:calc(100% - 64px);padding:10px 14px}#qh{font-size:18px;margin-bottom:8px}#qa button{min-height:44px;padding:5px 12px}#qz.good #qh,#qz.mid #qh,#qz.bad #qh{font-size:21px}}
 @media(min-width:1500px) and (min-height:800px){#top,#ga,#wn,#bot{zoom:1.25}}
 body.clean #bot,body.clean #ga,body.clean #wn{opacity:0;pointer-events:none}
 @media(max-width:560px){#ds{font-size:15px}#ac{font-size:15px}#ph{font-size:20px}#sp button[aria-pressed=false]{display:none}#sp button{min-width:56px}#lv button{padding:0 3px;font-size:14px}#ct{flex-wrap:nowrap}#lv{max-width:none}#ti b{font-size:17px}#pp svg{height:88px;width:40px}}
@@ -90,6 +124,7 @@ body.clean #bot,body.clean #ga,body.clean #wn{opacity:0;pointer-events:none}
 </style>
 <div id="play" hidden>
 <canvas id="cv" aria-label="災害の再現映像。ドラッグで見回せます"></canvas>
+<div id="fx"></div>
 <div id="wn" hidden></div>
 <div id="ga"></div>
 <div id="top">
@@ -103,11 +138,13 @@ body.clean #bot,body.clean #ga,body.clean #wn{opacity:0;pointer-events:none}
 </div>
 <div id="hint">ドラッグで見回す・ピンチで拡大</div>
 <div id="bot"><div id="in">
+<div id="vr" role="group" hidden></div>
 <h3 id="ph" class="sh"></h3><p id="ds" class="sh"></p><p id="ac"><b>とるべき行動</b><span id="at"></span></p>
 <div id="tl"><input id="sk" type="range" min="0" max="1000" value="0" aria-label="時間"><div id="tb"><div id="tf"></div><span id="tm"></span><span id="tk"></span></div></div>
-<div id="ct"><button class="ib" id="pl" aria-label="再生と一時停止"><svg viewBox="0 0 24 24"><path id="pi" d=""/></svg></button><div class="sg" id="lv" role="group" aria-label="規模"></div><div class="sg" id="sp" role="group" aria-label="速さ"><button data-s=".5" aria-pressed="false">0.5倍</button><button data-s="1" aria-pressed="true">1倍</button><button data-s="2" aria-pressed="false">2倍</button></div></div>
+<div id="ct"><button class="ib" id="pl" aria-label="再生と一時停止"><svg viewBox="0 0 24 24"><path id="pi" d=""/></svg></button><div class="sg" id="lv" role="group" aria-label="規模"></div><div class="sg" id="sp" role="group" aria-label="速さ"><button data-s=".5" aria-pressed="false">0.5倍</button><button data-s="1" aria-pressed="true">1倍</button><button data-s="2" aria-pressed="false">2倍</button></div><span id="qn" class="sh"></span><button type="button" id="qs">次の質問へ</button><button type="button" id="mp"></button></div>
 </div></div>
-<div id="ld"><span id="lt" class="sh">実写の空間を読み込んでいます</span><div><i id="lb"></i></div></div>
+<div id="qz" hidden aria-live="polite"><p id="qk"></p><h3 id="qh" tabindex="-1"></h3><div id="qa"></div><p id="qe" hidden></p><ul id="qr" hidden></ul><div id="qb"></div></div>
+<div id="ld"><span id="lt" class="sh">実写の空間を読み込んでいます</span><div><i id="lb"></i></div><strong id="lw" class="sh" hidden>強い光の点滅がある場面です</strong></div>
 <div id="er" hidden><span id="em"></span><div><button id="eb">一覧に戻る</button></div></div>
 </div>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
