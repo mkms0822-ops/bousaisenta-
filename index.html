@@ -1367,6 +1367,9 @@ main > .google-auto-placed, main > ins.adsbygoogle { margin:0 !important; }
 .google-auto-placed, ins.adsbygoogle:not([data-anchor-status]):not([data-vignette-loaded]):not(body > ins) { display:block !important; clear:both !important; margin:16px auto !important; max-width:100% !important; box-sizing:border-box; }
 .google-auto-placed > ins.adsbygoogle { max-width:100% !important; }
 ins.adsbygoogle[data-ad-status="unfilled"] { display:none !important; }
+/* 上の display:block !important のほうが強く、空の枠が280pxの空白で残っていたため、確実に隠す（2026-12-30） */
+html body .google-auto-placed > ins.adsbygoogle[data-ad-status="unfilled"][data-ad-status] { display:none !important; }
+html body .google-auto-placed:has(> ins.adsbygoogle[data-ad-status="unfilled"]) { display:none !important; }
 .tool-tabs-in > .google-auto-placed, .tool-tabs-in > ins.adsbygoogle { grid-column:1/-1 !important; }
 /* 開いたタブ列は不透明にして、下のカードに透けない・負けないようにする */
 #topbar .disaster-tabs.acc-open, .disaster-tabs.acc-open { background:var(--bg); position:relative; z-index:201; }
