@@ -1,0 +1,20 @@
+{
+ "id": "/survival/",
+ "name": "あなたは生き延びれるか",
+ "short_name": "生き延びれるか",
+ "description": "大地震の直後から3日または7日間を生き延びる、3DCGの災害時サバイバルシミュレーションゲーム。",
+ "lang": "ja",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b0c0d",
+ "theme_color": "#111312",
+ "categories": ["games", "education"],
+ "icons": [
+  {"src": "i/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "i/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "i/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

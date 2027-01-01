@@ -70,7 +70,7 @@ G.dueEvent=()=>{const s=G.S;if(s.phase!='free'||s.over)return null;for(const e o
  return null};
 // 選択肢・使い方の共通の実行
 G.optState=(o)=>{const s=G.S;if(s.age===0&&s.phase=='free'&&o.ok===0&&((o.fx&&o.fx.hp<=-12)||(o.sc&&o.sc.hp<=-20)))return'10代前半では、危険なのでできない';if(o.need){if(o.need.hp&&s.st.hp<o.need.hp)return'体力が足りない。先に休む';if(o.need.will&&s.st.will<o.need.will)return'気力が足りない。先に休む'}if(o.of)for(const i of o.of)if(!(s.inv[i]>0))return'あと必要：'+G.ITEMS[i].n;if(o.use)for(const i in o.use)if((s.inv[i]||0)<o.use[i])return'あと必要：'+G.ITEMS[i].n;if(o.cond){const c=o.cond(s);if(c!==true)return typeof c=='string'?c:'いまはできない'}if(o.wear&&o.wear!='wet'&&s.worn[o.wear])return'もう身につけている';if(o.wear=='wet'&&s.worn.wet>s.T)return'まだ冷たい';if(o.flag&&typeof o.flag=='string'&&o.of&&s.flags[o.flag]&&o.flag!='fan')return'もう済んだ';const c=s.cool[o.t];if(c>s.T)return`あと${Math.ceil((c-s.T)/60)}時間ほどしてから`;return true};
-G.run=(o,q)=>{const s=G.S,b={...s.st},ml=s.ml,tk=s.tank,ph=s.phone,T0=s.T;s.toastX=s.toastX||'';
+G.run=(o,q)=>{const s=G.S;s.pend=null;let b={...s.st},ml=s.ml,tk=s.tank,ph=s.phone,T0=s.T;s.toastX=s.toastX||'';
  if(o.pre)o.pre(s);const msg=typeof o.m=='function'?o.m(s):o.m;
  if(o.use)for(const i in o.use){s.inv[i]-=o.use[i];if(s.inv[i]<=0)delete s.inv[i]}
  if(o.get)for(const i in o.get)s.inv[i]=(s.inv[i]||0)+o.get[i];
@@ -88,9 +88,7 @@ G.run=(o,q)=>{const s=G.S,b={...s.st},ml=s.ml,tk=s.tank,ph=s.phone,T0=s.T;s.toas
  const r={ok:o.ok,m:(msg||'')+(s.toastX||''),w:o.w,d,rested,full:!o.rest||rested>=o.rest-.5,get:o.get,t:o.t,o};s.toastX='';G.save();return r};
 
 // ---- 保存 ----
-G.save=()=>{try{if(G.S&&!G.S.over)localStorage.setItem('ikinobi1',JSON.stringify(G.S))}catch(e){}};
-G.load=()=>{try{const s=JSON.parse(localStorage.getItem('ikinobi1'));return s&&s.v==1&&G.SCN[s.scn]?Object.assign(G.newState(s.scn,s.gender,s.age??2,s.mode||3),s):null}catch(e){return null}};
-G.clearSave=()=>{try{localStorage.removeItem('ikinobi1')}catch(e){}};
+G.save=()=>0; // 実体は save.js
 
 // ---- いまの目標 ----
 G.goal=()=>{const s=G.S,t=s.st,T=s.T,w=G.warning(T);

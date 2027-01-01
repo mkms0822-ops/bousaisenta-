@@ -114,3 +114,11 @@ body:has(#dlg:not([hidden])) #dock,body:has(#dlg:not([hidden])) #goal{visibility
 @media(max-width:900px){.sco{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl label:first-child{grid-column:1/-1}}
 @media(max-width:700px){.task{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{grid-template-columns:minmax(0,1fr)}.ch div{grid-template-columns:62px minmax(0,1fr) 74px;gap:9px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}#cap.on{animation-duration:2.6s!important;animation-name:capr}@keyframes capr{0%,85%{opacity:1}100%{opacity:0}}}
+
+/* セーブとアイコンの追加 */
+.big.ct{line-height:1.25;padding-top:9px;padding-bottom:10px;text-align:left}.big.ct small{display:block;font-size:13px;font-weight:700;margin-top:1px}
+.svs{display:grid;gap:7px;margin-top:10px}.svs .ln{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.svs b{white-space:nowrap}.svs span{font-size:14px;font-weight:500}
+.svl{list-style:none;margin:0;padding:0}.svl li{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;border-top:1px solid var(--ln);padding:11px 0}.svl li>div:first-child{flex:1 1 250px}.svl b,.svl span,.svl small{display:block;line-height:1.5}.svl b{font-weight:900;overflow-wrap:anywhere}.svl small{font-size:13px;color:var(--dim)}.svl .go1{background:var(--red);border-color:var(--red);color:#fff}
+.bx textarea{font:inherit;font-size:16px;width:100%;padding:9px 12px;background:#0b0c0d;color:var(--pa);border:1px solid #4a4e50;border-radius:0;resize:vertical;margin:6px 0;overflow-wrap:anywhere}.bx details{margin:0}
+.ins{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start}.ins img{border-radius:17px}.ins ol{margin:0;padding-left:1.4em;display:grid;gap:8px;font-weight:700}
+.ctw{margin-bottom:4px}@media(max-width:860px){.big.ct{width:100%;padding-left:22px}}
