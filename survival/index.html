@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>あなたは生き延びれるか</title>
+<meta name="description" content="大地震の直後から3日または7日間を生き延びる、3DCGの災害時サバイバルシミュレーションゲーム。年代と被災場所を選び、助け合いや避難所の運営に挑みます。1000点満点の判定と全国ランキング付き。">
+<link rel="canonical" href="https://bousai0111.info/survival/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あなたは生き延びれるか｜災害時サバイバルシミュレーションゲーム">
+<meta property="og:description" content="大地震の直後から3日または7日間を生き延びる、3DCGの災害時サバイバルシミュレーションゲーム。年代と被災場所を選び、助け合いや避難所の運営に挑みます。1000点満点の判定と全国ランキング付き。">
+<meta property="og:url" content="https://bousai0111.info/survival/">
+<meta property="og:image" content="https://bousai0111.info/survival/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111312">
+<link rel="icon" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/game.css?v=20270101">
+</head>
+<body>
+<div id="stage"><canvas id="cv" aria-label="3Dの町と室内。進みたい場所をクリックすると歩く"></canvas><div id="labels"></div><div id="vig"></div><div id="cold"></div></div>
+<section id="title">
+  <div class="tl"><p class="sub">災害時サバイバルシミュレーションゲーム</p><h1>あなたは<br>生き延びれるか</h1>
+  <p class="lead">最大震度7。備えは何もない。年代ごとの体力で、3日または7日間を生き延びる。助けるか、断るか。答えは、いつもあなたが決める。</p></div>
+  <div id="setup"></div>
+  <p class="note" id="loadmsg">町を組み立てています</p><div class="load"><i id="loadbar"></i></div>
+</section>
+<header id="hud" hidden></header>
+<div id="goal" hidden></div>
+<div id="alerts" aria-live="polite"></div>
+<nav id="dock" hidden></nav>
+<div id="cap" aria-hidden="true"></div>
+<div id="fade"><b></b></div>
+<section id="panel" hidden></section>
+<section id="dlg" hidden role="dialog" aria-live="assertive"></section>
+<section id="fin" hidden></section>
+<section id="ov" hidden role="dialog" aria-modal="true"></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/core.js?v=20270101"></script>
+<script src="js/models.js?v=20270101"></script>
+<script src="js/town.js?v=20270101"></script>
+<script src="js/interiors.js?v=20270101"></script>
+<script src="js/actors.js?v=20270101"></script>
+<script src="js/items.js?v=20270101"></script>
+<script src="js/story.js?v=20270101"></script>
+<script src="js/sim.js?v=20270101"></script>
+<script src="js/config.js?v=20270101"></script>
+<script src="js/songs.js?v=20270101"></script>
+<script src="js/people.js?v=20270101"></script>
+<script src="js/society.js?v=20270101"></script>
+<script src="js/score.js?v=20270101"></script>
+<script src="js/music.js?v=20270101"></script>
+<script src="js/ui.js?v=20270101"></script>
+<script src="js/main.js?v=20270101"></script>
+</body>
+</html>

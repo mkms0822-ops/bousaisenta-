@@ -1,0 +1,543 @@
+// SOSビーコンの収録曲（music/list.json から）。[分類, ファイル名, 曲名, 作者, 演奏, 使用許可, 出典, 秒]
+G.SONGS=[
+[
+"dwa",
+"run_run",
+"Run Run",
+"『稲村の火ーいのちの焔ー』エンディングテーマ",
+"DWA",
+"DWA製作楽曲",
+"",
+180
+],
+[
+"dwa",
+"anata_no_megane",
+"あなたの眼鏡 〜Through Your Eyes〜",
+"大切な人への感謝と、明日を生きる決意の歌",
+"DWA",
+"DWA製作楽曲",
+"",
+188
+],
+[
+"pop",
+"maou_shining_star",
+"シャイニングスター",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/14_shining_star/",
+277
+],
+[
+"pop",
+"maou_burning_heart",
+"Burning Heart",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/08_burning_heart/",
+313
+],
+[
+"pop",
+"maou_12345",
+"12345",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/19_12345/",
+240
+],
+[
+"pop",
+"maou_halzion",
+"ハルジオン",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/05_halzion/",
+300
+],
+[
+"pop",
+"maou_tsuki_to_okami",
+"月と狼",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/04_tsuki_to_okami/",
+265
+],
+[
+"pop",
+"maou_karenai_hana",
+"枯れない花",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/28_karenai_hana/",
+213
+],
+[
+"pop",
+"maou_still",
+"still",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/15_still/",
+374
+],
+[
+"pop",
+"maou_where_you_are",
+"where you are",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/10_where_you_are/",
+481
+],
+[
+"pop",
+"maou_sunshine_smile",
+"サンシャインスマイル",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/43_sunshine_smile/",
+190
+],
+[
+"pop",
+"maou_sakurabiyori",
+"桜日和",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/07_sakurabiyori/",
+386
+],
+[
+"pop",
+"maou_shirogane_no_kobune",
+"白銀の小舟",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/06_shirogane_no_kobune/",
+267
+],
+[
+"pop",
+"maou_hikari_trigger",
+"ヒカリトリガー",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/44_hikari_trigger/",
+272
+],
+[
+"pop",
+"maou_yoake_no_highway",
+"夜明けのHighway",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/46_yoake_no_highway/",
+219
+],
+[
+"pop",
+"maou_tokimeki_labyrinth",
+"ときめき☆ラビリンス",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/32_tokimeki_labyrinth/",
+283
+],
+[
+"pop",
+"maou_piece_maker",
+"Piece Maker",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/49_piece_maker/",
+350
+],
+[
+"pop",
+"maou_nostalgia",
+"Nostalgia",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/09_nostalgia/",
+431
+],
+[
+"pop",
+"maou_soreha_shinkiro_datta",
+"それは蜃気楼だった",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/11_soreha_shinkiro_datta/",
+301
+],
+[
+"pop",
+"maou_utakata_no_recuerdo",
+"泡沫のレクエルド",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/17_utakata_no_recuerdo/",
+279
+],
+[
+"pop",
+"maou_vegalost",
+"ベガロスト",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/18_vegalost/",
+300
+],
+[
+"pop",
+"maou_universe",
+"UNiVERSE",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/25_universe/",
+320
+],
+[
+"pop",
+"maou_i_propose_you",
+"I propose you",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/13_i_propose_you/",
+390
+],
+[
+"pop",
+"maou_iro_wo_nakushita_amethyst",
+"彩を失くしたアメジスト",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/22_iro_wo_nakushita_amethyst/",
+338
+],
+[
+"pop",
+"maou_murasaki_no_anemone",
+"ムラサキのアネモネ",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/16_murasaki_no_anemone/",
+355
+],
+[
+"pop",
+"maou_sekaiga_bokurani_yurerumade",
+"世界が僕達に揺れるまで",
+"魔王魂（森田交一）",
+"音楽：魔王魂",
+"魔王魂の利用規約による利用",
+"https://maou.audio/12_sekaiga_bokurani_yurerumade/",
+269
+],
+[
+"classic",
+"eine",
+"アイネ・クライネ・ナハトムジーク 第1楽章",
+"モーツァルト",
+"演奏：Musopen提供の録音",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Mozart_K525_Serenade_in_G_Major_1_-_Allegro.ogg",
+253
+],
+[
+"classic",
+"morning",
+"組曲「ペール・ギュント」より「朝」",
+"グリーグ",
+"演奏：Musopen提供の録音",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg",
+229
+],
+[
+"classic",
+"moon",
+"ピアノ・ソナタ「月光」第1楽章",
+"ベートーベン",
+"演奏：Musopen提供の録音",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_'moonlight',_op._27_no._2_-_i._adagio_sostenuto.ogg",
+336
+],
+[
+"classic",
+"jesu",
+"主よ、人の望みの喜びよ",
+"バッハ",
+"演奏：Musopen提供の録音",
+"CC0（パブリックドメイン）",
+"https://commons.wikimedia.org/wiki/File:Bach,_BWV_147,_10._Jesus_bleibet_meine_Freude.ogg",
+202
+],
+[
+"classic",
+"spring",
+"四季より「春」第1楽章",
+"ヴィヴァルディ",
+"演奏：Modena Chamber Orchestra",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi's_Spring,_RV_269_-_I._Allegro.ogg",
+214
+],
+[
+"classic",
+"wedding",
+"結婚行進曲",
+"メンデルスゾーン",
+"演奏：European Archive",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:A_Midsummer_Night's_Dream_Op._61_Wedding_March_(Mendelssohn)_European_Archive.ogg",
+294
+],
+[
+"classic",
+"air",
+"G線上のアリア",
+"バッハ",
+"演奏：アメリカ空軍バンド（Air Force Strings）",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+183
+],
+[
+"classic",
+"canon",
+"カノン",
+"パッヘルベル",
+"演奏：アメリカ空軍バンド（Strolling Strings）",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+229
+],
+[
+"classic",
+"danube",
+"美しく青きドナウ",
+"ヨハン・シュトラウス2世",
+"演奏：アメリカ海兵隊バンド",
+"パブリックドメイン（アメリカ政府の著作物）",
+"https://commons.wikimedia.org/wiki/File:%22An_der_sch%C3%B6nen,_blauen_Donau%22_performed_by_the_U.S._Marine_Band.mp3",
+549
+],
+[
+"classic",
+"radetzky",
+"ラデツキー行進曲",
+"ヨハン・シュトラウス1世",
+"演奏：アメリカ海兵隊バンド",
+"パブリックドメイン（アメリカ政府の著作物）",
+"https://commons.wikimedia.org/wiki/File:STRAUSS_Radetzky_March_-_%22The_President's_Own%22_U.S._Marine_Band.opus",
+155
+],
+[
+"classic",
+"pomp",
+"威風堂々 第1番",
+"エルガー",
+"演奏：アメリカ海兵隊バンド",
+"パブリックドメイン（アメリカ政府の著作物）",
+"https://commons.wikimedia.org/wiki/File:ELGAR_Pomp_and_Circumstance_in_D,_Opus_39,_No._1_-_United_States_Marine_Band.mp3",
+346
+],
+[
+"classic",
+"largo",
+"交響曲第9番「新世界より」第2楽章（家路）",
+"ドヴォルザーク",
+"演奏：Musopen提供の録音",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Antonin_Dvorak_-_symphony_no._9_in_e_minor_'from_the_new_world',_op._95_-_ii._largo.ogg",
+694
+],
+[
+"classic",
+"gymno",
+"ジムノペディ第1番",
+"サティ",
+"演奏：Robin Alciatore（Musopen提供の録音）",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+184
+],
+[
+"classic",
+"clair",
+"ベルガマスク組曲より「月の光」",
+"ドビュッシー",
+"演奏：Laurens Goedhart",
+"CC BY 3.0（録音）",
+"https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg",
+304
+],
+[
+"classic",
+"flowers",
+"組曲「くるみ割り人形」より「花のワルツ」",
+"チャイコフスキー",
+"演奏：Pracchia-78（シンセサイザー）",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_Valzer_dei_fiori.ogg",
+384
+],
+[
+"classic",
+"wiegen",
+"子守歌（ブラームスの子守歌）",
+"ブラームス",
+"歌：エルネスティーネ・シューマン＝ハインク（1915年の録音）",
+"パブリックドメイン",
+"https://commons.wikimedia.org/wiki/File:Brahms_-_Schumann-Heink_-_Wiegenlied_(Berceuse)_(1915).ogg",
+110
+],
+[
+"classic",
+"nocturne",
+"ノクターン第2番",
+"ショパン",
+"演奏：Martha Goldstein",
+"CC BY-SA 2.0（録音）",
+"https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Nocturne_Eb_major_Opus_9,_number_2.ogg",
+253
+],
+[
+"classic",
+"elise",
+"エリーゼのために",
+"ベートーベン",
+"演奏：Sebion7125",
+"CC BY-SA 3.0（録音）",
+"https://commons.wikimedia.org/wiki/File:Fur_Elise.ogg",
+177
+],
+[
+"west",
+"jw_cherubs",
+"Cherubs",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+256
+],
+[
+"west",
+"jw_2020",
+"20/20",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+214
+],
+[
+"west",
+"jw_oncetomorrow",
+"Once Tomorrow",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+249
+],
+[
+"west",
+"jw_go",
+"Go",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+226
+],
+[
+"west",
+"jw_saturday",
+"Saturday",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+270
+],
+[
+"west",
+"jw_morningblue",
+"Morning Blue",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+247
+],
+[
+"west",
+"jw_shadowsinthemoonlight",
+"Shadows in the Moonlight",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+266
+],
+[
+"west",
+"jw_memorized",
+"Memorized",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+266
+],
+[
+"west",
+"jw_effortless",
+"Effortless",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+229
+],
+[
+"west",
+"jw_onlywhispering",
+"Only Whispering",
+"Josh Woodward",
+"Josh Woodward（https://www.joshwoodward.com/）",
+"CC BY 3.0",
+"https://archive.org/details/JoshWoodwardSelection",
+228
+]
+];
