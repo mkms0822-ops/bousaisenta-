@@ -1,5 +1,5 @@
 // 「あなたは生き延びれるか」のオフライン用。中身を更新したら、index.html の ?v= と下の V を同じ値に変える
-const V = '20270102', NAME = 'survival-' + V, FONT = 'survival-font';
+const V = '20270103', NAME = 'survival-' + V, FONT = 'survival-font';
 const JS = ['three.min', 'core', 'models', 'town', 'interiors', 'actors', 'items', 'story', 'sim', 'config', 'songs', 'people', 'society', 'score', 'music', 'ui', 'save', 'main'];
 const CORE = ['./', 'css/game.css?v=' + V, ...JS.map(n => `js/${n}.js?v=${V}`), 'manifest.webmanifest', 'i/192.png', 'i/180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
